@@ -122,6 +122,11 @@ export const updateSettingsSchema = z.object({
   registration_open_at: z.string().datetime(),
   registration_close_at: z.string().datetime(),
   contact_person_wa: nomorWaSchema,
+  event_start_at: z.string().datetime({ message: "Format waktu mulai event tidak valid" }),
+  event_date_label: z.string().trim().min(1, "Label tanggal pelaksanaan wajib diisi").max(100, "Label tanggal maksimal 100 karakter"),
+  event_location_label: z.string().trim().min(1, "Label lokasi singkat wajib diisi").max(100, "Label lokasi maksimal 100 karakter"),
+  event_theme: z.string().trim().min(1, "Tema event wajib diisi").max(200, "Tema event maksimal 200 karakter"),
+  event_speaker: z.string().trim().min(1, "Nama pemateri wajib diisi").max(150, "Nama pemateri maksimal 150 karakter"),
 }).refine((data) => new Date(data.registration_close_at) > new Date(data.registration_open_at), {
   // Validasi untuk memastikan waktu tutup logic-nya selalu setelah waktu buka
   path: ["registration_close_at"],

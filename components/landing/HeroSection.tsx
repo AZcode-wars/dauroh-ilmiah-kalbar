@@ -9,6 +9,10 @@ import { RegisterLoadingLink } from "@/components/register/RegisterLoadingLink";
 
 interface HeroSectionProps {
   contactWa: string;
+  eventDateLabel: string;
+  eventLocationLabel: string;
+  eventTheme: string;
+  eventSpeaker: string;
 }
 
 const menuLinks = [
@@ -18,7 +22,13 @@ const menuLinks = [
   { label: "Hubungi Kami", href: "#cta" },
 ];
 
-export function HeroSection({ contactWa }: HeroSectionProps) {
+export function HeroSection({
+  contactWa,
+  eventDateLabel,
+  eventLocationLabel,
+  eventTheme,
+  eventSpeaker,
+}: HeroSectionProps) {
   const [scrolled, setScrolled] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -268,11 +278,11 @@ export function HeroSection({ contactWa }: HeroSectionProps) {
                 <span className="flex items-start shrink-0">
                   <CalendarDays size={15} />
                 </span>
-                21–23 Agustus 2026
+                {eventDateLabel}
               </span>
               <span className="inline-flex gap-1.5 bg-cream/10 text-cream/50 text-xs font-sans font-medium px-3 py-1.5 rounded-full border border-cream/20">
                 <MapPin size={15} />
-                Sintang-Manis Raya
+                {eventLocationLabel}
               </span>
             </div>
           </AnimateOnMount>
@@ -291,7 +301,7 @@ export function HeroSection({ contactWa }: HeroSectionProps) {
 
           <AnimateOnMount delay={350}>
             <p className="text-cream/80 font-sans text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-8">
-              Transaksi Syariah Tanpa Riba di Era Digital
+              {eventTheme}
             </p>
           </AnimateOnMount>
 
@@ -314,9 +324,8 @@ export function HeroSection({ contactWa }: HeroSectionProps) {
                 </svg>
               </div>
               <p className="text-cream/60 font-sans text-sm">
-                Al-Ustadz{" "}
                 <span className="text-cream/90 font-semibold">
-                  Qomar Z.A, Lc.
+                  {eventSpeaker}
                 </span>{" "}
                 <span className="text-cream/50 italic">
                   hafizhahullahu ta&apos;ala

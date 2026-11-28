@@ -2,11 +2,19 @@
 
 import { useState, useEffect } from "react";
 
-const target = new Date("2026-08-21T07:00:00+07:00").getTime();
+interface CountdownSectionProps {
+  targetDate: string;
+  dateLabel: string;
+}
 
-function calc() {
+const INITIAL_TIME = { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
+function calc(targetMs: number) {
+  if (Number.isNaN(targetMs)) {
+    return INITIAL_TIME;
+  }
   const now = Date.now();
-  const diff = Math.max(0, target - now);
+  const diff = Math.max(0, targetMs - now);
   return {
     days: Math.floor(diff / 86400000),
     hours: Math.floor((diff % 86400000) / 3600000),
@@ -15,13 +23,19 @@ function calc() {
   };
 }
 
-export function CountdownSection() {
-  const [t, setT] = useState(calc);
+export function CountdownSection({ targetDate, dateLabel }: CountdownSectionProps) {
+  const targetMs = new Date(targetDate).getTime();
+  // Mulai dari nilai statis yang identik antara SSR dan client untuk mencegah hydration mismatch.
+  const [t, setT] = useState(INITIAL_TIME);
 
   useEffect(() => {
-    const id = setInterval(() => setT(calc), 1000);
-    return () => clearInterval(id);
-  }, []);
+    const initialId = setTimeout(() => setT(calc(targetMs)), 0);
+    const intervalId = setInterval(() => setT(calc(targetMs)), 1000);
+    return () => {
+      clearTimeout(initialId);
+      clearInterval(intervalId);
+    };
+  }, [targetMs]);
 
   const items = [
     { label: "Hari", value: t.days },
@@ -37,7 +51,7 @@ export function CountdownSection() {
           Menuju Hari H
         </p>
         <p className="text-emerald/50 font-sans text-xs mb-6">
-          21–23 Agustus 2026
+          {dateLabel}
         </p>
 
         <div className="flex justify-center gap-3 md:gap-5">

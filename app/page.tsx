@@ -21,10 +21,19 @@ export default async function HomePage() {
 
   return (
     <main>
-      <HeroSection contactWa={settings.contact_person_wa} />
+      <HeroSection
+        contactWa={settings.contact_person_wa}
+        eventDateLabel={settings.event_date_label}
+        eventLocationLabel={settings.event_location_label}
+        eventTheme={settings.event_theme}
+        eventSpeaker={settings.event_speaker}
+      />
 
       <ScrollReveal>
-        <CountdownSection />
+        <CountdownSection
+          targetDate={settings.event_start_at}
+          dateLabel={settings.event_date_label}
+        />
       </ScrollReveal>
 
       <ScrollReveal>

@@ -56,6 +56,11 @@ export async function PATCH(request: Request) {
         registration_open_at: parsed.data.registration_open_at,
         registration_close_at: parsed.data.registration_close_at,
         contact_person_wa: parsed.data.contact_person_wa,
+        event_start_at: parsed.data.event_start_at,
+        event_date_label: parsed.data.event_date_label,
+        event_location_label: parsed.data.event_location_label,
+        event_theme: parsed.data.event_theme,
+        event_speaker: parsed.data.event_speaker,
         updated_at: new Date().toISOString(),
       })
       .eq("id", existing.id)
@@ -68,6 +73,11 @@ export async function PATCH(request: Request) {
       registration_open_at: string;
       registration_close_at: string;
       contact_person_wa: string;
+      event_start_at: string;
+      event_date_label: string;
+      event_location_label: string;
+      event_theme: string;
+      event_speaker: string;
     }> = {
       success: true,
       message: "Pengaturan berhasil disimpan",
@@ -75,6 +85,11 @@ export async function PATCH(request: Request) {
         registration_open_at: updated.registration_open_at,
         registration_close_at: updated.registration_close_at,
         contact_person_wa: updated.contact_person_wa,
+        event_start_at: updated.event_start_at,
+        event_date_label: updated.event_date_label,
+        event_location_label: updated.event_location_label,
+        event_theme: updated.event_theme,
+        event_speaker: updated.event_speaker,
       },
     };
     return NextResponse.json(res);
