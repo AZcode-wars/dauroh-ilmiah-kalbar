@@ -9,10 +9,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-[#fdfbf7] overflow-hidden">
+    <div className="flex min-h-screen bg-[#fdfbf7]">
       {/* Sidebar Desktop */}
-      <div className="hidden lg:flex lg:w-[260px] lg:flex-col lg:shrink-0">
-        <div className="flex h-full flex-col">
+      <div className="hidden lg:block lg:w-[260px] lg:shrink-0">
+        <div className="sticky top-0 h-screen">
           <AdminSidebar />
         </div>
       </div>
@@ -34,8 +34,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         <AdminSidebar onClose={() => setMobileOpen(false)} />
       </div>
 
-        {/* Konten Utama */}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      {/* Konten Utama */}
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Bar Mobile */}
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-[#e2e8f0] bg-white px-4 lg:hidden shrink-0">
           <button
@@ -54,7 +54,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        <main className="flex flex-col flex-1 min-h-0 overflow-y-auto scrollbar-thin p-4 md:p-6 lg:p-8">
+        <main className="flex flex-col flex-1 p-4 md:p-6 lg:p-8">
           {children}
         </main>
       </div>

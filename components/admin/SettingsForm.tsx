@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Save, Loader2, Clock, Phone, CalendarDays, MapPin, BookOpen, Mic } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,7 +24,6 @@ export default function SettingsForm() {
   const [data, setData] = useState<FormData | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
     fetch("/api/admin/settings")
@@ -41,7 +41,7 @@ export default function SettingsForm() {
           event_speaker: d.event_speaker ?? "",
         });
       })
-      .catch(() => setMessage({ type: "error", text: "Gagal memuat pengaturan" }))
+      .catch(() => toast.error("Gagal memuat pengaturan"))
       .finally(() => setLoading(false));
   }, []);
 
@@ -56,7 +56,6 @@ export default function SettingsForm() {
   async function handleSave() {
     if (!data) return;
     setSaving(true);
-    setMessage(null);
 
     try {
       const openDate = new Date(data.registration_open_at);
@@ -64,7 +63,7 @@ export default function SettingsForm() {
       const eventStartDate = new Date(data.event_start_at);
 
       if (Number.isNaN(openDate.getTime()) || Number.isNaN(closeDate.getTime()) || Number.isNaN(eventStartDate.getTime())) {
-        setMessage({ type: "error", text: "Pastikan semua kolom tanggal & waktu terisi dengan valid" });
+        toast.error("Pastikan semua kolom tanggal & waktu terisi dengan valid");
         return;
       }
 
@@ -88,11 +87,11 @@ export default function SettingsForm() {
       if (!res.ok) {
         const err = await res.json();
         const detail = err.errors?.map((e: { message: string }) => e.message).join(", ") || err.message || "Gagal menyimpan";
-        setMessage({ type: "error", text: detail });
+        toast.error(detail);
         return;
       }
 
-      setMessage({ type: "success", text: "Pengaturan berhasil disimpan" });
+      toast.success("Pengaturan berhasil disimpan");
       setData({
         registration_open_at: toDatetimeLocal(body.registration_open_at),
         registration_close_at: toDatetimeLocal(body.registration_close_at),
@@ -104,7 +103,7 @@ export default function SettingsForm() {
         event_speaker: body.event_speaker,
       });
     } catch {
-      setMessage({ type: "error", text: "Terjadi kesalahan sistem" });
+      toast.error("Terjadi kesalahan sistem");
     } finally {
       setSaving(false);
     }
@@ -120,18 +119,6 @@ export default function SettingsForm() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      {message && (
-        <div
-          className={`rounded-md px-4 py-3 text-sm ${
-            message.type === "success"
-              ? "bg-emerald/10 text-emerald"
-              : "bg-red-50 text-red-600"
-          }`}
-        >
-          {message.text}
-        </div>
-      )}
-
       <div className="space-y-4 rounded-lg border border-[#e2e8f0] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
         <div className="space-y-2">
           <Label htmlFor="open_at" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
