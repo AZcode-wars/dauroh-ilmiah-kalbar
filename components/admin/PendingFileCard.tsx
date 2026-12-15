@@ -42,7 +42,7 @@ export default function PendingFileCard({
   }, [file]);
 
   return (
-    <div className="flex items-start gap-3 rounded-md border border-[#e2e8f0] p-3">
+    <div className="flex items-start gap-3 rounded-md border border-border p-3">
       {previewUrl && (
         <img
           src={previewUrl}

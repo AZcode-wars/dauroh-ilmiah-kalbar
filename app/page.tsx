@@ -56,8 +56,8 @@ export default async function HomePage() {
         <CTASection contactWa={settings.contact_person_wa} />
       </ScrollReveal>
 
-      <footer className="py-8 bg-emerald text-center">
-        <div className="flex items-center justify-center gap-2 text-cream/60 text-sm mb-2">
+      <footer className="py-10 bg-brand-navy text-center border-t border-white/10">
+        <div className="flex items-center justify-center gap-2 text-white/90 text-sm mb-3">
           {/* <LibraryBig size={15} /> */}
           <Image
             src="/logo_dauroh.svg"
@@ -65,29 +65,29 @@ export default async function HomePage() {
             width={15}
             height={15}
             priority
-            className="shrink-0 items-center "
+            className="shrink-0 items-center"
           />
-          <span className="font-serif text-cream/80 font-semibold tracking-wide">
+          <span className="font-serif text-white font-semibold tracking-wide">
             Dauroh Ilmiah Kalbar
           </span>
         </div>
 
-        <div className="flex items-center justify-center gap-6 text-xs text-cream/40 mb-3">
-          <span>
-            <a href="#fasilitas">Fasilitas</a>
-          </span>
-          <span>
-            <a href="#rundown">Jadwal</a>
-          </span>
-          <span>
-            <a href="#lokasi">Lokasi</a>
-          </span>
-          <span>
-            <a href="#cta">Hubungi Kami</a>
-          </span>
+        <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-300 mb-4">
+          <a href="#fasilitas" className="hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded">
+            Fasilitas
+          </a>
+          <a href="#rundown" className="hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded">
+            Jadwal
+          </a>
+          <a href="#lokasi" className="hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded">
+            Lokasi
+          </a>
+          <a href="#cta" className="hover:text-brand-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded">
+            Hubungi Kami
+          </a>
         </div>
 
-        <p className="text-cream/40 font-sans text-xs">
+        <p className="text-slate-400 font-sans text-xs">
           &copy; 2026 Azura Dev. All Rights Reserved.
         </p>
       </footer>

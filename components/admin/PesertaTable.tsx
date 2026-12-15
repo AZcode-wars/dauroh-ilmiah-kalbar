@@ -138,44 +138,44 @@ export default function PesertaTable() {
         <FilterBar onFilter={handleFilter} />
       </div>
 
-      <div className="rounded-lg border border-[#e2e8f0] bg-white relative">
+      <div className="rounded-lg border border-border bg-white relative">
         <Table>
           <TableHeader>
-            <TableRow className="bg-gray-50">
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <TableRow className="bg-muted">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 No
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Nama
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 WA
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Asal
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Menginap
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Rombongan
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Headcount
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Nomor Kendaraan
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Jenis Kelamin
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Hadir
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Tgl Daftar
               </TableHead>
-              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Aksi
               </TableHead>
             </TableRow>
@@ -201,7 +201,7 @@ export default function PesertaTable() {
               peserta.map((p, i) => (
                 <TableRow
                   key={p.id}
-                  className="cursor-pointer hover:bg-emerald/5"
+                  className="cursor-pointer hover:bg-brand-ice/60"
                   onClick={() => openDetail(p)}
                 >
                   <TableCell className="text-xs text-muted-foreground">
@@ -219,8 +219,8 @@ export default function PesertaTable() {
                       variant="secondary"
                       className={
                         p.menginap
-                          ? "bg-emerald/10 text-emerald"
-                          : "bg-slate-100 text-slate-500"
+                          ? "bg-brand-ice text-brand-royal"
+                          : "bg-muted text-muted-foreground"
                       }
                     >
                       {p.menginap ? "Ya" : "Tidak"}
@@ -231,8 +231,8 @@ export default function PesertaTable() {
                       variant="secondary"
                       className={
                         p.membawa_rombongan
-                          ? "bg-emerald/10 text-emerald"
-                          : "bg-slate-100 text-slate-500"
+                          ? "bg-brand-ice text-brand-royal"
+                          : "bg-muted text-muted-foreground"
                       }
                     >
                       {p.membawa_rombongan ? "Ya" : "Tidak"}
@@ -254,8 +254,8 @@ export default function PesertaTable() {
                       variant="secondary"
                       className={
                         p.jenis_kelamin === "ikhwan"
-                          ? "bg-emerald/10 text-emerald"
-                          : "bg-gold/10 text-brown"
+                          ? "bg-brand-ice text-brand-royal"
+                          : "bg-brand-gold/30 text-brand-navy"
                       }
                     >
                       {p.jenis_kelamin === "ikhwan" ? "Ikhwan" : "Akhwat"}
@@ -270,8 +270,8 @@ export default function PesertaTable() {
                         variant="secondary"
                         className={
                           p.is_hadir
-                            ? "bg-emerald/10 text-emerald"
-                            : "bg-slate-100 text-slate-500"
+                            ? "bg-status-success/15 text-status-success"
+                            : "bg-muted text-muted-foreground"
                         }
                       >
                         {p.is_hadir ? "Hadir" : "Tidak"}
@@ -279,7 +279,8 @@ export default function PesertaTable() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 text-emerald hover:text-emerald"
+                        aria-label={p.is_hadir ? "Batalkan hadir" : "Tandai hadir"}
+                        className="h-7 w-7 text-brand-royal hover:bg-brand-ice"
                         onClick={() => handleToggleHadir(p)}
                         disabled={markingId === p.id}
                       >

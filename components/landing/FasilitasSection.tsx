@@ -24,18 +24,18 @@ const fasilitas = [
 
 export function FasilitasSection() {
   return (
-    <section id="fasilitas" className="py-12 md:py-20 bg-cream-muted/50">
+    <section id="fasilitas" className="py-14 md:py-20 bg-brand-ice/45 border-y border-border/60">
       <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="text-brown font-sans text-sm font-semibold tracking-[0.2em] uppercase mb-3">
+        <div className="text-center mb-14">
+          <p className="text-brand-sky font-sans text-xs md:text-sm font-bold tracking-[0.2em] uppercase mb-3">
             Fasilitas
           </p>
 
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-emerald leading-snug">
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-brand-navy leading-snug">
             Nyaman &amp; Lengkap
           </h2>
 
-          <p className="text-emerald/60 font-sans mt-3">
+          <p className="text-brand-body font-sans mt-3">
             Prioritas kami adalah kekhusyukan dan kenyamanan Anda.
           </p>
         </div>
@@ -44,17 +44,17 @@ export function FasilitasSection() {
           {fasilitas.map((item) => (
             <div
               key={item.title}
-              className="bg-white rounded-2xl p-8 text-center shadow-[0_4px_20px_rgba(0,53,39,0.08)] hover:shadow-[0_8px_30px_rgba(0,53,39,0.12)] transition-shadow"
+              className="bg-white border border-border rounded-2xl p-7 text-center shadow-sm hover:border-brand-ocean/40 hover:shadow-md transition-all"
             >
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald/5 text-emerald mb-5">
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-brand-ice text-brand-royal mb-5">
                 {item.icon}
               </div>
 
-              <h3 className="font-serif text-xl font-semibold text-emerald mb-2">
+              <h3 className="font-serif text-xl font-semibold text-brand-navy mb-2">
                 {item.title}
               </h3>
 
-              <p className="text-emerald/60 font-sans text-sm leading-relaxed">
+              <p className="text-brand-body font-sans text-sm leading-relaxed">
                 {item.desc}
               </p>
             </div>

@@ -142,12 +142,13 @@ export function RegistrationForm() {
   }
 
   return (
-    <main className="min-h-screen bg-cream">
-      {/* Top App Bar — fixed, sesuai Stitch design */}
-      <header className="fixed top-0 w-full z-50 bg-cream h-16 flex items-center px-4 border-b border-emerald/5">
+    <main className="min-h-screen bg-background">
+      {/* Top App Bar */}
+      <header className="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-sm h-16 flex items-center px-4 border-b border-border">
         <Link
           href="/"
-          className="w-10 h-10 flex items-center justify-center text-emerald hover:opacity-80 transition-opacity"
+          aria-label="Kembali ke beranda"
+          className="w-10 h-10 flex items-center justify-center text-brand-navy hover:text-brand-royal transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
         >
           <svg
             className="w-6 h-6"
@@ -163,7 +164,7 @@ export function RegistrationForm() {
             />
           </svg>
         </Link>
-        <h1 className="ml-2 font-serif text-lg font-semibold text-emerald">
+        <h1 className="ml-2 font-serif text-lg font-semibold text-brand-navy">
           Registration
         </h1>
       </header>
@@ -173,38 +174,38 @@ export function RegistrationForm() {
         className="pt-20 pb-32 px-4 flex flex-col gap-4 max-w-lg mx-auto"
       >
         {/* Header Card */}
-        <section className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)]">
-          <h1 className="font-serif text-xl font-bold text-emerald">
+        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm">
+          <h1 className="font-serif text-xl font-bold text-brand-navy">
             Pendaftaran Peserta
           </h1>
-          <p className="font-sans text-sm text-emerald/60 mt-1">
+          <p className="font-sans text-sm text-muted-foreground mt-1">
             Dauroh Ilmiah Kalbar — 21-23 Agustus 2026
           </p>
         </section>
 
         {/* Deskripsi Pendaftaran */}
-        <section className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)] flex flex-col gap-4">
-          <h2 className="font-serif text-3xl font-bold text-emerald text-center">
+        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="font-serif text-3xl font-bold text-brand-navy text-center">
             BISMILLAH
           </h2>
-          <p className="font-serif text-lg font-bold text-brown text-center leading-snug">
+          <p className="font-serif text-lg font-bold text-brand-royal text-center leading-snug">
             Hadirilah ! DAUROH ILMIAH KALIMANTAN BARAT di Manis Raya 2026
           </p>
-          <p className="font-sans text-sm text-emerald/70 leading-relaxed text-justify">
+          <p className="font-sans text-sm text-brand-body leading-relaxed">
             Bagi peserta yang berasal dari luar Kabupaten Sintang, baik yang
             akan menginap maupun tidak menginap, diharapkan untuk melakukan
             registrasi terlebih dahulu melalui formulir pendaftaran berikut ini.
           </p>
-          <h3 className="text-[12px] font-sans font-semibold tracking-[0.2em] text-brown uppercase">
+          <h3 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
             Konfirmasi Pendaftaran
           </h3>
-          <p className="font-sans text-sm text-emerald/70 leading-relaxed text-justify">
+          <p className="font-sans text-sm text-brand-body leading-relaxed">
             Peserta yang telah melakukan pendaftaran diharapkan untuk
             mengonfirmasi pendaftarannya kepada panitia sebagai bentuk
             verifikasi data. Apabila mengalami kesulitan dalam mengisi formulir,
             silakan hubungi Panitia:
           </p>
-          <p className="font-sans text-sm text-emerald/70">
+          <p className="font-sans text-sm text-brand-body">
             <a
               href={buildWhatsAppUrl(
                 ABU_YUSUF,
@@ -212,12 +213,12 @@ export function RegistrationForm() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald font-semibold underline underline-offset-2 hover:text-gold transition-colors"
+              className="text-brand-sky font-semibold underline underline-offset-2 hover:text-brand-royal transition-colors"
             >
               Abu Yusuf
             </a>
           </p>
-          <p className="font-sans text-sm text-emerald/70">
+          <p className="font-sans text-sm text-brand-body">
             <a
               href={buildWhatsAppUrl(
                 PANITIA_KONFIRMASI_WA,
@@ -225,7 +226,7 @@ export function RegistrationForm() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald font-semibold underline underline-offset-2 hover:text-gold transition-colors"
+              className="text-brand-sky font-semibold underline underline-offset-2 hover:text-brand-royal transition-colors"
             >
               Ustadz Abu Zur&apos;ah
             </a>
@@ -233,55 +234,55 @@ export function RegistrationForm() {
         </section>
 
         {/* Data Diri */}
-        <section className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)] flex flex-col gap-4">
-          <h2 className="text-[12px] font-sans font-semibold tracking-[0.2em] text-brown uppercase">
+        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
             DATA DIRI
           </h2>
 
           <div className="space-y-1">
-            <label className="font-sans text-sm font-semibold text-emerald/80">
+            <label className="font-sans text-sm font-semibold text-brand-navy">
               Nama Lengkap
             </label>
             <input
               type="text"
               placeholder="Masukkan nama lengkap"
               {...register("nama")}
-              className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
             />
             {errors.nama && (
-              <p className="text-danger font-sans text-xs mt-1">
+              <p className="text-destructive font-sans text-xs mt-1">
                 {errors.nama.message}
               </p>
             )}
           </div>
 
           <div className="space-y-1">
-            <label className="font-sans text-sm font-semibold text-emerald/80">
+            <label className="font-sans text-sm font-semibold text-brand-navy">
               Nomor WhatsApp
             </label>
             <input
               type="tel"
               placeholder="08xxxxxxxxxx"
               {...register("nomor_wa")}
-              className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
             />
-            <p className="text-[12px] text-emerald/60 italic mt-1">
+            <p className="text-[12px] text-muted-foreground italic mt-1">
               Mulai dengan 08 atau 628
             </p>
             {errors.nomor_wa && (
-              <p className="text-danger font-sans text-xs mt-1">
+              <p className="text-destructive font-sans text-xs mt-1">
                 {errors.nomor_wa.message}
               </p>
             )}
           </div>
 
           <div className="space-y-1">
-            <label className="font-sans text-sm font-semibold text-emerald/80">
+            <label className="font-sans text-sm font-semibold text-brand-navy">
               Asal (Kabupaten/Kota)
             </label>
             <select
               {...register("asal")}
-              className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors appearance-none"
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors appearance-none"
             >
               <option value="">Pilih Kabupaten/Kota</option>
               {KABUPATEN_KALBAR.map((kab) => (
@@ -291,14 +292,14 @@ export function RegistrationForm() {
               ))}
             </select>
             {errors.asal && (
-              <p className="text-danger font-sans text-xs mt-1">
+              <p className="text-destructive font-sans text-xs mt-1">
                 {errors.asal.message}
               </p>
             )}
           </div>
 
           <div className="space-y-1">
-            <label className="font-sans text-sm font-semibold text-emerald/80">
+            <label className="font-sans text-sm font-semibold text-brand-navy">
               Jenis Kelamin
             </label>
             <div className="flex gap-4">
@@ -308,9 +309,9 @@ export function RegistrationForm() {
                   value="ikhwan"
                   checked={jenisKelamin === "ikhwan"}
                   onChange={() => setValue("jenis_kelamin", "ikhwan")}
-                  className="w-4 h-4 text-emerald border-emerald/30 focus:ring-emerald/20"
+                  className="w-4 h-4 text-brand-royal border-border focus:ring-brand-ocean/30"
                 />
-                <span className="font-sans text-sm text-emerald">Laki-laki</span>
+                <span className="font-sans text-sm text-brand-navy">Laki-laki</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -318,27 +319,27 @@ export function RegistrationForm() {
                   value="akhwat"
                   checked={jenisKelamin === "akhwat"}
                   onChange={() => setValue("jenis_kelamin", "akhwat")}
-                  className="w-4 h-4 text-emerald border-emerald/30 focus:ring-emerald/20"
+                  className="w-4 h-4 text-brand-royal border-border focus:ring-brand-ocean/30"
                 />
-                <span className="font-sans text-sm text-emerald">Perempuan</span>
+                <span className="font-sans text-sm text-brand-navy">Perempuan</span>
               </label>
             </div>
             {errors.jenis_kelamin && (
-              <p className="text-danger font-sans text-xs mt-1">
+              <p className="text-destructive font-sans text-xs mt-1">
                 {errors.jenis_kelamin.message}
               </p>
             )}
           </div>
 
           <div className="flex items-center justify-between py-2">
-            <span className="font-sans text-sm font-semibold text-emerald/80">
+            <span className="font-sans text-sm font-semibold text-brand-navy">
               Menginap selama acara?
             </span>
             <button
               type="button"
               onClick={() => setValue("menginap", !menginap)}
               className={`relative w-12 h-6 rounded-full transition-colors ${
-                menginap ? "bg-emerald" : "bg-emerald/20"
+                menginap ? "bg-brand-royal" : "bg-border"
               }`}
             >
               <span
@@ -352,10 +353,10 @@ export function RegistrationForm() {
           {/* Status asatidzah pendaftar — menandai pendaftar yang termasuk asatidzah (tidak menambah headcount) */}
           <div className="flex items-center justify-between py-2">
             <div>
-              <span className="font-sans text-sm font-semibold text-emerald/80">
+              <span className="font-sans text-sm font-semibold text-brand-navy">
                 Saya asatidzah
               </span>
-              <p className="text-[12px] text-emerald/60 italic mt-1 max-w-72">
+              <p className="text-[12px] text-muted-foreground italic mt-1 max-w-72">
                 Asatidzah adalah orang dewasa. Jika diaktifkan, Anda otomatis
                 dihitung sebagai asatidzah (1) dan dikeluarkan dari hitungan
                 Ikhwan/Akhwat Dewasa.
@@ -365,7 +366,7 @@ export function RegistrationForm() {
               type="button"
               onClick={() => setValue("is_asatidzah", !isAsatidzah)}
               className={`relative w-12 h-6 rounded-full transition-colors ${
-                isAsatidzah ? "bg-emerald" : "bg-emerald/20"
+                isAsatidzah ? "bg-brand-royal" : "bg-border"
               }`}
             >
               <span
@@ -378,20 +379,20 @@ export function RegistrationForm() {
         </section>
 
         {/* Rombongan */}
-        <section className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)] flex flex-col gap-4">
-          <h2 className="text-[12px] font-sans font-semibold tracking-[0.2em] text-brown uppercase">
+        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
             ROMBONGAN
           </h2>
 
           <div className="flex items-center justify-between py-2">
-            <span className="font-sans text-sm font-semibold text-emerald/80">
+            <span className="font-sans text-sm font-semibold text-brand-navy">
               Saya membawa rombongan
             </span>
             <button
               type="button"
               onClick={() => setValue("membawa_rombongan", !membawaRombongan)}
               className={`relative w-12 h-6 rounded-full transition-colors ${
-                membawaRombongan ? "bg-emerald" : "bg-emerald/20"
+                membawaRombongan ? "bg-brand-royal" : "bg-border"
               }`}
             >
               <span
@@ -405,7 +406,7 @@ export function RegistrationForm() {
           {membawaRombongan && (
             <div className="flex flex-col gap-4">
               <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-emerald/80">
+                <label className="font-sans text-sm font-semibold text-brand-navy">
                   Ikhwan: Dewasa
                 </label>
                 <input
@@ -413,17 +414,17 @@ export function RegistrationForm() {
                   min={0}
                   placeholder="0"
                   {...register("rombongan_ikhwan_dewasa")}
-                  className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
                 />
                 {errors.rombongan_ikhwan_dewasa && (
-                  <p className="text-danger font-sans text-xs mt-1">
+                  <p className="text-destructive font-sans text-xs mt-1">
                     {errors.rombongan_ikhwan_dewasa.message}
                   </p>
                 )}
               </div>
 
               <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-emerald/80">
+                <label className="font-sans text-sm font-semibold text-brand-navy">
                   Ikhwan: Anak (&lt;12 thn)
                 </label>
                 <input
@@ -431,17 +432,17 @@ export function RegistrationForm() {
                   min={0}
                   placeholder="0"
                   {...register("rombongan_ikhwan_anak")}
-                  className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
                 />
                 {errors.rombongan_ikhwan_anak && (
-                  <p className="text-danger font-sans text-xs mt-1">
+                  <p className="text-destructive font-sans text-xs mt-1">
                     {errors.rombongan_ikhwan_anak.message}
                   </p>
                 )}
               </div>
 
               <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-emerald/80">
+                <label className="font-sans text-sm font-semibold text-brand-navy">
                   Akhwat: Dewasa
                 </label>
                 <input
@@ -449,17 +450,17 @@ export function RegistrationForm() {
                   min={0}
                   placeholder="0"
                   {...register("rombongan_akhwat_dewasa")}
-                  className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
                 />
                 {errors.rombongan_akhwat_dewasa && (
-                  <p className="text-danger font-sans text-xs mt-1">
+                  <p className="text-destructive font-sans text-xs mt-1">
                     {errors.rombongan_akhwat_dewasa.message}
                   </p>
                 )}
               </div>
 
               <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-emerald/80">
+                <label className="font-sans text-sm font-semibold text-brand-navy">
                   Akhwat: Anak (&lt;12 thn)
                 </label>
                 <input
@@ -467,17 +468,17 @@ export function RegistrationForm() {
                   min={0}
                   placeholder="0"
                   {...register("rombongan_akhwat_anak")}
-                  className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
                 />
                 {errors.rombongan_akhwat_anak && (
-                  <p className="text-danger font-sans text-xs mt-1">
+                  <p className="text-destructive font-sans text-xs mt-1">
                     {errors.rombongan_akhwat_anak.message}
                   </p>
                 )}
               </div>
 
               <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-emerald/80">
+                <label className="font-sans text-sm font-semibold text-brand-navy">
                   Ada berapa asatidzah lain dalam rombongan? (selain Anda)
                 </label>
                 <input
@@ -485,20 +486,20 @@ export function RegistrationForm() {
                   min={0}
                   placeholder="0"
                   {...register("jumlah_asatidzah")}
-                  className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
                 />
-                <p className="text-[12px] text-emerald/60 italic mt-1">
+                <p className="text-[12px] text-muted-foreground italic mt-1">
                   Isi 0 jika tidak ada asatidzah lain dari rombongan. Jumlah
                   tidak boleh melebihi jumlah orang dewasa.
                 </p>
                 {isAsatidzah && (
-                  <p className="text-[12px] text-emerald font-medium mt-1">
+                  <p className="text-[12px] text-brand-royal font-medium mt-1">
                     Total asatidzah: {1 + (Number(jumlahAsatidzah) || 0)}{" "}
                     (termasuk Anda)
                   </p>
                 )}
                 {errors.jumlah_asatidzah && (
-                  <p className="text-danger font-sans text-xs mt-1">
+                  <p className="text-destructive font-sans text-xs mt-1">
                     {errors.jumlah_asatidzah.message}
                   </p>
                 )}
@@ -509,20 +510,20 @@ export function RegistrationForm() {
 
         {/* Amir Safar — hanya relevan saat membawa rombongan */}
         {membawaRombongan && (
-          <section className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)] flex flex-col gap-4">
-            <h2 className="text-[12px] font-sans font-semibold tracking-[0.2em] text-brown uppercase">
+          <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+            <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
               AMIR SAFAR
             </h2>
 
             <div className="flex items-center justify-between py-2">
-              <span className="font-sans text-sm font-semibold text-emerald/80">
+              <span className="font-sans text-sm font-semibold text-brand-navy">
                 Bukan anda?
               </span>
               <button
                 type="button"
                 onClick={() => setAmirNotSelf(!amirNotSelf)}
                 className={`relative w-12 h-6 rounded-full transition-colors ${
-                  amirNotSelf ? "bg-emerald" : "bg-emerald/20"
+                  amirNotSelf ? "bg-brand-royal" : "bg-border"
                 }`}
               >
                 <span
@@ -534,10 +535,10 @@ export function RegistrationForm() {
             </div>
 
             <div className="space-y-1">
-              <label className="font-sans text-sm font-semibold text-emerald/80">
+              <label className="font-sans text-sm font-semibold text-brand-navy">
                 Siapa amir safar?
               </label>
-              <p className="text-[12px] text-emerald/60 italic">
+              <p className="text-[12px] text-muted-foreground italic">
                 Amir safar memimpin perjalanan rombongan
               </p>
               {amirNotSelf ? (
@@ -545,15 +546,15 @@ export function RegistrationForm() {
                   type="text"
                   placeholder="Masukkan nama amir safar"
                   {...register("amir_safar")}
-                  className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
                 />
               ) : (
-                <p className="font-sans text-sm text-emerald">
+                <p className="font-sans text-sm text-brand-navy">
                   {nama ? `Anda — ${nama}` : "Anda"}
                 </p>
               )}
               {errors.amir_safar && (
-                <p className="text-danger font-sans text-xs mt-1">
+                <p className="text-destructive font-sans text-xs mt-1">
                   {errors.amir_safar.message}
                 </p>
               )}
@@ -563,20 +564,20 @@ export function RegistrationForm() {
 
         {/* Driver — hanya saat rombongan & kendaraan pribadi (motor/mobil), tersembunyi saat angkutan umum */}
         {membawaRombongan && jenisKendaraan !== "angkutan_umum" && (
-          <section className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)] flex flex-col gap-4">
-            <h2 className="text-[12px] font-sans font-semibold tracking-[0.2em] text-brown uppercase">
+          <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+            <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
               DRIVER
             </h2>
 
             <div className="flex items-center justify-between py-2">
-              <span className="font-sans text-sm font-semibold text-emerald/80">
+              <span className="font-sans text-sm font-semibold text-brand-navy">
                 Bukan anda?
               </span>
               <button
                 type="button"
                 onClick={() => setDriverNotSelf(!driverNotSelf)}
                 className={`relative w-12 h-6 rounded-full transition-colors ${
-                  driverNotSelf ? "bg-emerald" : "bg-emerald/20"
+                  driverNotSelf ? "bg-brand-royal" : "bg-border"
                 }`}
               >
                 <span
@@ -588,10 +589,10 @@ export function RegistrationForm() {
             </div>
 
             <div className="space-y-1">
-              <label className="font-sans text-sm font-semibold text-emerald/80">
+              <label className="font-sans text-sm font-semibold text-brand-navy">
                 Siapa driver?
               </label>
-              <p className="text-[12px] text-emerald/60 italic">
+              <p className="text-[12px] text-muted-foreground italic">
                 Driver mengendarai kendaraan rombongan
               </p>
               {driverNotSelf ? (
@@ -599,15 +600,15 @@ export function RegistrationForm() {
                   type="text"
                   placeholder="Masukkan nama driver"
                   {...register("driver")}
-                  className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
                 />
               ) : (
-                <p className="font-sans text-sm text-emerald">
+                <p className="font-sans text-sm text-brand-navy">
                   {nama ? `Anda — ${nama}` : "Anda"}
                 </p>
               )}
               {errors.driver && (
-                <p className="text-danger font-sans text-xs mt-1">
+                <p className="text-destructive font-sans text-xs mt-1">
                   {errors.driver.message}
                 </p>
               )}
@@ -640,8 +641,8 @@ export function RegistrationForm() {
         />
 
         {/* Kendaraan */}
-        <section className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)] flex flex-col gap-4">
-          <h2 className="text-[12px] font-sans font-semibold tracking-[0.2em] text-brown uppercase">
+        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
             KENDARAAN
           </h2>
 
@@ -658,20 +659,20 @@ export function RegistrationForm() {
                 }
                 className={`flex flex-col items-center gap-2 p-4 rounded-xl border transition-all duration-300 ${
                   jenisKendaraan === k.value
-                    ? "border-gold bg-gold/10"
-                    : "border-emerald/20 bg-white"
+                    ? "border-brand-royal bg-brand-ice"
+                    : "border-border bg-white hover:border-brand-ocean/40"
                 }`}
               >
                 <span
                   className={
-                    jenisKendaraan === k.value ? "text-gold" : "text-emerald"
+                    jenisKendaraan === k.value ? "text-brand-royal" : "text-brand-body"
                   }
                 >
                   {kendaraanIcons[k.value]}
                 </span>
                 <span
                   className={`text-[12px] font-sans font-semibold ${
-                    jenisKendaraan === k.value ? "text-emerald" : "text-emerald"
+                    jenisKendaraan === k.value ? "text-brand-navy" : "text-brand-body"
                   }`}
                 >
                   {k.label}
@@ -682,8 +683,8 @@ export function RegistrationForm() {
         </section>
 
         {/* Keterangan — catatan tambahan opsional */}
-        <section className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)] flex flex-col gap-4">
-          <h2 className="text-[12px] font-sans font-semibold tracking-[0.2em] text-brown uppercase">
+        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+          <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
             KETERANGAN
           </h2>
 
@@ -693,13 +694,13 @@ export function RegistrationForm() {
               maxLength={MAX_KETERANGAN_LENGTH}
               placeholder="Catatan tambahan (opsional, maksimal 500 karakter)"
               {...register("keterangan")}
-              className="w-full bg-cream-muted border border-emerald/20 rounded-xl px-4 py-3 font-sans text-sm focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors resize-none"
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors resize-none"
             />
             <div className="flex items-center justify-between">
-              <p className="text-danger font-sans text-xs mt-1">
+              <p className="text-destructive font-sans text-xs mt-1">
                 {errors.keterangan?.message}
               </p>
-              <span className="text-[12px] text-emerald/60 ml-auto">
+              <span className="text-[12px] text-muted-foreground ml-auto">
                 {keterangan?.length ?? 0}/{MAX_KETERANGAN_LENGTH}
               </span>
             </div>
@@ -711,7 +712,7 @@ export function RegistrationForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-gold text-emerald font-sans font-bold py-4 px-8 rounded-xl hover:bg-gold/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 shadow-lg"
+            className="w-full bg-brand-royal text-white font-sans font-bold py-4 px-8 rounded-xl hover:bg-brand-ocean transition-colors disabled:opacity-60 flex items-center justify-center gap-2 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean focus-visible:ring-offset-2"
           >
             {submitting ? (
               <>

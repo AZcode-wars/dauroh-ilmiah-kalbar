@@ -12,15 +12,15 @@ export function CTASection({ contactWa }: CTASectionProps) {
   );
 
   return (
-    <section id="cta" className="py-12 md:py-20 px-4">
+    <section id="cta" className="py-14 md:py-20 px-4 bg-background">
       <div className="max-w-3xl mx-auto text-center">
-        <div className="bg-linear-to-br from-emerald to-emerald-soft rounded-3xl p-10 md:p-16 shadow-[0_8px_40px_rgba(0,53,39,0.15)]">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-cream leading-snug mb-5">
+        <div className="bg-hero-gradient rounded-3xl p-8 md:p-14 shadow-lg border border-white/10">
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-white leading-snug mb-5">
             Siap mengikuti{" "}
-            <span className="text-gold">Dauroh Ilmiah Kalbar</span>?
+            <span className="text-brand-gold">Dauroh Ilmiah Kalbar</span>?
           </h2>
 
-          <p className="text-cream/70 font-sans text-lg leading-relaxed mb-8 max-w-xl mx-auto">
+          <p className="text-slate-200 font-sans text-base md:text-lg leading-relaxed mb-8 max-w-xl mx-auto">
             Jangan tunda lagi. Daftarkan diri, keluarga, dan rombongan Anda
             sekarang juga untuk mendapatkan pengalaman belajar bersama asatidzah
             kibar.
@@ -29,7 +29,7 @@ export function CTASection({ contactWa }: CTASectionProps) {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <RegisterLoadingLink
               href="/register"
-              className="inline-flex items-center justify-center gap-2 bg-gold text-emerald font-sans font-semibold px-8 py-3.5 rounded-xl hover:bg-gold/90 transition-colors text-base"
+              className="inline-flex items-center justify-center gap-2 bg-brand-gold text-brand-navy font-sans font-bold px-8 py-3.5 rounded-xl hover:bg-brand-amber transition-colors text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Daftar Sekarang
             </RegisterLoadingLink>
@@ -38,7 +38,7 @@ export function CTASection({ contactWa }: CTASectionProps) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 border-2 border-cream/30 text-cream font-sans font-semibold px-8 py-3.5 rounded-xl hover:bg-cream/10 transition-colors text-base"
+              className="inline-flex items-center justify-center gap-2 border-2 border-white/40 text-white font-sans font-semibold px-8 py-3.5 rounded-xl hover:bg-white/10 transition-colors text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             >
               <svg
                 className="w-5 h-5"
@@ -57,7 +57,7 @@ export function CTASection({ contactWa }: CTASectionProps) {
             </a>
           </div>
 
-          <p className="text-cream/50 font-sans text-sm mt-6">
+          <p className="text-slate-300 font-sans text-sm mt-6">
             * Pendaftaran akan ditutup otomatis jika sudah melebihi batas waktu
             yang ditentukan.
           </p>

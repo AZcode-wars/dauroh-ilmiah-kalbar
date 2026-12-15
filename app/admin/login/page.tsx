@@ -42,15 +42,15 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-cream p-4">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-sm">
-        <div className="rounded-lg border border-[#e2e8f0] bg-white p-8 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+        <div className="rounded-xl border border-border bg-white p-8 shadow-sm">
           {/* Logo / Brand */}
           <div className="mb-8 text-center">
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald text-white">
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-brand-navy text-brand-gold">
               <LibraryBig className="h-7 w-7" />
             </div>
-            <h1 className="font-serif text-2xl font-bold text-emerald">
+            <h1 className="font-serif text-2xl font-bold text-brand-navy">
               Dauroh Manis Raya
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -70,8 +70,9 @@ export default function AdminLoginPage() {
               />
               <button
                 type="button"
+                aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -90,7 +91,7 @@ export default function AdminLoginPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-emerald hover:bg-emerald-soft"
+              className="w-full bg-brand-royal hover:bg-brand-ocean text-white"
             >
               {loading ? "Memproses login anda..." : "Masuk"}
             </Button>

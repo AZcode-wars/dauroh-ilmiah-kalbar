@@ -113,7 +113,7 @@ export default function SummaryCards() {
         {CARD_DEFS.map((def) => (
           <div
             key={def.key}
-            className="animate-pulse rounded-lg border border-[#e2e8f0] bg-white p-4"
+            className="animate-pulse rounded-lg border border-border bg-white p-4"
           >
             <div className="mb-2 h-3 w-20 rounded bg-gray-100" />
             <div className="h-7 w-16 rounded bg-gray-100" />
@@ -136,46 +136,46 @@ export default function SummaryCards() {
         return (
           <div
             key={def.key}
-            className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-lg border border-[#e2e8f0] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
+            className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-lg border border-border bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
             style={{
               animationDelay: `${index * 80}ms`,
               animationFillMode: "backwards",
             }}
           >
-            <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#64748b]">
-              <Icon className="h-3.5 w-3.5 text-emerald" />
+            <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <Icon className="h-3.5 w-3.5 text-brand-sky" />
               {def.label}
               {isPaketMakan && (
                 <Dialog>
                   <DialogTrigger asChild>
-                    <button className="ml-auto rounded-full p-0.5 text-[#64748b] hover:text-emerald hover:bg-emerald/5 transition-colors">
+                    <button type="button" aria-label="Lihat rincian" className="ml-auto rounded-full p-0.5 text-muted-foreground hover:text-brand-royal hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean">
                       <Info className="h-3.5 w-3.5" />
                     </button>
                   </DialogTrigger>
                   <DialogContent className="max-w-sm">
                     <DialogHeader>
-                      <DialogTitle className="font-serif text-emerald">
+                      <DialogTitle className="font-serif text-brand-navy">
                         Rincian Paket Makan
                       </DialogTitle>
                     </DialogHeader>
                     <div className="space-y-3 text-sm text-gray-700">
-                      <div className="flex items-center justify-between rounded-lg bg-emerald/5 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
                         <span className="font-semibold">
                           Paket Makan Peserta
                         </span>
-                        <span className="font-serif text-xl font-bold text-emerald">
+                        <span className="font-serif text-xl font-bold text-brand-royal">
                           {summary.total_peserta_non_asatidzah ?? 0} peserta × 5
                         </span>
                       </div>
-                      <div className="border-t border-[#e2e8f0] pt-3">
-                        <div className="text-xs font-semibold uppercase tracking-wide text-[#64748b]">
+                      <div className="border-t border-border pt-3">
+                        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                           Rincian per Gender
                         </div>
                         <div className="mt-2 space-y-2">
-                          <div className="rounded-lg bg-emerald/5 px-4 py-3">
+                          <div className="rounded-lg bg-brand-ice px-4 py-3">
                             <div className="flex items-center justify-between">
                               <span className="font-semibold">Paket Makan Ikhwan</span>
-                              <span className="font-serif text-lg font-bold text-emerald">
+                              <span className="font-serif text-lg font-bold text-brand-royal">
                                 {(summary.total_ikhwan_dewasa ?? 0) + (summary.total_anak_laki ?? 0)} × 5
                               </span>
                             </div>
@@ -183,10 +183,10 @@ export default function SummaryCards() {
                               Dewasa: {summary.total_ikhwan_dewasa ?? 0} · Anak: {summary.total_anak_laki ?? 0}
                             </p>
                           </div>
-                          <div className="rounded-lg bg-emerald/5 px-4 py-3">
+                          <div className="rounded-lg bg-brand-ice px-4 py-3">
                             <div className="flex items-center justify-between">
                               <span className="font-semibold">Paket Makan Akhwat</span>
-                              <span className="font-serif text-lg font-bold text-emerald">
+                              <span className="font-serif text-lg font-bold text-brand-royal">
                                 {(summary.total_akhwat_dewasa ?? 0) + (summary.total_anak_perempuan ?? 0)} × 5
                               </span>
                             </div>
@@ -196,22 +196,22 @@ export default function SummaryCards() {
                           </div>
                         </div>
                       </div>
-                      <div className="flex items-center justify-between rounded-lg bg-gold/10 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
                         <span className="font-semibold">
                           Total makan selama acara
                         </span>
-                        <span className="font-serif text-xl font-bold text-brown">
+                        <span className="font-serif text-xl font-bold text-brand-navy">
                           5 kali
                         </span>
                       </div>
-                      <div className="flex items-center justify-between rounded-lg bg-emerald/5 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
                         <span className="font-semibold">Paket per orang</span>
-                        <span className="font-serif text-xl font-bold text-emerald">
+                        <span className="font-serif text-xl font-bold text-brand-royal">
                           5 kali makan
                         </span>
                       </div>
-                      <div className="border-t border-[#e2e8f0] pt-3">
-                        <div className="text-xs font-semibold uppercase tracking-wide text-[#64748b]">
+                      <div className="border-t border-border pt-3">
+                        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                           Rincian 5 kali makan
                         </div>
                         <p className="mt-1 text-xs text-muted-foreground">
@@ -230,30 +230,30 @@ export default function SummaryCards() {
               {isTotalPeserta && (
                 <Dialog>
                   <DialogTrigger asChild>
-                    <button className="ml-auto rounded-full p-0.5 text-[#64748b] hover:text-emerald hover:bg-emerald/5 transition-colors">
+                    <button type="button" aria-label="Lihat rincian" className="ml-auto rounded-full p-0.5 text-muted-foreground hover:text-brand-royal hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean">
                       <Info className="h-3.5 w-3.5" />
                     </button>
                   </DialogTrigger>
                   <DialogContent className="max-w-sm">
                     <DialogHeader>
-                      <DialogTitle className="font-serif text-emerald">
+                      <DialogTitle className="font-serif text-brand-navy">
                         Rincian Total Peserta
                       </DialogTitle>
                     </DialogHeader>
                     <div className="space-y-3 text-sm text-gray-700">
-                      <div className="flex items-center justify-between rounded-lg bg-emerald/5 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
                         <span className="font-semibold">
                           Total Peserta (Selain Asatidzah)
                         </span>
-                        <span className="font-serif text-xl font-bold text-emerald">
+                        <span className="font-serif text-xl font-bold text-brand-royal">
                           {summary.total_peserta_non_asatidzah ?? 0}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between rounded-lg bg-gold/10 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
                         <span className="font-semibold">
                           Total Asatidzah Peserta
                         </span>
-                        <span className="font-serif text-xl font-bold text-brown">
+                        <span className="font-serif text-xl font-bold text-brand-navy">
                           {summary.total_asatidzah ?? 0}
                         </span>
                       </div>
@@ -264,32 +264,32 @@ export default function SummaryCards() {
               {isIkhwan && (
                 <Dialog>
                   <DialogTrigger asChild>
-                    <button className="ml-auto rounded-full p-0.5 text-[#64748b] hover:text-emerald hover:bg-emerald/5 transition-colors">
+                    <button type="button" aria-label="Lihat rincian" className="ml-auto rounded-full p-0.5 text-muted-foreground hover:text-brand-royal hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean">
                       <Info className="h-3.5 w-3.5" />
                     </button>
                   </DialogTrigger>
                   <DialogContent className="max-w-sm">
                     <DialogHeader>
-                      <DialogTitle className="font-serif text-emerald">
+                      <DialogTitle className="font-serif text-brand-navy">
                         Rincian Ikhwan
                       </DialogTitle>
                     </DialogHeader>
                     <div className="space-y-3 text-sm text-gray-700">
-                      <div className="flex items-center justify-between rounded-lg bg-emerald/5 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
                         <span className="font-semibold">Dewasa</span>
-                        <span className="font-serif text-xl font-bold text-emerald">
+                        <span className="font-serif text-xl font-bold text-brand-royal">
                           {summary.total_ikhwan_dewasa ?? 0}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between rounded-lg bg-gold/10 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
                         <span className="font-semibold">Anak (laki-laki)</span>
-                        <span className="font-serif text-xl font-bold text-brown">
+                        <span className="font-serif text-xl font-bold text-brand-navy">
                           {summary.total_anak_laki ?? 0}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between rounded-lg bg-emerald/5 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
                         <span className="font-semibold">Total Ikhwan</span>
-                        <span className="font-serif text-xl font-bold text-emerald">
+                        <span className="font-serif text-xl font-bold text-brand-royal">
                           {(summary.total_ikhwan_dewasa ?? 0) + (summary.total_anak_laki ?? 0)}
                         </span>
                       </div>
@@ -300,32 +300,32 @@ export default function SummaryCards() {
               {isAkhwat && (
                 <Dialog>
                   <DialogTrigger asChild>
-                    <button className="ml-auto rounded-full p-0.5 text-[#64748b] hover:text-emerald hover:bg-emerald/5 transition-colors">
+                    <button type="button" aria-label="Lihat rincian" className="ml-auto rounded-full p-0.5 text-muted-foreground hover:text-brand-royal hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean">
                       <Info className="h-3.5 w-3.5" />
                     </button>
                   </DialogTrigger>
                   <DialogContent className="max-w-sm">
                     <DialogHeader>
-                      <DialogTitle className="font-serif text-emerald">
+                      <DialogTitle className="font-serif text-brand-navy">
                         Rincian Akhwat
                       </DialogTitle>
                     </DialogHeader>
                     <div className="space-y-3 text-sm text-gray-700">
-                      <div className="flex items-center justify-between rounded-lg bg-emerald/5 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
                         <span className="font-semibold">Dewasa</span>
-                        <span className="font-serif text-xl font-bold text-emerald">
+                        <span className="font-serif text-xl font-bold text-brand-royal">
                           {summary.total_akhwat_dewasa ?? 0}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between rounded-lg bg-gold/10 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
                         <span className="font-semibold">Anak (perempuan)</span>
-                        <span className="font-serif text-xl font-bold text-brown">
+                        <span className="font-serif text-xl font-bold text-brand-navy">
                           {summary.total_anak_perempuan ?? 0}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between rounded-lg bg-emerald/5 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
                         <span className="font-semibold">Total Akhwat</span>
-                        <span className="font-serif text-xl font-bold text-emerald">
+                        <span className="font-serif text-xl font-bold text-brand-royal">
                           {(summary.total_akhwat_dewasa ?? 0) + (summary.total_anak_perempuan ?? 0)}
                         </span>
                       </div>
@@ -334,7 +334,7 @@ export default function SummaryCards() {
                 </Dialog>
               )}
             </div>
-            <div className="font-serif text-2xl font-bold text-emerald">
+            <div className="font-serif text-2xl font-bold text-brand-navy tabular-nums">
               <AnimatedValue value={val} />
             </div>
           </div>

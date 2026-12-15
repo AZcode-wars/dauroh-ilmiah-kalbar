@@ -11,7 +11,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between shrink-0">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-emerald">
+          <h1 className="font-serif text-2xl font-bold text-brand-navy">
             Dashboard Pendaftar
           </h1>
           <p className="text-sm text-muted-foreground">

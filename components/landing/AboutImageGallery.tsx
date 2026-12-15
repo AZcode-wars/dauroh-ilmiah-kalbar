@@ -223,7 +223,7 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
             <button
               type="button"
               aria-label={`Perbesar gambar: ${active.alt_text}`}
-              className="absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2"
+              className="absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean focus-visible:ring-offset-2"
             >
               <div
                 key={active.id}
@@ -244,7 +244,7 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
                   className="object-contain p-2 rounded-2xl"
                 />
               </div>
-              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald/80 text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-navy/85 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
                 <ZoomIn className="h-5 w-5" />
               </span>
             </button>
@@ -262,7 +262,7 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
               size="icon"
               aria-label="Gambar sebelumnya"
               onClick={() => selectIndex(activeIndex - 1, "prev")}
-              className="pointer-events-none absolute left-3 top-1/2 h-11 w-11 -translate-y-1/2 rounded-full bg-cream/90 text-emerald opacity-0 shadow-md transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 hover:bg-cream"
+              className="pointer-events-none absolute left-3 top-1/2 h-11 w-11 -translate-y-1/2 rounded-full bg-white/95 text-brand-navy opacity-0 shadow-md transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-ocean focus-visible:ring-offset-2 hover:bg-brand-ice"
             >
               <ChevronLeft className="h-5 w-5" />
             </Button>
@@ -272,7 +272,7 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
               size="icon"
               aria-label="Gambar berikutnya"
               onClick={() => selectIndex(activeIndex + 1, "next")}
-              className="pointer-events-none absolute right-3 top-1/2 h-11 w-11 -translate-y-1/2 rounded-full bg-cream/90 text-emerald opacity-0 shadow-md transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 hover:bg-cream"
+              className="pointer-events-none absolute right-3 top-1/2 h-11 w-11 -translate-y-1/2 rounded-full bg-white/95 text-brand-navy opacity-0 shadow-md transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-ocean focus-visible:ring-offset-2 hover:bg-brand-ice"
             >
               <ChevronRight className="h-5 w-5" />
             </Button>
@@ -281,9 +281,9 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
 
         <DialogContent
           hideDefaultClose
-          className="flex max-w-none flex-col border-cream/20 bg-emerald/95 p-3 text-cream md:p-6 h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)]"
+          className="flex max-w-none flex-col border-white/15 bg-brand-navy/95 p-3 text-white md:p-6 h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)]"
         >
-          <DialogTitle className="text-cream">
+          <DialogTitle className="text-white">
             Preview {active.alt_text}
           </DialogTitle>
           <DialogDescription className="sr-only">
@@ -335,7 +335,7 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
               aria-label="Perkecil"
               disabled={zoom <= 100}
               onClick={() => changeZoom(-ZOOM_STEP)}
-              className="h-11 min-h-11 min-w-11 bg-cream text-emerald hover:bg-cream/90 focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2"
+              className="h-11 min-h-11 min-w-11 bg-white text-brand-navy hover:bg-brand-ice focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2"
             >
               <ZoomOut className="h-5 w-5" />
               Perkecil
@@ -346,7 +346,7 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
               aria-label="Perbesar"
               disabled={zoom >= MAX_ZOOM}
               onClick={() => changeZoom(ZOOM_STEP)}
-              className="h-11 min-h-11 min-w-11 bg-cream text-emerald hover:bg-cream/90 focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2"
+              className="h-11 min-h-11 min-w-11 bg-white text-brand-navy hover:bg-brand-ice focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2"
             >
               <ZoomIn className="h-5 w-5" />
               Perbesar
@@ -357,7 +357,7 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
               aria-label="Atur ulang zoom"
               disabled={zoom <= 100}
               onClick={resetView}
-              className="h-11 min-h-11 min-w-11 bg-cream text-emerald hover:bg-cream/90 focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2"
+              className="h-11 min-h-11 min-w-11 bg-white text-brand-navy hover:bg-brand-ice focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2"
             >
               <RotateCcw className="h-5 w-5" />
               Atur ulang zoom
@@ -366,7 +366,7 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
               type="button"
               aria-label="Tutup preview"
               onClick={closeDialog}
-              className="h-11 min-h-11 min-w-11 bg-gold text-brown hover:bg-gold/90 focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2"
+              className="h-11 min-h-11 min-w-11 bg-brand-gold text-brand-navy font-semibold hover:bg-brand-amber focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
             >
               <X className="h-5 w-5" />
               Tutup preview

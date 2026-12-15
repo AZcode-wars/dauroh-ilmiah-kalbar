@@ -69,7 +69,7 @@ export function HeroSection({
   );
 
   return (
-    <section className="relative min-h-screen flex flex-col bg-linear-to-b from-emerald-soft to-emerald overflow-hidden">
+    <section className="relative min-h-screen flex flex-col bg-hero-gradient overflow-hidden">
       {/* Pattern dekoratif islami di background */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
         <svg
@@ -96,25 +96,22 @@ export function HeroSection({
         </svg>
       </div>
 
-      {/* Lingkaran blur dekoratif */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div className="absolute top-10 left-10 w-72 h-72 rounded-full bg-gold blur-3xl" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-cream blur-3xl" />
-      </div>
+      {/* Pattern dekoratif islami halus */}
 
       {/* Navbar fixed dengan efek glassmorphism saat scroll */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-12 py-4 transition-all duration-300 ${
           scrolled
-            ? "bg-emerald-soft/70 backdrop-blur-lg shadow-[0_4px_20px_rgba(0,53,39,0.15)]"
+            ? "bg-brand-navy/85 backdrop-blur-md border-b border-white/10 shadow-[0_4px_20px_rgba(7,33,68,0.25)]"
             : "bg-transparent"
         }`}
       >
         {/* Mobile: hamburger kiri, logo teks tetap */}
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => setSidebarOpen(true)}
-            className="md:hidden p-1 text-cream hover:text-gold transition-colors"
+            className="md:hidden p-2 -ml-1 rounded-lg text-white hover:text-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors"
             aria-label="Buka menu"
           >
             <svg
@@ -132,7 +129,7 @@ export function HeroSection({
             </svg>
           </button>
 
-          <Link href="/" className="flex gap-2 text-cream items-center">
+          <Link href="/" className="flex gap-2 text-white items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-lg">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 500 500"
@@ -155,7 +152,7 @@ export function HeroSection({
             <Link
               key={item.label}
               href={item.href}
-              className="text-cream/70 hover:text-cream font-sans text-sm font-medium transition-colors"
+              className="text-slate-200 hover:text-white font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded"
             >
               {item.label}
             </Link>
@@ -163,7 +160,7 @@ export function HeroSection({
 
           <Link
             href="/register"
-            className="bg-gold text-emerald font-sans font-semibold text-sm px-5 py-2 rounded-xl hover:bg-gold/90 transition-colors"
+            className="bg-brand-gold text-brand-navy font-sans font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-brand-amber transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Daftar
           </Link>
@@ -180,15 +177,15 @@ export function HeroSection({
 
       {/* Mobile sidebar panel */}
       <div
-        className={`fixed top-0 left-0 z-50 h-full w-72 bg-cream shadow-2xl md:hidden transform transition-transform duration-300 ${
+        className={`fixed top-0 left-0 z-50 h-full w-72 bg-white shadow-2xl md:hidden transform transition-transform duration-300 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Header sidebar */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-emerald/10">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-border">
           <Link
             href="/"
-            className="flex items-center gap-2 text-emerald"
+            className="flex items-center gap-2 text-brand-navy"
             onClick={closeSidebar}
           >
             <svg
@@ -206,8 +203,9 @@ export function HeroSection({
           </Link>
 
           <button
+            type="button"
             onClick={closeSidebar}
-            className="p-1 text-emerald/50 hover:text-emerald transition-colors"
+            className="p-2 text-muted-foreground hover:text-brand-navy transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
             aria-label="Tutup menu"
           >
             <svg
@@ -233,7 +231,7 @@ export function HeroSection({
               key={item.label}
               href={item.href}
               onClick={closeSidebar}
-              className="block px-4 py-3 rounded-xl text-emerald/70 hover:text-emerald hover:bg-emerald/5 font-sans text-sm font-medium transition-colors"
+              className="block px-4 py-3 rounded-xl text-brand-body hover:text-brand-royal hover:bg-brand-ice font-sans text-sm font-medium transition-colors"
             >
               {item.label}
             </Link>
@@ -241,14 +239,14 @@ export function HeroSection({
         </div>
 
         {/* Divider */}
-        <div className="mx-5 border-t border-emerald/10" />
+        <div className="mx-5 border-t border-border" />
 
         {/* CTA di sidebar */}
         <div className="px-5 pt-6">
           <RegisterLoadingLink
             href="/register"
             onClick={closeSidebar}
-            className="flex items-center justify-center gap-2 w-full bg-gold text-emerald font-sans font-semibold px-6 py-3 rounded-xl hover:bg-gold/90 transition-colors"
+            className="flex items-center justify-center gap-2 w-full bg-brand-royal text-white font-sans font-semibold px-6 py-3 rounded-xl hover:bg-brand-ocean transition-colors"
           >
             Daftar Sekarang
             <svg
@@ -271,36 +269,37 @@ export function HeroSection({
       {/* Konten hero — pt-16 mengimbangi tinggi fixed navbar */}
       <div className="relative z-10 flex-1 flex items-center justify-center px-4 pt-16">
         <div className="text-center max-w-3xl mx-auto">
-          {/* Badge tanggal */}
+          {/* Badge tanggal & pengumuman */}
           <AnimateOnMount delay={100}>
-            <div className="flex flex-wrap gap-2 justify-center mb-5">
-              <span className="inline-flex gap-1.5 bg-cream/10 text-cream/80 text-xs font-sans font-medium px-3 py-1.5 rounded-full border border-cream/20">
-                <span className="flex items-start shrink-0">
-                  <CalendarDays size={15} />
-                </span>
+            <div className="flex flex-wrap gap-2 justify-center mb-6">
+              <span className="inline-flex items-center bg-brand-amber text-brand-navy text-xs font-sans font-bold tracking-wider uppercase px-3 py-1.5 rounded-full">
+                Terbuka Untuk Umum
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs font-sans font-medium px-3 py-1.5 rounded-full border border-white/20">
+                <CalendarDays size={15} className="text-brand-gold shrink-0" />
                 {eventDateLabel}
               </span>
-              <span className="inline-flex gap-1.5 bg-cream/10 text-cream/50 text-xs font-sans font-medium px-3 py-1.5 rounded-full border border-cream/20">
-                <MapPin size={15} />
+              <span className="inline-flex items-center gap-1.5 bg-white/10 text-slate-200 text-xs font-sans font-medium px-3 py-1.5 rounded-full border border-white/20">
+                <MapPin size={15} className="text-brand-sky shrink-0" />
                 {eventLocationLabel}
               </span>
             </div>
           </AnimateOnMount>
 
           <AnimateOnMount delay={200}>
-            <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-cream leading-tight md:leading-tight mb-6">
-              Dauroh Ilmiah <span className="text-gold">Kalbar</span>
+            <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight md:leading-tight mb-6">
+              Dauroh Ilmiah <span className="text-brand-gold">Kalbar</span>
             </h1>
           </AnimateOnMount>
 
           <AnimateOnMount delay={300}>
-            <p className="text-cream/50 font-sans text-xs md:text-sm font-medium tracking-widest uppercase mb-8">
+            <p className="text-slate-300 font-sans text-xs md:text-sm font-semibold tracking-[0.2em] uppercase mb-4">
               Dengan Tema
             </p>
           </AnimateOnMount>
 
           <AnimateOnMount delay={350}>
-            <p className="text-cream/80 font-sans text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-8">
+            <p className="text-white/95 font-sans text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-8">
               {eventTheme}
             </p>
           </AnimateOnMount>
@@ -308,9 +307,9 @@ export function HeroSection({
           {/* Pemateri */}
           <AnimateOnMount delay={400}>
             <div className="flex items-center justify-center gap-3 mb-10">
-              <div className="w-10 h-10 rounded-full border-2 border-gold/50 bg-gold/10 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full border border-brand-gold/50 bg-brand-gold/15 flex items-center justify-center">
                 <svg
-                  className="w-5 h-5 text-gold"
+                  className="w-5 h-5 text-brand-gold"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -323,11 +322,11 @@ export function HeroSection({
                   />
                 </svg>
               </div>
-              <p className="text-cream/60 font-sans text-sm">
-                <span className="text-cream/90 font-semibold">
+              <p className="text-slate-200 font-sans text-sm">
+                <span className="text-white font-semibold">
                   {eventSpeaker}
                 </span>{" "}
-                <span className="text-cream/50 italic">
+                <span className="text-slate-300 italic">
                   hafizhahullahu ta&apos;ala
                 </span>
               </p>
@@ -339,7 +338,7 @@ export function HeroSection({
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <RegisterLoadingLink
                 href="/register"
-                className="inline-flex items-center justify-center gap-2 bg-gold text-emerald font-sans font-semibold px-8 py-3.5 rounded-xl hover:bg-gold/90 transition-colors text-base"
+                className="inline-flex items-center justify-center gap-2 bg-brand-gold text-brand-navy font-sans font-bold px-8 py-3.5 rounded-xl hover:bg-brand-amber transition-colors text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Daftar Sekarang
                 <svg
@@ -361,7 +360,7 @@ export function HeroSection({
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border-2 border-cream/40 text-cream font-sans font-semibold px-8 py-3.5 rounded-xl hover:bg-cream/10 transition-colors text-base"
+                className="inline-flex items-center justify-center gap-2 border-2 border-white/40 text-white font-sans font-semibold px-8 py-3.5 rounded-xl hover:bg-white/10 transition-colors text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
               >
                 Hubungi Panitia
                 <svg
@@ -385,10 +384,14 @@ export function HeroSection({
 
       {/* Scroll indicator */}
       <AnimateOnMount delay={700}>
-        <div className="relative z-10 flex justify-center pb-8 animate-bounce">
-          <div className="w-10 h-10 rounded-full bg-gold flex items-center justify-center">
+        <div className="relative z-10 flex justify-center pb-8">
+          <a
+            href="#fasilitas"
+            aria-label="Gulir ke bagian fasilitas"
+            className="w-10 h-10 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
             <svg
-              className="w-5 h-5 text-emerald"
+              className="w-5 h-5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -396,11 +399,11 @@ export function HeroSection({
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2.5}
+                strokeWidth={2}
                 d="M19 14l-7 7m0 0l-7-7m7 7V3"
               />
             </svg>
-          </div>
+          </a>
         </div>
       </AnimateOnMount>
     </section>

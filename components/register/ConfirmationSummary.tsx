@@ -73,18 +73,18 @@ export function ConfirmationSummary({ peserta }: ConfirmationSummaryProps) {
   const rows = buildConfirmationRows(peserta);
 
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,53,39,0.08)]">
-      <h3 className="font-sans text-sm font-semibold tracking-[0.2em] text-emerald/60 uppercase mb-4 border-b border-emerald/10 pb-2">
+    <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
+      <h3 className="font-sans text-xs font-bold tracking-[0.2em] text-brand-royal uppercase mb-4 border-b border-border pb-2.5">
         Ringkasan Data
       </h3>
 
       <div className="space-y-4">
         {rows.map((row) => (
           <div key={row.label} className="flex justify-between items-start gap-4">
-            <span className="text-emerald/60 font-sans text-sm font-medium shrink-0">
+            <span className="text-muted-foreground font-sans text-sm font-medium shrink-0">
               {row.label}
             </span>
-            <span className="text-emerald font-sans text-sm font-semibold text-right whitespace-pre-line">
+            <span className="text-brand-navy font-sans text-sm font-semibold text-right whitespace-pre-line">
               {row.value}
             </span>
           </div>

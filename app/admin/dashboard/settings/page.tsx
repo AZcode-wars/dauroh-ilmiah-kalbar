@@ -45,7 +45,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-emerald">Pengaturan</h1>
+        <h1 className="font-serif text-2xl font-bold text-brand-navy">Pengaturan</h1>
         <p className="text-sm text-muted-foreground">
           Atur jadwal pendaftaran dan nomor kontak panitia
         </p>
@@ -102,7 +102,7 @@ export default function SettingsPage() {
           <div
             className={`mt-4 rounded-md px-4 py-3 text-sm ${
               message.type === "success"
-                ? "bg-emerald/10 text-emerald"
+                ? "bg-status-success/10 text-status-success font-medium"
                 : "bg-red-100 text-red-700"
             }`}
           >

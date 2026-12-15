@@ -45,12 +45,12 @@ export function CountdownSection({ targetDate, dateLabel }: CountdownSectionProp
   ];
 
   return (
-    <section className="py-10 md:py-14 px-4 bg-cream-muted/30">
+    <section className="py-10 md:py-14 px-4 bg-brand-ice/50 border-b border-border/60">
       <div className="max-w-3xl mx-auto text-center">
-        <p className="text-brown font-sans text-sm font-semibold tracking-[0.2em] uppercase mb-2">
+        <p className="text-brand-royal font-sans text-xs md:text-sm font-bold tracking-[0.2em] uppercase mb-2">
           Menuju Hari H
         </p>
-        <p className="text-emerald/50 font-sans text-xs mb-6">
+        <p className="text-muted-foreground font-sans text-xs mb-6">
           {dateLabel}
         </p>
 
@@ -58,12 +58,12 @@ export function CountdownSection({ targetDate, dateLabel }: CountdownSectionProp
           {items.map((item) => (
             <div
               key={item.label}
-              className="flex flex-col items-center bg-white rounded-xl px-4 py-3 md:px-6 md:py-4 min-w-18 md:min-w-22 shadow-[0_4px_16px_rgba(0,53,39,0.06)]"
+              className="flex flex-col items-center bg-white border border-border rounded-xl px-4 py-3 md:px-6 md:py-4 min-w-18 md:min-w-22 shadow-sm"
             >
-              <span className="font-serif text-2xl md:text-3xl font-bold text-emerald leading-none">
+              <span className="font-serif text-2xl md:text-3xl font-bold text-brand-navy leading-none tabular-nums">
                 {String(item.value).padStart(2, "0")}
               </span>
-              <span className="text-emerald/50 font-sans text-[10px] md:text-xs font-medium mt-1.5 uppercase tracking-wider">
+              <span className="text-muted-foreground font-sans text-[10px] md:text-xs font-semibold mt-1.5 uppercase tracking-wider">
                 {item.label}
               </span>
             </div>

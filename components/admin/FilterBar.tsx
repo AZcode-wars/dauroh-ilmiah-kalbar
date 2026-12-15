@@ -69,15 +69,15 @@ export default function FilterBar({ onFilter }: FilterBarProps) {
           aria-label="Toggle filter"
           className={
             showFilters
-              ? "bg-emerald text-white hover:bg-emerald/85 hover:text-white"
-              : "hover:bg-slate-100 hover:text-slate-900"
+              ? "bg-brand-royal text-white hover:bg-brand-ocean hover:text-white"
+              : "hover:bg-brand-ice hover:text-brand-navy"
           }
         >
           <SlidersHorizontal className="h-4 w-4" />
         </Button>
         <Button
           onClick={applyFilters}
-          className="bg-emerald hover:bg-emerald/85"
+          className="bg-brand-royal hover:bg-brand-ocean text-white"
         >
           Cari
         </Button>
@@ -100,7 +100,7 @@ export default function FilterBar({ onFilter }: FilterBarProps) {
 
       {/* Panel Filter (toggled) */}
       {showFilters && (
-        <div className="flex flex-wrap gap-3 rounded-lg border border-[#e2e8f0] bg-white p-4">
+        <div className="flex flex-wrap gap-3 rounded-lg border border-border bg-white p-4">
           <Select value={asal} onValueChange={setAsal}>
             <SelectTrigger className="w-full md:w-[180px]">
               <SelectValue placeholder="Semua Asal" />

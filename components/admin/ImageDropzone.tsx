@@ -84,8 +84,8 @@ export default function ImageDropzone({
       className={cn(
         "flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors",
         dragging
-          ? "border-emerald bg-emerald/5"
-          : "border-input bg-background hover:border-emerald/60 hover:bg-emerald/5",
+          ? "border-brand-ocean bg-brand-ice"
+          : "border-input bg-background hover:border-brand-ocean/60 hover:bg-brand-ice/50",
         disabled && "cursor-not-allowed opacity-60"
       )}
     >
@@ -98,7 +98,7 @@ export default function ImageDropzone({
         onChange={handleInputChange}
         disabled={disabled}
       />
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald/10 text-emerald">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-ice text-brand-royal">
         <Upload className="h-6 w-6" />
       </span>
       <span className="text-sm font-semibold text-gray-800">

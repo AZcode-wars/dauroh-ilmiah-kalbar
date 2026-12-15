@@ -296,16 +296,16 @@ export default function AboutGalleryManager() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center rounded-lg border border-[#e2e8f0] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] py-12">
+      <div className="flex items-center justify-center rounded-lg border border-border bg-white p-6 shadow-sm py-12">
         <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-4 rounded-lg border border-[#e2e8f0] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+    <div className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="font-serif text-lg font-bold text-emerald">
+        <h2 className="font-serif text-lg font-bold text-brand-navy">
           Input Gambar Poster
           <span className="ml-2 text-sm font-normal text-muted-foreground">
             {images.length}/{ABOUT_IMAGE_LIMIT} gambar
@@ -317,7 +317,7 @@ export default function AboutGalleryManager() {
         <div
           className={`rounded-md px-4 py-3 text-sm ${
             message.type === "success"
-              ? "bg-emerald/10 text-emerald"
+              ? "bg-status-success/10 text-status-success font-medium"
               : "bg-red-50 text-red-600"
           }`}
         >
@@ -346,9 +346,9 @@ export default function AboutGalleryManager() {
 
           {progress !== null && (
             <div className="space-y-1">
-              <div className="h-2 w-full overflow-hidden rounded-full bg-emerald/10">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-brand-ice">
                 <div
-                  className="h-full rounded-full bg-emerald transition-all duration-300"
+                  className="h-full rounded-full bg-brand-royal transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -361,7 +361,7 @@ export default function AboutGalleryManager() {
           <Button
             onClick={handleUpload}
             disabled={uploading || !canUpload}
-            className="w-full gap-2 bg-emerald hover:bg-emerald-soft"
+            className="w-full gap-2 bg-brand-royal hover:bg-brand-ocean text-white"
           >
             {uploading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -386,7 +386,7 @@ export default function AboutGalleryManager() {
           return (
             <li
               key={image.id}
-              className="flex items-center gap-4 rounded-md border border-[#e2e8f0] p-3"
+              className="flex items-center gap-4 rounded-md border border-border p-3"
             >
               <img
                 src={image.url}

@@ -8,15 +8,18 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Amanah Serenity Theme */
-  --color-cream: #fdf9e9;
-  --color-cream-muted: #f8f4e4;
-  --color-emerald: #003527;
-  --color-emerald-soft: #064e3b;
-  --color-gold: #fed65b;
-  --color-brown: #735c00;
-  --color-slate: #0d1c2e;
-  --color-danger: #ba1a1a;
+  /* Dauroh Ilmiah Kalbar 2027 Design System */
+  --color-brand-royal: #0B3C82;
+  --color-brand-ocean: #1E64B8;
+  --color-brand-amber: #F59E0B;
+  --color-brand-gold: #FFD43B;
+  --color-brand-sky: #0284C7;
+  --color-brand-ice: #E8F1FA;
+  --color-brand-navy: #072144;
+  --color-brand-body: #334155;
+  --color-status-success: #10B981;
+  --color-status-warning: #F59E0B;
+  --color-status-info: #0284C7;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
@@ -50,53 +53,63 @@
 }
 
 :root {
-  --background: #fdf9e9;
-  --foreground: #0d1c2e;
-  --card: #ffffff;
-  --card-foreground: #0d1c2e;
-  --popover: #ffffff;
-  --popover-foreground: #0d1c2e;
-  --primary: #003527;
-  --primary-foreground: #ffffff;
-  --secondary: #f8f4e4;
-  --secondary-foreground: #003527;
-  --muted: #f8f4e4;
-  --muted-foreground: #3f4944;
-  --accent: #fed65b;
-  --accent-foreground: #735c00;
-  --destructive: #ba1a1a;
-  --destructive-foreground: #ffffff;
-  --border: #bec9c2;
-  --input: #bec9c2;
-  --ring: #003527;
+  /* === BRAND CORE TOKENS === */
+  --brand-royal: #0B3C82;
+  --brand-ocean: #1E64B8;
+  --brand-amber: #F59E0B;
+  --brand-gold: #FFD43B;
+  --brand-sky: #0284C7;
+  --brand-ice: #E8F1FA;
+  --brand-navy: #072144;
+
+  /* === SEMANTIC UI TOKENS === */
+  --background: #F8FAFC;
+  --foreground: #072144;
+  --card: #FFFFFF;
+  --card-foreground: #072144;
+  --popover: #FFFFFF;
+  --popover-foreground: #072144;
+  --primary: #0B3C82;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8F1FA;
+  --secondary-foreground: #0B3C82;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #FFD43B;
+  --accent-foreground: #072144;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #CBD5E1;
+  --input: #CBD5E1;
+  --ring: #1E64B8;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 .dark {
-  --background: #0d1c2e;
-  --foreground: #fdf9e9;
-  --card: #1c2b3d;
-  --card-foreground: #fdf9e9;
-  --popover: #1c2b3d;
-  --popover-foreground: #fdf9e9;
-  --primary: #95d3ba;
-  --primary-foreground: #002117;
-  --secondary: #3f4944;
-  --secondary-foreground: #fdf9e9;
-  --muted: #3f4944;
-  --muted-foreground: #bec9c2;
-  --accent: #e9c349;
-  --accent-foreground: #241a00;
-  --destructive: #ffdad6;
-  --destructive-foreground: #93000a;
-  --border: #6f7973;
-  --input: #6f7973;
-  --ring: #95d3ba;
+  --background: #072144;
+  --foreground: #F8FAFC;
+  --card: #0B3C82;
+  --card-foreground: #FFFFFF;
+  --popover: #0B3C82;
+  --popover-foreground: #FFFFFF;
+  --primary: #FFD43B;
+  --primary-foreground: #072144;
+  --secondary: #1E64B8;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1E3A8A;
+  --muted-foreground: #CBD5E1;
+  --accent: #F59E0B;
+  --accent-foreground: #072144;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #1E64B8;
+  --input: #1E64B8;
+  --ring: #FFD43B;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -114,6 +127,10 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+@utility bg-hero-gradient {
+  background: linear-gradient(135deg, #072144 0%, #0B3C82 55%, #1E64B8 100%);
 }
 
 @utility scrollbar-none {

@@ -101,7 +101,7 @@ export default function PesertaDetailModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle className="font-serif text-xl text-emerald">
+          <DialogTitle className="font-serif text-xl text-brand-navy">
             {peserta.nama}
           </DialogTitle>
           <DialogDescription>
@@ -116,14 +116,14 @@ export default function PesertaDetailModal({
               variant="secondary"
               className={
                 peserta.menginap
-                  ? "bg-emerald/10 text-emerald"
-                  : "bg-slate-100 text-slate-500"
+                  ? "bg-brand-ice text-brand-royal"
+                  : "bg-muted text-muted-foreground"
               }
             >
               {peserta.menginap ? "Menginap" : "Tidak Menginap"}
             </Badge>
             {peserta.membawa_rombongan && (
-              <Badge variant="secondary" className="bg-gold/10 text-brown">
+              <Badge variant="secondary" className="bg-brand-gold/30 text-brand-navy">
                 Rombongan ({totalRombongan} org)
               </Badge>
             )}
@@ -131,8 +131,8 @@ export default function PesertaDetailModal({
               variant="secondary"
               className={
                 peserta.is_hadir
-                  ? "bg-emerald/10 text-emerald"
-                  : "bg-slate-100 text-slate-500"
+                  ? "bg-status-success/15 text-status-success"
+                  : "bg-muted text-muted-foreground"
               }
             >
               {peserta.is_hadir ? "Hadir" : "Belum Hadir"}
@@ -140,7 +140,7 @@ export default function PesertaDetailModal({
             <Badge variant="secondary">{kendaraanLabel}</Badge>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#e2e8f0] bg-gray-50/50 p-4">
+          <div className="grid grid-cols-2 gap-3 rounded-lg border border-border bg-background p-4">
             <DataRow label="Nomor WA" value={peserta.nomor_wa} />
             <DataRow label="Asal" value={peserta.asal} />
             <DataRow
@@ -196,7 +196,7 @@ export default function PesertaDetailModal({
         {/* Tombol Tandai Hadir / Batal Hadir */}
         <Button
           variant={peserta.is_hadir ? "destructive" : "default"}
-          className={`w-full gap-2 ${peserta.is_hadir ? "" : "bg-emerald hover:bg-emerald-soft"}`}
+          className={`w-full gap-2 ${peserta.is_hadir ? "" : "bg-brand-royal hover:bg-brand-ocean text-white"}`}
           onClick={handleToggleHadir}
           disabled={marking}
         >
@@ -256,7 +256,7 @@ function DataRow({
 }) {
   return (
     <div className={className}>
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
         {label}
       </p>
       {/* whitespace-pre-line agar nilai multi-baris (rincian rombongan) tampil sebagai baris baru */}

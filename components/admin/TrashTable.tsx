@@ -74,23 +74,23 @@ export default function TrashTable() {
   }
 
   return (
-    <div className="flex-1 min-h-0 overflow-auto scrollbar-thin rounded-lg border border-[#e2e8f0] bg-white relative">
+    <div className="flex-1 min-h-0 overflow-auto scrollbar-thin rounded-lg border border-border bg-white relative">
       <Table>
         <TableHeader>
-          <TableRow className="bg-gray-50">
-            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <TableRow className="bg-muted">
+            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               No
             </TableHead>
-            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Nama
             </TableHead>
-            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               WA
             </TableHead>
-            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Dihapus Pada
             </TableHead>
-            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Aksi
             </TableHead>
           </TableRow>
@@ -133,7 +133,7 @@ export default function TrashTable() {
                       variant="ghost"
                       size="sm"
                       onClick={() => handleRestore(p.id)}
-                      className="h-8 gap-1 text-emerald hover:text-emerald-soft"
+                      className="h-8 gap-1 text-brand-royal hover:bg-brand-ice hover:text-brand-ocean"
                     >
                       <Undo2 className="h-3.5 w-3.5" />
                       Pulihkan

@@ -52,24 +52,26 @@ export default function AdminSidebar({ onClose }: AdminSidebarProps) {
   }
 
   return (
-    <aside className="flex h-full flex-col bg-emerald text-white">
+    <aside className="flex h-full flex-col bg-brand-navy text-white">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-emerald-soft/30 px-5 py-4">
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold/20">
-            <SidebarLogo className="w-6 h-6 shrink-0 text-gold" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-ocean/35">
+            <SidebarLogo className="w-6 h-6 shrink-0 text-brand-gold" />
           </div>
           <div>
-            <h1 className="font-serif text-base font-bold leading-tight">
+            <h1 className="font-serif text-base font-bold leading-tight text-white">
               Dashboard Admin
             </h1>
-            <p className="text-[11px]">Dauroh Ilmiah Kalbar</p>
+            <p className="text-[11px] text-slate-300">Dauroh Ilmiah Kalbar</p>
           </div>
         </div>
         {onClose && (
           <button
+            type="button"
+            aria-label="Tutup menu navigasi"
             onClick={onClose}
-            className="rounded-md p-1 hover:bg-white/10"
+            className="rounded-md p-1 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
           >
             <X className="h-5 w-5" />
           </button>
@@ -85,10 +87,10 @@ export default function AdminSidebar({ onClose }: AdminSidebarProps) {
               key={item.href}
               href={item.href}
               onClick={onClose}
-              className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold ${
                 isActive
-                  ? "bg-white/15 text-white shadow-[inset_3px_0_0_#cca730]"
-                  : "text-white/70 hover:bg-white/10 hover:text-white"
+                  ? "bg-brand-ocean text-white border-l-[3px] border-brand-gold"
+                  : "text-slate-300 hover:bg-white/10 hover:text-white"
               }`}
             >
               <item.icon className="h-4 w-4" />
@@ -99,11 +101,11 @@ export default function AdminSidebar({ onClose }: AdminSidebarProps) {
       </nav>
 
       {/* Logout */}
-      <div className="border-t border-emerald-soft/30 px-3 py-3">
+      <div className="border-t border-white/10 px-3 py-3">
         <Button
           variant="ghost"
           onClick={handleLogout}
-          className="w-full justify-start gap-3 text-white/70 hover:bg-red-400 hover:text-white"
+          className="w-full justify-start gap-3 text-slate-300 hover:bg-destructive hover:text-white"
         >
           <LogOut className="h-4 w-4" />
           Keluar

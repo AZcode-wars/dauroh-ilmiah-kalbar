@@ -7,32 +7,35 @@ type AboutSectionProps = {
 
 export function AboutSection({ images }: AboutSectionProps) {
   return (
-    <section className="py-12 md:py-20 px-4">
-      <p className="text-brown font-sans text-sm font-semibold tracking-[0.2em] uppercase mb-3 text-center">
+    <section className="py-14 md:py-20 px-4 bg-background">
+      <p className="text-brand-sky font-sans text-xs md:text-sm font-bold tracking-[0.2em] uppercase mb-3 text-center">
         Tentang Dauroh
       </p>
 
-      <h2 className="font-serif text-3xl md:text-4xl font-bold text-emerald leading-snug mb-6 text-center">
-        Dauroh Ilmiah <span className="text-brown">Kalimantan Barat</span>
+      <h2 className="font-serif text-3xl md:text-4xl font-bold text-brand-navy leading-snug mb-8 text-center">
+        Dauroh Ilmiah <span className="text-brand-royal">Kalimantan Barat</span>
       </h2>
-      <div className="max-w-5xl mx-auto md:gap-12 items-center">
-        <div className="bg-white rounded-2xl grid md:grid-cols-2 gap-8 p-8 md:p-10 shadow-[0_4px_20px_rgba(0,53,39,0.08)]">
-          <div className="text">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-emerald leading-snug mb-6 ">
-              Transaksi Syariah Tanpa Riba{" "}
-              <span className="text-brown">di Era Digital</span>
-            </h2>
-            <p className="text-emerald/70 font-sans text-lg leading-9 my-auto text-justify">
-              Sebuah sarana ilmiah untuk memahami fikih muamalah, menjaga harta
-              dari jerat riba, serta meluruskan transaksi di era modern sesuai
-              syariat Islam. <br /> <br />{" "}
-              <em>
-                &quot;Janganlah seseorang berdagang di pasar kami kecuali ia
-                memahami fikih muamalah. Jika tidak, ia akan terjatuh memakan
-                riba.&quot; — Ucapan Umar bin Khattab radhiyallahu &apos;anhu
-                (Mughni al-Muhtaj, Al-Khathib Asy-Syirbini)
-              </em>
+      <div className="max-w-5xl mx-auto">
+        <div className="bg-white border border-border rounded-2xl grid md:grid-cols-2 gap-8 p-6 md:p-10 shadow-sm items-center">
+          <div className="space-y-5">
+            <h3 className="font-serif text-2xl md:text-3xl font-bold text-brand-navy leading-snug">
+              Istiqomah di Tengah Arus{" "}
+              <span className="text-brand-royal">Fitnah Zaman</span>
+            </h3>
+            <p className="text-brand-body font-sans text-base md:text-lg leading-relaxed">
+              Dauroh ilmiah bersama para asatidzah kibar sebagai bekal
+              mengokohkan iman, menepis arus penyimpangan, dan meniti jalan
+              lurus sesuai syariat Islam.
             </p>
+            <blockquote className="border-l-4 border-brand-royal bg-brand-ice/60 rounded-r-xl px-4 py-3 text-brand-navy font-sans text-sm md:text-base leading-relaxed italic">
+              Rasulullah ﷺ bersabda: &quot;Bersegeralah kalian mengerjakan amal
+              saleh sebelum datangnya fitnah-fitnah yang dahsyat, laksana
+              gelapnya malam yang pekat. Seseorang pada pagi hari masih dalam
+              keadaan beriman, namun pada sore harinya menjadi kafir. Atau pada
+              sore hari masih beriman, namun keesokan paginya telah menjadi
+              kafir. Ia menukar agamanya dengan secuil kesenangan dunia.&quot;
+              [HR. At-Tirmidzi]
+            </blockquote>
           </div>
           <AboutImageGallery images={images} />
         </div>

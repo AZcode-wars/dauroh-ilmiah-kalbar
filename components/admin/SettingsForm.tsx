@@ -119,10 +119,10 @@ export default function SettingsForm() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <div className="space-y-4 rounded-lg border border-[#e2e8f0] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+      <div className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm">
         <div className="space-y-2">
           <Label htmlFor="open_at" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <Clock className="h-4 w-4 text-emerald" />
+            <Clock className="h-4 w-4 text-brand-sky" />
             Waktu Buka Pendaftaran
           </Label>
           <Input
@@ -135,7 +135,7 @@ export default function SettingsForm() {
 
         <div className="space-y-2">
           <Label htmlFor="close_at" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <Clock className="h-4 w-4 text-emerald" />
+            <Clock className="h-4 w-4 text-brand-sky" />
             Waktu Tutup Pendaftaran
           </Label>
           <Input
@@ -148,7 +148,7 @@ export default function SettingsForm() {
 
         <div className="space-y-2">
           <Label htmlFor="contact_wa" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <Phone className="h-4 w-4 text-emerald" />
+            <Phone className="h-4 w-4 text-brand-sky" />
             Nomor WA Contact Person
           </Label>
           <Input
@@ -161,14 +161,14 @@ export default function SettingsForm() {
         </div>
       </div>
 
-      <div className="space-y-4 rounded-lg border border-[#e2e8f0] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+      <div className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm">
         <h3 className="text-base font-semibold text-gray-800">
           Pengaturan Konten Event &amp; Landing Page
         </h3>
 
         <div className="space-y-2">
           <Label htmlFor="event_start_at" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <Clock className="h-4 w-4 text-emerald" />
+            <Clock className="h-4 w-4 text-brand-sky" />
             Target Waktu Mulai Event (Countdown)
           </Label>
           <Input
@@ -181,7 +181,7 @@ export default function SettingsForm() {
 
         <div className="space-y-2">
           <Label htmlFor="event_date_label" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <CalendarDays className="h-4 w-4 text-emerald" />
+            <CalendarDays className="h-4 w-4 text-brand-sky" />
             Tanggal Pelaksanaan (Teks Badge &amp; Countdown)
           </Label>
           <Input
@@ -195,7 +195,7 @@ export default function SettingsForm() {
 
         <div className="space-y-2">
           <Label htmlFor="event_location_label" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <MapPin className="h-4 w-4 text-emerald" />
+            <MapPin className="h-4 w-4 text-brand-sky" />
             Lokasi Singkat (Teks Badge)
           </Label>
           <Input
@@ -209,7 +209,7 @@ export default function SettingsForm() {
 
         <div className="space-y-2">
           <Label htmlFor="event_theme" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <BookOpen className="h-4 w-4 text-emerald" />
+            <BookOpen className="h-4 w-4 text-brand-sky" />
             Tema Event
           </Label>
           <Input
@@ -223,7 +223,7 @@ export default function SettingsForm() {
 
         <div className="space-y-2">
           <Label htmlFor="event_speaker" className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <Mic className="h-4 w-4 text-emerald" />
+            <Mic className="h-4 w-4 text-brand-sky" />
             Nama Pemateri
           </Label>
           <Input
@@ -241,7 +241,7 @@ export default function SettingsForm() {
       <Button
         onClick={handleSave}
         disabled={saving}
-        className="w-full gap-2 bg-emerald hover:bg-emerald-soft sm:w-auto"
+        className="w-full gap-2 bg-brand-royal hover:bg-brand-ocean text-white sm:w-auto"
       >
         {saving ? (
           <Loader2 className="h-4 w-4 animate-spin" />

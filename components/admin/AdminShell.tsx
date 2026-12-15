@@ -9,7 +9,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[#fdfbf7]">
+    <div className="flex min-h-screen bg-background">
       {/* Sidebar Desktop */}
       <div className="hidden lg:block lg:w-[260px] lg:shrink-0">
         <div className="sticky top-0 h-screen">
@@ -37,15 +37,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       {/* Konten Utama */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Bar Mobile */}
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-[#e2e8f0] bg-white px-4 lg:hidden shrink-0">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-white px-4 lg:hidden shrink-0">
           <button
+            type="button"
+            aria-label="Buka menu navigasi"
             onClick={() => setMobileOpen(true)}
-            className="rounded-md p-1.5 text-emerald hover:bg-emerald/5"
+            className="rounded-md p-1.5 text-brand-navy hover:bg-brand-ice focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
           >
             <Menu className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="font-serif text-sm font-bold text-emerald leading-tight">
+            <h1 className="font-serif text-sm font-bold text-brand-navy leading-tight">
               Dauroh
             </h1>
             <p className="text-[10px] text-muted-foreground leading-tight">

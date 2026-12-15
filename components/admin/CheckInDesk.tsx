@@ -131,7 +131,7 @@ export default function CheckInDesk() {
     <div className="flex flex-1 min-h-0 flex-col gap-4">
       {/* Header ringkas */}
       <div className="shrink-0">
-        <h1 className="font-serif text-2xl font-bold text-emerald">
+        <h1 className="font-serif text-2xl font-bold text-brand-navy">
           Check-in Peserta
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -140,8 +140,8 @@ export default function CheckInDesk() {
       </div>
 
       {/* Counter kehadiran */}
-      <div className="shrink-0 rounded-lg border border-emerald/30 bg-emerald/5 p-4 text-center">
-        <p className="text-3xl font-bold text-emerald">
+      <div className="shrink-0 rounded-lg border border-brand-ocean/25 bg-brand-ice p-4 text-center">
+        <p className="text-3xl font-bold text-brand-navy tabular-nums">
           {totalHadir}
           <span className="text-lg font-normal text-muted-foreground">
             {" "}
@@ -179,7 +179,7 @@ export default function CheckInDesk() {
           peserta.map((p) => (
             <div
               key={p.id}
-              className="flex items-center gap-4 rounded-lg border border-[#e2e8f0] bg-white p-4"
+              className="flex items-center gap-4 rounded-lg border border-border bg-white p-4"
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium text-gray-800">{p.nama}</p>
@@ -220,7 +220,7 @@ export default function CheckInDesk() {
                 <Button
                   onClick={() => handleToggle(p)}
                   disabled={markingId === p.id}
-                  className="gap-2 bg-emerald hover:bg-emerald/85"
+                  className="gap-2 bg-brand-royal hover:bg-brand-ocean text-white"
                 >
                   {markingId === p.id ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
