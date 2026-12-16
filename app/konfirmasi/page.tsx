@@ -3,22 +3,28 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { formatInTimeZone } from "date-fns-tz";
 import {
   ArrowLeft,
   CarFront,
   Check,
   Loader2,
+  Minus,
   Motorbike,
+  Plus,
   Search,
   TramFront,
   XCircle,
 } from "lucide-react";
+import { JENIS_KENDARAAN } from "@/lib/constants";
 import type {
   JenisKendaraan,
   Peserta,
   StatusKonfirmasi,
   TipeWaktu,
 } from "@/types/peserta";
+
+const MAX_KETERANGAN_LENGTH = 500;
 
 const STATUS_LABEL: Record<
   StatusKonfirmasi,
@@ -38,27 +44,128 @@ const STATUS_LABEL: Record<
   },
 };
 
-const KENDARAAN_OPTIONS: {
-  value: JenisKendaraan;
+const kendaraanIcons: Record<string, React.ReactNode> = {
+  motor: <Motorbike className="w-[18px] h-[18px]" strokeWidth={1.5} />,
+  mobil: <CarFront className="w-[18px] h-[18px]" strokeWidth={1.5} />,
+  angkutan_umum: <TramFront className="w-[18px] h-[18px]" strokeWidth={1.5} />,
+};
+
+function toDatetimeLocalWIB(value: string | null): string {
+  if (!value) return "";
+  try {
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return value;
+    return formatInTimeZone(d, "Asia/Jakarta", "yyyy-MM-dd'T'HH:mm");
+  } catch {
+    return value;
+  }
+}
+
+function ToggleSwitch({
+  checked,
+  onToggle,
+  ariaLabel,
+}: {
+  checked: boolean;
+  onToggle: () => void;
+  ariaLabel: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={ariaLabel}
+      aria-pressed={checked}
+      onClick={onToggle}
+      className={`relative w-12 h-6 rounded-full shrink-0 transition-colors ${
+        checked ? "bg-brand-royal" : "bg-border"
+      }`}
+    >
+      <span
+        className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform ${
+          checked ? "translate-x-6" : ""
+        }`}
+      />
+    </button>
+  );
+}
+
+function TimeToggleSection({
+  label,
+  typeValue,
+  onTypeChange,
+  fixedValue,
+  onFixedChange,
+  flexValue,
+  onFlexChange,
+}: {
   label: string;
-  icon: React.ReactNode;
-}[] = [
-  {
-    value: "motor",
-    label: "Motor",
-    icon: <Motorbike className="w-[18px] h-[18px]" strokeWidth={1.5} />,
-  },
-  {
-    value: "mobil",
-    label: "Mobil",
-    icon: <CarFront className="w-[18px] h-[18px]" strokeWidth={1.5} />,
-  },
-  {
-    value: "angkutan_umum",
-    label: "Angkutan Umum",
-    icon: <TramFront className="w-[18px] h-[18px]" strokeWidth={1.5} />,
-  },
-];
+  typeValue: TipeWaktu;
+  onTypeChange: (val: TipeWaktu) => void;
+  fixedValue: string;
+  onFixedChange: (val: string) => void;
+  flexValue: string;
+  onFlexChange: (val: string) => void;
+}) {
+  return (
+    <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+      <h2 className="text-sm font-sans font-medium text-brand-royal">
+        {label}
+      </h2>
+
+      {/* Segmented control */}
+      <div className="flex bg-muted rounded-xl p-1">
+        <button
+          type="button"
+          onClick={() => onTypeChange("fleksibel")}
+          className={`flex-1 py-2 rounded-lg font-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal ${
+            typeValue === "fleksibel"
+              ? "bg-brand-royal text-primary-foreground"
+              : "text-brand-body hover:text-foreground"
+          }`}
+        >
+          Fleksibel
+        </button>
+        <button
+          type="button"
+          onClick={() => onTypeChange("jam_pasti")}
+          className={`flex-1 py-2 rounded-lg font-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal ${
+            typeValue === "jam_pasti"
+              ? "bg-brand-royal text-primary-foreground"
+              : "text-brand-body hover:text-foreground"
+          }`}
+        >
+          Jam Pasti
+        </button>
+      </div>
+
+      {typeValue === "jam_pasti" ? (
+        <div className="space-y-1.5">
+          <label className="font-sans text-sm font-medium text-foreground">
+            Pilih Waktu
+          </label>
+          <input
+            type="datetime-local"
+            value={fixedValue}
+            onChange={(e) => onFixedChange(e.target.value)}
+            className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-foreground focus-visible:outline-none focus-visible:border-brand-royal focus-visible:ring-2 focus-visible:ring-brand-royal/25 transition-colors"
+          />
+        </div>
+      ) : (
+        <div className="space-y-1.5">
+          <label className="font-sans text-sm font-medium text-foreground">
+            Jelaskan waktu {label.toLowerCase()} Anda
+          </label>
+          <textarea
+            value={flexValue}
+            onChange={(e) => onFlexChange(e.target.value)}
+            rows={3}
+            className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-foreground focus-visible:outline-none focus-visible:border-brand-royal focus-visible:ring-2 focus-visible:ring-brand-royal/25 transition-colors resize-none"
+          />
+        </div>
+      )}
+    </section>
+  );
+}
 
 export default function KonfirmasiPage() {
   const [nomorWa, setNomorWa] = useState("");
@@ -66,10 +173,12 @@ export default function KonfirmasiPage() {
   const [saving, setSaving] = useState(false);
   const [peserta, setPeserta] = useState<Peserta | null>(null);
 
-  // State form edit rombongan
+  // State form edit (non-identitas)
   const [menginap, setMenginap] = useState(false);
   const [membawaRombongan, setMembawaRombongan] = useState(false);
+  const [amirNotSelf, setAmirNotSelf] = useState(false);
   const [amirSafar, setAmirSafar] = useState("");
+  const [driverNotSelf, setDriverNotSelf] = useState(false);
   const [driver, setDriver] = useState("");
   const [ikhwanDewasa, setIkhwanDewasa] = useState(0);
   const [ikhwanAnak, setIkhwanAnak] = useState(0);
@@ -80,19 +189,30 @@ export default function KonfirmasiPage() {
   const [jenisKendaraan, setJenisKendaraan] = useState<JenisKendaraan>("motor");
   const [keterangan, setKeterangan] = useState("");
   const [tipeWaktuBerangkat, setTipeWaktuBerangkat] =
-    useState<TipeWaktu>("jam_pasti");
+    useState<TipeWaktu>("fleksibel");
   const [waktuBerangkat, setWaktuBerangkat] = useState("");
   const [deskripsiBerangkat, setDeskripsiBerangkat] = useState("");
   const [tipeWaktuKepulangan, setTipeWaktuKepulangan] =
-    useState<TipeWaktu>("jam_pasti");
+    useState<TipeWaktu>("fleksibel");
   const [waktuKepulangan, setWaktuKepulangan] = useState("");
   const [deskripsiKepulangan, setDeskripsiKepulangan] = useState("");
 
   function syncForm(data: Peserta) {
     setMenginap(data.menginap);
     setMembawaRombongan(data.membawa_rombongan);
-    setAmirSafar(data.amir_safar ?? "");
-    setDriver(data.driver ?? "");
+
+    const hasOtherAmir = Boolean(
+      data.amir_safar && data.amir_safar.trim() !== data.nama.trim(),
+    );
+    setAmirNotSelf(hasOtherAmir);
+    setAmirSafar(data.amir_safar ?? data.nama);
+
+    const hasOtherDriver = Boolean(
+      data.driver && data.driver.trim() !== data.nama.trim(),
+    );
+    setDriverNotSelf(hasOtherDriver);
+    setDriver(data.driver ?? data.nama);
+
     setIkhwanDewasa(data.rombongan_ikhwan_dewasa);
     setIkhwanAnak(data.rombongan_ikhwan_anak);
     setAkhwatDewasa(data.rombongan_akhwat_dewasa);
@@ -102,10 +222,10 @@ export default function KonfirmasiPage() {
     setJenisKendaraan(data.jenis_kendaraan);
     setKeterangan(data.keterangan ?? "");
     setTipeWaktuBerangkat(data.tipe_waktu_berangkat);
-    setWaktuBerangkat(data.waktu_berangkat ?? "");
+    setWaktuBerangkat(toDatetimeLocalWIB(data.waktu_berangkat));
     setDeskripsiBerangkat(data.deskripsi_berangkat ?? "");
     setTipeWaktuKepulangan(data.tipe_waktu_kepulangan);
-    setWaktuKepulangan(data.waktu_kepulangan ?? "");
+    setWaktuKepulangan(toDatetimeLocalWIB(data.waktu_kepulangan));
     setDeskripsiKepulangan(data.deskripsi_kepulangan ?? "");
   }
 
@@ -115,7 +235,7 @@ export default function KonfirmasiPage() {
 
     try {
       const res = await fetch(
-        `/api/peserta/konfirmasi?nomor_wa=${encodeURIComponent(nomorWa.trim())}`
+        `/api/peserta/konfirmasi?nomor_wa=${encodeURIComponent(nomorWa.trim())}`,
       );
       const json = await res.json();
 
@@ -128,7 +248,7 @@ export default function KonfirmasiPage() {
       setPeserta(json.data);
       syncForm(json.data);
     } catch {
-      toast.error("Gagal menghubungi server. Silakan coba lagi.");
+      toast.error("Gagal terhubung ke server. Periksa koneksi anda");
     } finally {
       setLoading(false);
     }
@@ -136,9 +256,55 @@ export default function KonfirmasiPage() {
 
   async function handleAction(action: "confirm" | "cancel" | "update") {
     if (!peserta) return;
+
+    if (action !== "cancel") {
+      if (membawaRombongan) {
+        const total =
+          ikhwanDewasa + ikhwanAnak + akhwatDewasa + akhwatAnak;
+        if (total <= 0) {
+          toast.error("Harap rincian rombongan diisi terlebih dahulu!");
+          return;
+        }
+        if (jumlahAsatidzah > ikhwanDewasa + akhwatDewasa) {
+          toast.error("Jumlah asatidzah tidak boleh melebihi jumlah dewasa");
+          return;
+        }
+        const effectiveAmir = amirNotSelf ? amirSafar.trim() : peserta.nama;
+        if (!effectiveAmir) {
+          toast.error("Harap Amir Safar diisi terlebih dahulu!");
+          return;
+        }
+        const effectiveDriver = driverNotSelf ? driver.trim() : peserta.nama;
+        if (jenisKendaraan !== "angkutan_umum" && !effectiveDriver) {
+          toast.error("Harap Driver diisi terlebih dahulu!");
+          return;
+        }
+      }
+
+      if (tipeWaktuBerangkat === "jam_pasti" && !waktuBerangkat) {
+        toast.error("Harap Waktu Berangkat diisi terlebih dahulu!");
+        return;
+      }
+      if (tipeWaktuBerangkat === "fleksibel" && !deskripsiBerangkat.trim()) {
+        toast.error("Harap Deskripsi Waktu Berangkat diisi terlebih dahulu!");
+        return;
+      }
+      if (tipeWaktuKepulangan === "jam_pasti" && !waktuKepulangan) {
+        toast.error("Harap Waktu Kepulangan diisi terlebih dahulu!");
+        return;
+      }
+      if (tipeWaktuKepulangan === "fleksibel" && !deskripsiKepulangan.trim()) {
+        toast.error("Harap Deskripsi Waktu Kepulangan diisi terlebih dahulu!");
+        return;
+      }
+    }
+
     setSaving(true);
 
     try {
+      const effectiveAmir = amirNotSelf ? amirSafar.trim() : peserta.nama;
+      const effectiveDriver = driverNotSelf ? driver.trim() : peserta.nama;
+
       const payload =
         action === "cancel"
           ? { nomor_wa: peserta.nomor_wa, action: "cancel" }
@@ -147,19 +313,19 @@ export default function KonfirmasiPage() {
               action,
               menginap,
               membawa_rombongan: membawaRombongan,
-              amir_safar: membawaRombongan ? amirSafar || null : null,
+              amir_safar: membawaRombongan ? effectiveAmir || null : null,
               driver:
                 membawaRombongan && jenisKendaraan !== "angkutan_umum"
-                  ? driver || null
+                  ? effectiveDriver || null
                   : null,
               rombongan_ikhwan_dewasa: membawaRombongan ? ikhwanDewasa : 0,
               rombongan_ikhwan_anak: membawaRombongan ? ikhwanAnak : 0,
               rombongan_akhwat_dewasa: membawaRombongan ? akhwatDewasa : 0,
               rombongan_akhwat_anak: membawaRombongan ? akhwatAnak : 0,
               is_asatidzah: isAsatidzah,
-              jumlah_asatidzah: isAsatidzah ? jumlahAsatidzah : 0,
+              jumlah_asatidzah: membawaRombongan ? jumlahAsatidzah : 0,
               jenis_kendaraan: jenisKendaraan,
-              keterangan: keterangan || null,
+              keterangan: keterangan.trim() || null,
               tipe_waktu_berangkat: tipeWaktuBerangkat,
               waktu_berangkat:
                 tipeWaktuBerangkat === "jam_pasti"
@@ -167,7 +333,7 @@ export default function KonfirmasiPage() {
                   : null,
               deskripsi_berangkat:
                 tipeWaktuBerangkat === "fleksibel"
-                  ? deskripsiBerangkat || null
+                  ? deskripsiBerangkat.trim() || null
                   : null,
               tipe_waktu_kepulangan: tipeWaktuKepulangan,
               waktu_kepulangan:
@@ -176,7 +342,7 @@ export default function KonfirmasiPage() {
                   : null,
               deskripsi_kepulangan:
                 tipeWaktuKepulangan === "fleksibel"
-                  ? deskripsiKepulangan || null
+                  ? deskripsiKepulangan.trim() || null
                   : null,
             };
 
@@ -196,7 +362,7 @@ export default function KonfirmasiPage() {
       syncForm(json.data);
       toast.success(json.message);
     } catch {
-      toast.error("Gagal menghubungi server. Silakan coba lagi.");
+      toast.error("Gagal terhubung ke server. Periksa koneksi anda");
     } finally {
       setSaving(false);
     }
@@ -206,391 +372,493 @@ export default function KonfirmasiPage() {
     ? STATUS_LABEL[peserta.status_konfirmasi ?? "pending"]
     : null;
 
+  const rombonganSteppers = [
+    {
+      key: "ikhwan_dewasa",
+      label: "Ikhwan: Dewasa",
+      value: ikhwanDewasa,
+      setter: setIkhwanDewasa,
+    },
+    {
+      key: "ikhwan_anak",
+      label: "Ikhwan: Anak (<12 thn)",
+      value: ikhwanAnak,
+      setter: setIkhwanAnak,
+    },
+    {
+      key: "akhwat_dewasa",
+      label: "Akhwat: Dewasa",
+      value: akhwatDewasa,
+      setter: setAkhwatDewasa,
+    },
+    {
+      key: "akhwat_anak",
+      label: "Akhwat: Anak (<12 thn)",
+      value: akhwatAnak,
+      setter: setAkhwatAnak,
+    },
+    {
+      key: "jumlah_asatidzah",
+      label: "Asatidzah lain dalam rombongan",
+      hint: "Selain Anda. Jumlah tidak boleh melebihi jumlah orang dewasa.",
+      value: jumlahAsatidzah,
+      setter: setJumlahAsatidzah,
+    },
+  ];
+
   return (
-    <main className="min-h-screen bg-background py-8 px-4 sm:py-12">
-      <div className="mx-auto max-w-2xl space-y-6">
-        <div className="flex items-center justify-between">
+    <main className="min-h-screen bg-background">
+      {/* Top App Bar */}
+      <header className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm h-16 flex items-center px-4 md:px-6 border-b border-border">
+        <div className="max-w-xl w-full mx-auto flex items-center gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Kembali ke beranda"
+            className="w-9 h-9 -ml-2 flex items-center justify-center text-foreground hover:bg-muted transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal"
           >
-            <ArrowLeft className="w-4 h-4" />
-            Kembali ke Beranda
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
           </Link>
+          <span className="font-serif text-lg font-medium text-foreground">
+            Konfirmasi
+          </span>
         </div>
+      </header>
 
-        <div className="space-y-2">
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Konfirmasi &amp; Update Data Dauroh
+      <div className="pt-20 pb-12 md:pt-24 md:pb-20 px-4 flex flex-col gap-4 max-w-xl mx-auto">
+        {/* Header Card */}
+        <section className="bg-card border border-border rounded-2xl p-6">
+          <h1 className="font-serif text-2xl font-medium text-foreground">
+            Konfirmasi &amp; Update Data
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Masukkan nomor WhatsApp yang digunakan saat mendaftar untuk
-            konfirmasi keberangkatan atau mengubah data rombongan.
+          <p className="font-sans text-sm text-muted-foreground mt-1">
+            Dauroh Ilmiah Kalbar · Konfirmasi keberangkatan &amp; pembaruan
+            rombongan
           </p>
-        </div>
+        </section>
 
+        {/* Pencarian Nomor WhatsApp */}
         <form
           onSubmit={handleSearch}
-          className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3"
+          className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4"
         >
-          <label
-            htmlFor="nomor_wa"
-            className="block text-sm font-medium text-foreground"
-          >
-            Nomor WhatsApp
-          </label>
-          <div className="flex flex-col sm:flex-row gap-2.5">
-            <input
-              id="nomor_wa"
-              type="text"
-              value={nomorWa}
-              onChange={(e) => setNomorWa(e.target.value)}
-              placeholder="Contoh: 081234567890"
-              className="flex-1 rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand-royal focus:outline-none"
-              required
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-royal px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-95 disabled:opacity-50 transition-opacity"
+          <h2 className="text-sm font-sans font-medium text-brand-royal">
+            Cari Data Pendaftaran
+          </h2>
+
+          <div className="space-y-1">
+            <label
+              htmlFor="nomor_wa"
+              className="font-sans text-sm font-semibold text-brand-navy"
             >
-              {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Search className="w-4 h-4" />
-              )}
-              {loading ? "Mencari..." : "Cek Data"}
-            </button>
+              Nomor WhatsApp
+            </label>
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <input
+                id="nomor_wa"
+                type="tel"
+                value={nomorWa}
+                onChange={(e) => setNomorWa(e.target.value)}
+                placeholder="08xxxxxxxxxx"
+                className="flex-1 bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
+                required
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="h-12 bg-brand-royal text-primary-foreground font-sans font-medium text-sm px-5 rounded-[10px] hover:bg-brand-ocean transition-colors disabled:opacity-50 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal focus-visible:ring-offset-2 shrink-0"
+              >
+                {loading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
+                ) : (
+                  <Search className="w-4 h-4" strokeWidth={1.5} />
+                )}
+                {loading ? "Mencari..." : "Cek Data"}
+              </button>
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">
+              Mulai dengan 08 atau 628
+            </p>
           </div>
         </form>
 
         {peserta && (
-          <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-6">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
-              <div>
-                <h2 className="text-lg font-semibold text-foreground">
-                  {peserta.nama}
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Asal: {peserta.asal} &bull; WA: {peserta.nomor_wa}
-                </p>
-              </div>
-              {badge && (
-                <span
-                  className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${badge.className}`}
-                >
-                  {badge.text}
-                </span>
-              )}
-            </div>
-
-            <div className="space-y-5">
-              <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Data Rombongan &amp; Keberangkatan
-              </h3>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="flex items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={menginap}
-                    onChange={(e) => setMenginap(e.target.checked)}
-                    className="h-4 w-4 rounded border-input accent-brand-royal"
-                  />
-                  Menginap di lokasi
-                </label>
-
-                <label className="flex items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={membawaRombongan}
-                    onChange={(e) => setMembawaRombongan(e.target.checked)}
-                    className="h-4 w-4 rounded border-input accent-brand-royal"
-                  />
-                  Membawa rombongan
-                </label>
-              </div>
-
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-foreground">
-                  Jenis Kendaraan
-                </label>
-                <div className="grid grid-cols-3 gap-2.5">
-                  {KENDARAAN_OPTIONS.map((opt) => {
-                    const active = jenisKendaraan === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setJenisKendaraan(opt.value)}
-                        className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors ${
-                          active
-                            ? "border-brand-royal bg-brand-royal/5 text-brand-royal"
-                            : "border-border bg-background text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        {opt.icon}
-                        {opt.label}
-                      </button>
-                    );
-                  })}
+          <div className="flex flex-col gap-4 animate-in fade-in-0 slide-in-from-bottom-2 duration-200 motion-reduce:animate-none">
+            {/* Identitas Peserta (Read-only) */}
+            <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-sans font-medium text-brand-royal">
+                    Data Peserta
+                  </h2>
+                  <p className="font-serif text-xl font-medium text-foreground mt-1">
+                    {peserta.nama}
+                  </p>
                 </div>
+                {badge && (
+                  <span
+                    className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${badge.className}`}
+                  >
+                    {badge.text}
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-border pt-4 text-sm">
+                <div>
+                  <p className="text-xs text-muted-foreground">Nomor WA</p>
+                  <p className="font-mono text-sm text-foreground mt-0.5">
+                    {peserta.nomor_wa}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Asal</p>
+                  <p className="font-sans text-sm text-foreground mt-0.5">
+                    {peserta.asal}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Jenis Kelamin</p>
+                  <p className="font-sans text-sm text-foreground mt-0.5">
+                    {peserta.jenis_kelamin === "ikhwan"
+                      ? "Laki-laki"
+                      : "Perempuan"}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Akomodasi & Status Asatidzah */}
+            <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+              <h2 className="text-sm font-sans font-medium text-brand-royal">
+                Kehadiran &amp; Status
+              </h2>
+
+              <div className="flex items-center justify-between py-2">
+                <span className="font-sans text-sm font-semibold text-brand-navy">
+                  Menginap selama acara?
+                </span>
+                <ToggleSwitch
+                  ariaLabel="Menginap selama acara?"
+                  checked={menginap}
+                  onToggle={() => setMenginap(!menginap)}
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-4 py-2">
+                <div>
+                  <span className="font-sans text-sm font-semibold text-brand-navy">
+                    Saya asatidzah
+                  </span>
+                  <p className="text-xs text-muted-foreground mt-1 max-w-72">
+                    Asatidzah adalah orang dewasa. Jika diaktifkan, Anda
+                    otomatis dihitung sebagai asatidzah (1) dan dikeluarkan dari
+                    hitungan Ikhwan/Akhwat Dewasa.
+                  </p>
+                </div>
+                <ToggleSwitch
+                  ariaLabel="Saya asatidzah"
+                  checked={isAsatidzah}
+                  onToggle={() => setIsAsatidzah(!isAsatidzah)}
+                />
+              </div>
+            </section>
+
+            {/* Rombongan */}
+            <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+              <h2 className="text-sm font-sans font-medium text-brand-royal">
+                Rombongan
+              </h2>
+
+              <div className="flex items-center justify-between py-2">
+                <span className="font-sans text-sm font-semibold text-brand-navy">
+                  Saya membawa rombongan
+                </span>
+                <ToggleSwitch
+                  ariaLabel="Saya membawa rombongan"
+                  checked={membawaRombongan}
+                  onToggle={() => setMembawaRombongan(!membawaRombongan)}
+                />
               </div>
 
               {membawaRombongan && (
-                <div className="space-y-4 rounded-xl border border-border bg-background p-4">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-xs font-medium text-muted-foreground">
-                        Amir Safar
-                      </label>
-                      <input
-                        type="text"
-                        value={amirSafar}
-                        onChange={(e) => setAmirSafar(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                      />
-                    </div>
-                    {jenisKendaraan !== "angkutan_umum" && (
-                      <div>
-                        <label className="block text-xs font-medium text-muted-foreground">
-                          Driver
-                        </label>
-                        <input
-                          type="text"
-                          value={driver}
-                          onChange={(e) => setDriver(e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    <div>
-                      <label className="block text-xs font-medium text-muted-foreground">
-                        Ikhwan Dewasa
-                      </label>
-                      <input
-                        type="number"
-                        min={0}
-                        value={ikhwanDewasa}
-                        onChange={(e) =>
-                          setIkhwanDewasa(Number(e.target.value) || 0)
-                        }
-                        className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-muted-foreground">
-                        Ikhwan Anak
-                      </label>
-                      <input
-                        type="number"
-                        min={0}
-                        value={ikhwanAnak}
-                        onChange={(e) =>
-                          setIkhwanAnak(Number(e.target.value) || 0)
-                        }
-                        className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-muted-foreground">
-                        Akhwat Dewasa
-                      </label>
-                      <input
-                        type="number"
-                        min={0}
-                        value={akhwatDewasa}
-                        onChange={(e) =>
-                          setAkhwatDewasa(Number(e.target.value) || 0)
-                        }
-                        className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-muted-foreground">
-                        Akhwat Anak
-                      </label>
-                      <input
-                        type="number"
-                        min={0}
-                        value={akhwatAnak}
-                        onChange={(e) =>
-                          setAkhwatAnak(Number(e.target.value) || 0)
-                        }
-                        className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-4 pt-1">
-                    <label className="flex items-center gap-2 text-xs font-medium text-foreground cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={isAsatidzah}
-                        onChange={(e) => setIsAsatidzah(e.target.checked)}
-                        className="h-4 w-4 rounded border-input accent-brand-royal"
-                      />
-                      Ada Asatidzah dalam rombongan
-                    </label>
-                    {isAsatidzah && (
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-muted-foreground">
-                          Jumlah:
+                <div className="flex flex-col gap-3 pt-1">
+                  {rombonganSteppers.map((field) => (
+                    <div
+                      key={field.key}
+                      className="rounded-xl border border-border bg-background px-4 py-3 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-sans text-sm font-medium text-foreground">
+                          {field.label}
                         </span>
-                        <input
-                          type="number"
-                          min={0}
-                          value={jumlahAsatidzah}
-                          onChange={(e) =>
-                            setJumlahAsatidzah(Number(e.target.value) || 0)
-                          }
-                          className="w-20 rounded-lg border border-input bg-card px-2.5 py-1 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                        />
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            aria-label={`Kurangi ${field.label}`}
+                            disabled={field.value <= 0}
+                            onClick={() =>
+                              field.setter(Math.max(0, field.value - 1))
+                            }
+                            className="w-11 h-11 rounded-lg border border-border bg-card text-foreground flex items-center justify-center hover:bg-muted disabled:opacity-40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal"
+                          >
+                            <Minus className="w-4 h-4" strokeWidth={1.5} />
+                          </button>
+                          <span className="w-8 text-center font-mono text-base font-medium tabular-nums text-foreground">
+                            {field.value}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label={`Tambah ${field.label}`}
+                            onClick={() => field.setter(field.value + 1)}
+                            className="w-11 h-11 rounded-lg border border-border bg-card text-foreground flex items-center justify-center hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal"
+                          >
+                            <Plus className="w-4 h-4" strokeWidth={1.5} />
+                          </button>
+                        </div>
                       </div>
-                    )}
-                  </div>
+                      {field.hint && (
+                        <p className="text-xs text-muted-foreground">
+                          {field.hint}
+                        </p>
+                      )}
+                      {field.key === "jumlah_asatidzah" && isAsatidzah && (
+                        <p className="text-xs text-brand-royal font-medium">
+                          Total asatidzah: {1 + (Number(jumlahAsatidzah) || 0)}{" "}
+                          (termasuk Anda)
+                        </p>
+                      )}
+                    </div>
+                  ))}
                 </div>
               )}
+            </section>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="space-y-2 rounded-xl border border-border bg-background p-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-foreground">
-                      Waktu Berangkat
-                    </span>
-                    <div className="flex rounded-lg border border-border bg-card p-0.5 text-xs">
-                      <button
-                        type="button"
-                        onClick={() => setTipeWaktuBerangkat("jam_pasti")}
-                        className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                          tipeWaktuBerangkat === "jam_pasti"
-                            ? "bg-brand-royal text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        Jam Pasti
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setTipeWaktuBerangkat("fleksibel")}
-                        className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                          tipeWaktuBerangkat === "fleksibel"
-                            ? "bg-brand-royal text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        Fleksibel
-                      </button>
-                    </div>
-                  </div>
-                  {tipeWaktuBerangkat === "jam_pasti" ? (
-                    <input
-                      type="text"
-                      value={waktuBerangkat}
-                      onChange={(e) => setWaktuBerangkat(e.target.value)}
-                      placeholder="Contoh: 08:00 WIB"
-                      className="w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                    />
-                  ) : (
-                    <input
-                      type="text"
-                      value={deskripsiBerangkat}
-                      onChange={(e) => setDeskripsiBerangkat(e.target.value)}
-                      placeholder="Contoh: Ba'da Subuh"
-                      className="w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                    />
-                  )}
+            {/* Amir Safar */}
+            {membawaRombongan && (
+              <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+                <h2 className="text-sm font-sans font-medium text-brand-royal">
+                  Amir Safar
+                </h2>
+
+                <div className="flex items-center justify-between py-2">
+                  <span className="font-sans text-sm font-semibold text-brand-navy">
+                    Bukan anda?
+                  </span>
+                  <ToggleSwitch
+                    ariaLabel="Amir safar bukan anda"
+                    checked={amirNotSelf}
+                    onToggle={() => {
+                      const next = !amirNotSelf;
+                      setAmirNotSelf(next);
+                      if (next && amirSafar === peserta.nama) {
+                        setAmirSafar("");
+                      } else if (!next) {
+                        setAmirSafar(peserta.nama);
+                      }
+                    }}
+                  />
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-border bg-background p-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-foreground">
-                      Waktu Kepulangan
-                    </span>
-                    <div className="flex rounded-lg border border-border bg-card p-0.5 text-xs">
-                      <button
-                        type="button"
-                        onClick={() => setTipeWaktuKepulangan("jam_pasti")}
-                        className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                          tipeWaktuKepulangan === "jam_pasti"
-                            ? "bg-brand-royal text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        Jam Pasti
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setTipeWaktuKepulangan("fleksibel")}
-                        className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                          tipeWaktuKepulangan === "fleksibel"
-                            ? "bg-brand-royal text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        Fleksibel
-                      </button>
-                    </div>
-                  </div>
-                  {tipeWaktuKepulangan === "jam_pasti" ? (
+                <div className="space-y-1">
+                  <label className="font-sans text-sm font-semibold text-brand-navy">
+                    Siapa amir safar?
+                  </label>
+                  <p className="text-xs text-muted-foreground">
+                    Amir safar memimpin perjalanan rombongan
+                  </p>
+                  {amirNotSelf ? (
                     <input
                       type="text"
-                      value={waktuKepulangan}
-                      onChange={(e) => setWaktuKepulangan(e.target.value)}
-                      placeholder="Contoh: 16:00 WIB"
-                      className="w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
+                      placeholder="Masukkan nama amir safar"
+                      value={amirSafar}
+                      onChange={(e) => setAmirSafar(e.target.value)}
+                      className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors mt-1"
                     />
                   ) : (
-                    <input
-                      type="text"
-                      value={deskripsiKepulangan}
-                      onChange={(e) => setDeskripsiKepulangan(e.target.value)}
-                      placeholder="Contoh: Ba'da Ashar"
-                      className="w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus:border-brand-royal focus:outline-none"
-                    />
+                    <p className="font-sans text-sm text-brand-navy pt-1">
+                      Anda — {peserta.nama}
+                    </p>
                   )}
                 </div>
+              </section>
+            )}
+
+            {/* Kendaraan */}
+            <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+              <h2 className="text-sm font-sans font-medium text-brand-royal">
+                Kendaraan
+              </h2>
+
+              <div className="grid grid-cols-3 gap-3">
+                {JENIS_KENDARAAN.map((k) => (
+                  <button
+                    key={k.value}
+                    type="button"
+                    onClick={() =>
+                      setJenisKendaraan(
+                        k.value as "motor" | "mobil" | "angkutan_umum",
+                      )
+                    }
+                    className={`flex flex-col items-center gap-2 p-4 rounded-xl border transition-colors duration-150 ${
+                      jenisKendaraan === k.value
+                        ? "border-brand-royal bg-muted"
+                        : "border-border bg-background hover:bg-muted/60"
+                    }`}
+                  >
+                    <span
+                      className={
+                        jenisKendaraan === k.value
+                          ? "text-brand-royal"
+                          : "text-muted-foreground"
+                      }
+                    >
+                      {kendaraanIcons[k.value]}
+                    </span>
+                    <span
+                      className={`text-xs font-sans font-medium ${
+                        jenisKendaraan === k.value
+                          ? "text-foreground"
+                          : "text-brand-body"
+                      }`}
+                    >
+                      {k.label}
+                    </span>
+                  </button>
+                ))}
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-foreground">
-                  Keterangan Tambahan
-                </label>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Mobil berlaku untuk mobil pribadi maupun rental/sewa. Jika
+                menggunakan taksi, travel, atau bus, pilih Angkutan Umum.
+              </p>
+            </section>
+
+            {/* Driver */}
+            {membawaRombongan && jenisKendaraan !== "angkutan_umum" && (
+              <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+                <h2 className="text-sm font-sans font-medium text-brand-royal">
+                  Driver
+                </h2>
+
+                <div className="flex items-center justify-between py-2">
+                  <span className="font-sans text-sm font-semibold text-brand-navy">
+                    Bukan anda?
+                  </span>
+                  <ToggleSwitch
+                    ariaLabel="Driver bukan anda"
+                    checked={driverNotSelf}
+                    onToggle={() => {
+                      const next = !driverNotSelf;
+                      setDriverNotSelf(next);
+                      if (next && driver === peserta.nama) {
+                        setDriver("");
+                      } else if (!next) {
+                        setDriver(peserta.nama);
+                      }
+                    }}
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="font-sans text-sm font-semibold text-brand-navy">
+                    Siapa driver?
+                  </label>
+                  <p className="text-xs text-muted-foreground">
+                    Driver mengendarai kendaraan rombongan
+                  </p>
+                  {driverNotSelf ? (
+                    <input
+                      type="text"
+                      placeholder="Masukkan nama driver"
+                      value={driver}
+                      onChange={(e) => setDriver(e.target.value)}
+                      className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors mt-1"
+                    />
+                  ) : (
+                    <p className="font-sans text-sm text-brand-navy pt-1">
+                      Anda — {peserta.nama}
+                    </p>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* Waktu Keberangkatan */}
+            <TimeToggleSection
+              label="Waktu Keberangkatan"
+              typeValue={tipeWaktuBerangkat}
+              onTypeChange={setTipeWaktuBerangkat}
+              fixedValue={waktuBerangkat}
+              onFixedChange={setWaktuBerangkat}
+              flexValue={deskripsiBerangkat}
+              onFlexChange={setDeskripsiBerangkat}
+            />
+
+            {/* Waktu Kepulangan */}
+            <TimeToggleSection
+              label="Waktu Kepulangan"
+              typeValue={tipeWaktuKepulangan}
+              onTypeChange={setTipeWaktuKepulangan}
+              fixedValue={waktuKepulangan}
+              onFixedChange={setWaktuKepulangan}
+              flexValue={deskripsiKepulangan}
+              onFlexChange={setDeskripsiKepulangan}
+            />
+
+            {/* Keterangan */}
+            <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+              <h2 className="text-sm font-sans font-medium text-brand-royal">
+                Keterangan
+              </h2>
+
+              <div className="space-y-1">
                 <textarea
-                  rows={2}
+                  rows={3}
+                  maxLength={MAX_KETERANGAN_LENGTH}
+                  placeholder="Catatan tambahan (opsional, maksimal 500 karakter)"
                   value={keterangan}
                   onChange={(e) => setKeterangan(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand-royal focus:outline-none"
-                  placeholder="Catatan tambahan (opsional)"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-foreground focus-visible:outline-none focus-visible:border-brand-royal focus-visible:ring-2 focus-visible:ring-brand-royal/25 transition-colors resize-none"
                 />
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-muted-foreground ml-auto tabular-nums">
+                    {keterangan.length}/{MAX_KETERANGAN_LENGTH}
+                  </span>
+                </div>
               </div>
-            </div>
+            </section>
 
-            <div className="flex flex-col sm:flex-row gap-3 border-t border-border pt-5">
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => handleAction("update")}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-royal px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-95 disabled:opacity-50 transition-opacity"
-              >
-                {saving ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Check className="w-4 h-4" />
-                )}
-                {saving ? "Menyimpan..." : "Simpan & Konfirmasi Berangkat"}
-              </button>
+            {/* Tombol Aksi */}
+            <div className="flex flex-col sm:flex-row gap-3 mt-1">
               <button
                 type="button"
                 disabled={saving}
                 onClick={() => handleAction("cancel")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-destructive/40 bg-background px-4 py-2.5 text-sm font-medium text-destructive hover:bg-destructive/5 disabled:opacity-50 transition-colors"
+                className="h-12 border border-destructive/40 bg-card text-destructive font-sans font-medium text-sm px-4 rounded-[10px] hover:bg-destructive/5 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive"
               >
-                <XCircle className="w-4 h-4" />
+                <XCircle className="w-4 h-4" strokeWidth={1.5} />
                 Batalkan Keberangkatan
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => handleAction("update")}
+                className="flex-1 h-12 bg-brand-royal text-primary-foreground font-sans font-medium text-sm px-4 rounded-[10px] hover:bg-brand-ocean transition-colors disabled:opacity-60 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal focus-visible:ring-offset-2"
+              >
+                {saving ? (
+                  <>
+                    <Loader2
+                      className="w-4 h-4 animate-spin"
+                      strokeWidth={1.5}
+                    />
+                    Menyimpan...
+                  </>
+                ) : (
+                  <>
+                    <Check className="w-4 h-4" strokeWidth={1.5} />
+                    Simpan &amp; Konfirmasi Berangkat
+                  </>
+                )}
               </button>
             </div>
           </div>
