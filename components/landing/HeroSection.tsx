@@ -58,6 +58,28 @@ export function HeroSection({
   images,
 }: HeroSectionProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const onScroll = () => {
+      if (window.scrollY <= 80) {
+        setNavHidden(false);
+        if (timer) clearTimeout(timer);
+        return;
+      }
+      setNavHidden(true);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        setNavHidden(false);
+      }, 500);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -83,9 +105,15 @@ export function HeroSection({
   );
 
   return (
-    <section className="bg-background">
-      {/* Navigasi atas */}
-      <header className="sticky top-0 z-40 h-16 bg-background/95 backdrop-blur-sm border-b border-border">
+    <section className="bg-background pt-16">
+      {/* Navigasi atas fixed — sembunyi saat scroll dan muncul kembali setelah berhenti */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 h-16 bg-background/95 backdrop-blur-sm border-b border-border transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          navHidden && !sidebarOpen
+            ? "-translate-y-full opacity-0 pointer-events-none"
+            : "translate-y-0 opacity-100"
+        }`}
+      >
         <div className="max-w-6xl mx-auto h-full px-4 md:px-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <button
@@ -126,13 +154,6 @@ export function HeroSection({
               Daftar
             </Link>
           </nav>
-
-          <Link
-            href="/register"
-            className="md:hidden inline-flex items-center justify-center h-9 px-3.5 rounded-lg bg-brand-royal text-primary-foreground font-sans text-xs font-medium hover:bg-brand-ocean transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal"
-          >
-            Daftar
-          </Link>
         </div>
       </header>
 

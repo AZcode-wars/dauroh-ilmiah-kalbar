@@ -10,18 +10,21 @@ const langkah = [
   {
     nomor: "02",
     judul: "Konfirmasi ke panitia",
-    desc: "Setelah formulir terkirim, hubungi panitia melalui WhatsApp untuk verifikasi data peserta",
+    desc: "Setelah formulir terkirim, hubungi panitia melalui nomor WhatsApp yang tertera di halaman konfirmasi registrasi berhasil untuk verifikasi data peserta",
   },
   {
     nomor: "03",
     judul: "Check-in di lokasi",
-    desc: "Setibanya di Pondok Pesantren Darul Muwahhidin, lapor ke meja panitia untuk penempatan",
+    desc: "Setibanya di Pondok Pesantren Darul Muwahhidin, lapor ke meja panitia untuk konfirmasi kehadiran peserta",
   },
 ];
 
 export function AlurSection() {
   return (
-    <section id="alur" className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-background border-t border-border">
+    <section
+      id="alur"
+      className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-background border-t border-border"
+    >
       <div className="max-w-6xl mx-auto space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="space-y-2">

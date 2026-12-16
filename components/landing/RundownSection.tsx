@@ -20,28 +20,28 @@ const jadwal = [
     waktu: "Bakda Subuh",
     tanggal: "Sabtu, 16 Januari 2027",
     judul: "Kajian Intensif II",
-    desc: "Pendalaman materi sesi pagi dan diskusi",
+    desc: "Pertemuan kedua materi utama dauroh",
   },
   {
     sesi: 4,
     waktu: "Pukul 10.00",
     tanggal: "Sabtu, 16 Januari 2027",
     judul: "Kajian Intensif III",
-    desc: "Kelanjutan materi sesi menjelang siang",
+    desc: "Pertemuan ketiga materi utama dauroh",
   },
   {
     sesi: 5,
     waktu: "Bakda Asar",
     tanggal: "Sabtu, 16 Januari 2027",
     judul: "Kajian Intensif IV",
-    desc: "Pendalaman materi sesi sore",
+    desc: "Pertemuan keempat materi utama dauroh",
   },
   {
     sesi: 6,
     waktu: "Bakda Isya",
     tanggal: "Sabtu, 16 Januari 2027",
     judul: "Kajian Intensif V",
-    desc: "Materi sesi malam dan tanya jawab",
+    desc: "Pertemuan kelima materi utama dauroh",
   },
   {
     sesi: 7,
@@ -54,7 +54,10 @@ const jadwal = [
 
 export function RundownSection() {
   return (
-    <section id="rundown" className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-background">
+    <section
+      id="rundown"
+      className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-background"
+    >
       <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-4 space-y-6">
           <div className="space-y-3">
