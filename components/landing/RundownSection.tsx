@@ -1,127 +1,121 @@
 import { ArrowUpRight } from "lucide-react";
+
 const jadwal = [
   {
     sesi: 1,
     waktu: "Bakda Asar",
     tanggal: "Jumat, 15 Januari 2027",
     judul: "Tausiyah Umum",
-    desc: "Tausiyah umum sebelum memasuki tema inti.",
+    desc: "Pengantar sebelum memasuki pembahasan tema inti dauroh",
   },
   {
     sesi: 2,
     waktu: "Bakda Isya",
     tanggal: "Jumat, 15 Januari 2027",
-    judul: "Kajian Intensif",
-    desc: "Kajian intensif mendalami materi tema dauroh.",
+    judul: "Kajian Intensif I",
+    desc: "Pembahasan awal materi utama tema dauroh",
   },
   {
     sesi: 3,
     waktu: "Bakda Subuh",
     tanggal: "Sabtu, 16 Januari 2027",
-    judul: "Kajian Intensif",
-    desc: "Kajian intensif sesi lanjutan dengan pendalaman materi dan tanya jawab.",
+    judul: "Kajian Intensif II",
+    desc: "Pendalaman materi sesi pagi dan diskusi",
   },
   {
     sesi: 4,
     waktu: "Pukul 10.00",
     tanggal: "Sabtu, 16 Januari 2027",
-    judul: "Kajian Intensif",
-    desc: "Kajian intensif sesi lanjutan dengan pendalaman materi dan tanya jawab.",
+    judul: "Kajian Intensif III",
+    desc: "Kelanjutan materi sesi menjelang siang",
   },
   {
     sesi: 5,
     waktu: "Bakda Asar",
     tanggal: "Sabtu, 16 Januari 2027",
-    judul: "Kajian Intensif",
-    desc: "Kajian intensif sesi sore dengan pendalaman materi dan tanya jawab.",
+    judul: "Kajian Intensif IV",
+    desc: "Pendalaman materi sesi sore",
   },
   {
     sesi: 6,
     waktu: "Bakda Isya",
     tanggal: "Sabtu, 16 Januari 2027",
-    judul: "Kajian Intensif",
-    desc: "Kajian intensif sesi malam dan dan tanya jawab.",
+    judul: "Kajian Intensif V",
+    desc: "Materi sesi malam dan tanya jawab",
   },
   {
     sesi: 7,
     waktu: "Bakda Subuh",
     tanggal: "Ahad, 17 Januari 2027",
-    judul: "Tanya Jawab",
-    desc: "Sesi tanya jawab dan penutupan dauroh.",
+    judul: "Tanya Jawab & Penutupan",
+    desc: "Sesi tanya jawab terbuka dan penutupan dauroh",
   },
 ];
 
 export function RundownSection() {
   return (
-    <section id="rundown" className="py-14 md:py-20 px-4 bg-background">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-14">
-          <p className="text-brand-sky font-sans text-xs md:text-sm font-bold tracking-[0.2em] uppercase mb-3">
-            Rangkaian Acara
-          </p>
+    <section id="rundown" className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-background">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="lg:col-span-4 space-y-6">
+          <div className="space-y-3">
+            <p className="text-sm font-medium text-brand-royal">
+              Rangkaian acara
+            </p>
+            <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground leading-[1.15]">
+              Jadwal Dauroh
+            </h2>
+            <p className="text-brand-body font-sans text-sm md:text-base leading-relaxed">
+              Tujuh sesi kajian selama tiga hari pelaksanaan di Manis Raya
+            </p>
+          </div>
 
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-brand-navy leading-snug">
-            Jadwal Dauroh
-          </h2>
+          <div className="bg-card border border-border border-l-2 border-l-brand-royal rounded-xl p-5 space-y-2">
+            <p className="font-mono text-xs text-muted-foreground tabular-nums">
+              Jumat, 15 Januari 2027
+            </p>
+            <h3 className="font-sans text-base font-medium text-foreground">
+              Khutbah Jumat
+            </h3>
+            <p className="text-brand-body font-sans text-sm leading-relaxed">
+              Masjid Besar Al Falah Sekadau
+            </p>
+            <a
+              href="https://maps.app.goo.gl/whCyR6hi78hGXHii6"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 pt-1 text-brand-royal font-medium text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal rounded"
+            >
+              Lihat di Google Maps
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+          </div>
         </div>
 
-        <div className="relative">
-          <div className="absolute left-[23px] top-0 bottom-0 w-px bg-border" />
-
-          <div className="space-y-8">
-            <div className="relative pl-14">
-              <div className="absolute left-[11px] top-1.5 w-[25px] h-[25px] rounded-full bg-brand-royal border-4 border-background" />
-
-              <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
-                <span className="inline-block bg-brand-ice text-brand-royal border border-brand-ocean/20 font-sans text-xs font-semibold px-3 py-1 rounded-full mb-3">
-                  Jumat, 15 Januari 2027
+        <div className="lg:col-span-8 bg-card border border-border rounded-2xl divide-y divide-border overflow-hidden">
+          {jadwal.map((item) => (
+            <div
+              key={item.sesi}
+              className="p-5 md:px-6 md:py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6"
+            >
+              <div className="flex items-baseline gap-3 sm:w-56 shrink-0">
+                <span className="font-mono text-xs font-medium text-brand-royal tabular-nums">
+                  {String(item.sesi).padStart(2, "0")}
                 </span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  {item.tanggal} · {item.waktu}
+                </span>
+              </div>
 
-                <h3 className="font-serif text-xl font-semibold text-brand-navy mb-2">
-                  Khutbah Jumat
+              <div className="flex-1 min-w-0">
+                <h3 className="font-sans text-base font-medium text-foreground">
+                  {item.judul}
                 </h3>
-
-                <p className="text-brand-body font-sans leading-relaxed">
-                  Khutbah Jumat di Masjid Besar Al Falah Sekadau
-                </p>
-                <p className="font-sans leading-relaxed mt-3 flex items-center gap-1">
-                  <a
-                    href="https://maps.app.goo.gl/whCyR6hi78hGXHii6"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-brand-sky font-semibold text-sm hover:text-brand-royal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean rounded"
-                  >
-                    Lihat di Google Maps
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                <p className="text-brand-body font-sans text-sm mt-0.5 leading-relaxed">
+                  {item.desc}
                 </p>
               </div>
             </div>
-            {jadwal.map((item) => (
-              <div key={item.sesi} className="relative pl-14">
-                <div className="absolute left-[11px] top-1.5 w-[25px] h-[25px] rounded-full bg-brand-royal border-4 border-background" />
-
-                <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
-                  <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span className="inline-block bg-brand-gold text-brand-navy font-sans text-xs font-extrabold tracking-wider uppercase px-2.5 py-1 rounded-md">
-                      Sesi 0{item.sesi}
-                    </span>
-                    <span className="inline-block bg-brand-ice text-brand-royal border border-brand-ocean/20 font-sans text-xs font-semibold px-3 py-1 rounded-full">
-                      {item.tanggal} · {item.waktu}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-xl font-semibold text-brand-navy mb-2">
-                    {item.judul}
-                  </h3>
-
-                  <p className="text-brand-body font-sans text-sm md:text-base leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

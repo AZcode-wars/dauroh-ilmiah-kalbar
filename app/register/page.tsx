@@ -13,5 +13,5 @@ export default async function RegisterPage() {
     return <ClosedRegistration />;
   }
 
-  return <RegistrationForm />;
+  return <RegistrationForm eventDateLabel={settings.event_date_label} />;
 }

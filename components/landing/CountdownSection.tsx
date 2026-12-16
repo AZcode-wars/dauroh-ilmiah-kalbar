@@ -23,7 +23,88 @@ function calc(targetMs: number) {
   };
 }
 
-export function CountdownSection({ targetDate, dateLabel }: CountdownSectionProps) {
+function formatTwoDigits(value: number) {
+  return String(value).padStart(2, "0");
+}
+
+function SplitFlapTile({ value, label }: { value: number; label: string }) {
+  const formatted = formatTwoDigits(value);
+  const [flap, setFlap] = useState({
+    current: formatted,
+    previous: formatted,
+    generation: 0,
+  });
+
+  if (flap.current !== formatted) {
+    setFlap({
+      current: formatted,
+      previous: flap.current,
+      generation: flap.generation + 1,
+    });
+  }
+
+  const isAnimating = flap.generation > 0 && flap.previous !== flap.current;
+
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <div
+        className="relative w-16 sm:w-20 h-14 sm:h-16 rounded-xl border border-border bg-background overflow-hidden select-none shadow-[0_1px_2px_rgba(28,25,20,0.06)]"
+        style={{ perspective: "320px" }}
+      >
+        {/* Paruh atas statis: menampilkan angka baru */}
+        <div className="absolute top-0 inset-x-0 h-1/2 overflow-hidden bg-card">
+          <div className="absolute top-0 inset-x-0 h-[200%] flex items-center justify-center font-mono text-2xl sm:text-[28px] font-medium text-foreground leading-none tabular-nums">
+            {flap.current}
+          </div>
+        </div>
+
+        {/* Paruh bawah statis: menampilkan angka lama selama lipatan berlangsung */}
+        <div className="absolute bottom-0 inset-x-0 h-1/2 overflow-hidden bg-background">
+          <div className="absolute -top-full inset-x-0 h-[200%] flex items-center justify-center font-mono text-2xl sm:text-[28px] font-medium text-foreground leading-none tabular-nums">
+            {isAnimating ? flap.previous : flap.current}
+          </div>
+        </div>
+
+        {/* Flap atas yang melipat ke bawah */}
+        {isAnimating && (
+          <div
+            key={`top-${flap.generation}`}
+            className="absolute top-0 inset-x-0 h-1/2 overflow-hidden bg-card origin-bottom backface-hidden animate-flap-top motion-reduce:hidden z-10"
+          >
+            <div className="absolute top-0 inset-x-0 h-[200%] flex items-center justify-center font-mono text-2xl sm:text-[28px] font-medium text-foreground leading-none tabular-nums">
+              {flap.previous}
+            </div>
+          </div>
+        )}
+
+        {/* Flap bawah yang terbuka menimpa paruh bawah lama */}
+        {isAnimating && (
+          <div
+            key={`bottom-${flap.generation}`}
+            className="absolute bottom-0 inset-x-0 h-1/2 overflow-hidden bg-background origin-top backface-hidden animate-flap-bottom motion-reduce:hidden z-10"
+          >
+            <div className="absolute -top-full inset-x-0 h-[200%] flex items-center justify-center font-mono text-2xl sm:text-[28px] font-medium text-foreground leading-none tabular-nums">
+              {flap.current}
+            </div>
+          </div>
+        )}
+
+        {/* Garis engsel mekanik tengah */}
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 inset-x-0 h-px -translate-y-1/2 bg-border z-20"
+        />
+      </div>
+
+      <span className="text-muted-foreground font-sans text-xs">{label}</span>
+    </div>
+  );
+}
+
+export function CountdownSection({
+  targetDate,
+  dateLabel,
+}: CountdownSectionProps) {
   const targetMs = new Date(targetDate).getTime();
   // Mulai dari nilai statis yang identik antara SSR dan client untuk mencegah hydration mismatch.
   const [t, setT] = useState(INITIAL_TIME);
@@ -45,28 +126,22 @@ export function CountdownSection({ targetDate, dateLabel }: CountdownSectionProp
   ];
 
   return (
-    <section className="py-10 md:py-14 px-4 bg-brand-ice/50 border-b border-border/60">
-      <div className="max-w-3xl mx-auto text-center">
-        <p className="text-brand-royal font-sans text-xs md:text-sm font-bold tracking-[0.2em] uppercase mb-2">
-          Menuju Hari H
-        </p>
-        <p className="text-muted-foreground font-sans text-xs mb-6">
-          {dateLabel}
-        </p>
+    <section className="bg-card border-y border-border px-4 md:px-6 py-6">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium text-foreground">
+            Menuju hari pelaksanaan
+          </p>
+          <p className="text-xs text-muted-foreground mt-0.5">{dateLabel}</p>
+        </div>
 
-        <div className="flex justify-center gap-3 md:gap-5">
+        <div className="flex items-center justify-between sm:justify-end gap-2.5 sm:gap-3">
           {items.map((item) => (
-            <div
+            <SplitFlapTile
               key={item.label}
-              className="flex flex-col items-center bg-white border border-border rounded-xl px-4 py-3 md:px-6 md:py-4 min-w-18 md:min-w-22 shadow-sm"
-            >
-              <span className="font-serif text-2xl md:text-3xl font-bold text-brand-navy leading-none tabular-nums">
-                {String(item.value).padStart(2, "0")}
-              </span>
-              <span className="text-muted-foreground font-sans text-[10px] md:text-xs font-semibold mt-1.5 uppercase tracking-wider">
-                {item.label}
-              </span>
-            </div>
+              value={item.value}
+              label={item.label}
+            />
           ))}
         </div>
       </div>

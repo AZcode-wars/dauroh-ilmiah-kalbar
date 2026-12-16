@@ -218,12 +218,12 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
   return (
     <Dialog open={dialogOpen} onOpenChange={handleOpenChange}>
       <div className="group relative">
-        <div className="relative min-h-105 w-full md:min-h-135">
+        <div className="relative aspect-[3/4] sm:aspect-auto sm:h-[480px] w-full">
           <DialogTrigger asChild>
             <button
               type="button"
               aria-label={`Perbesar gambar: ${active.alt_text}`}
-              className="absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean focus-visible:ring-offset-2"
+              className="absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal focus-visible:ring-offset-2"
             >
               <div
                 key={active.id}
@@ -244,8 +244,8 @@ export function AboutImageGallery({ images }: AboutImageGalleryProps) {
                   className="object-contain p-2 rounded-2xl"
                 />
               </div>
-              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-navy/85 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                <ZoomIn className="h-5 w-5" />
+              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy/85 text-white opacity-90 md:opacity-0 transition-opacity duration-300 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
+                <ZoomIn className="h-4 w-4" strokeWidth={1.5} />
               </span>
             </button>
           </DialogTrigger>

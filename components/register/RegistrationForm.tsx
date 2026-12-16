@@ -19,18 +19,22 @@ import {
 } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { TimeToggleField } from "@/components/register/TimeToggleField";
-import { Motorbike, CarFront, TramFront } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, Motorbike, CarFront, TramFront } from "lucide-react";
 
 const kendaraanIcons: Record<string, React.ReactNode> = {
-  motor: <Motorbike />,
-  mobil: <CarFront />,
-  angkutan_umum: <TramFront />,
+  motor: <Motorbike className="w-[18px] h-[18px]" strokeWidth={1.5} />,
+  mobil: <CarFront className="w-[18px] h-[18px]" strokeWidth={1.5} />,
+  angkutan_umum: <TramFront className="w-[18px] h-[18px]" strokeWidth={1.5} />,
 };
 
 // Batas maksimal karakter keterangan — disamakan dengan rule max(500) di lib/validations.ts
 const MAX_KETERANGAN_LENGTH = 500;
 
-export function RegistrationForm() {
+export function RegistrationForm({
+  eventDateLabel = "15 - 17 Januari 2027",
+}: {
+  eventDateLabel?: string;
+}) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
 
@@ -144,99 +148,89 @@ export function RegistrationForm() {
   return (
     <main className="min-h-screen bg-background">
       {/* Top App Bar */}
-      <header className="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-sm h-16 flex items-center px-4 border-b border-border">
-        <Link
-          href="/"
-          aria-label="Kembali ke beranda"
-          className="w-10 h-10 flex items-center justify-center text-brand-navy hover:text-brand-royal transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+      <header className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm h-16 flex items-center px-4 md:px-6 border-b border-border">
+        <div className="max-w-xl w-full mx-auto flex items-center gap-2">
+          <Link
+            href="/"
+            aria-label="Kembali ke beranda"
+            className="w-9 h-9 -ml-2 flex items-center justify-center text-foreground hover:bg-muted transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M10 19l-7-7m0 0l7-7m-7 7h18"
-            />
-          </svg>
-        </Link>
-        <h1 className="ml-2 font-serif text-lg font-semibold text-brand-navy">
-          Registration
-        </h1>
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
+          <span className="font-serif text-lg font-medium text-foreground">
+            Pendaftaran
+          </span>
+        </div>
       </header>
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="pt-20 pb-32 px-4 flex flex-col gap-4 max-w-lg mx-auto"
+        className="pt-20 pb-12 md:pt-24 md:pb-20 px-4 flex flex-col gap-4 max-w-xl mx-auto"
       >
         {/* Header Card */}
-        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm">
-          <h1 className="font-serif text-xl font-bold text-brand-navy">
+        <section className="bg-card border border-border rounded-2xl p-6">
+          <h1 className="font-serif text-2xl font-medium text-foreground">
             Pendaftaran Peserta
           </h1>
           <p className="font-sans text-sm text-muted-foreground mt-1">
-            Dauroh Ilmiah Kalbar — 21-23 Agustus 2026
+            Dauroh Ilmiah Kalbar · {eventDateLabel}
           </p>
         </section>
 
         {/* Deskripsi Pendaftaran */}
-        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-          <h2 className="font-serif text-3xl font-bold text-brand-navy text-center">
-            BISMILLAH
-          </h2>
-          <p className="font-serif text-lg font-bold text-brand-royal text-center leading-snug">
-            Hadirilah ! DAUROH ILMIAH KALIMANTAN BARAT di Manis Raya 2026
-          </p>
+        <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+          <div>
+            <p className="font-serif text-lg font-medium text-foreground">
+              Bismillah
+            </p>
+            <p className="font-sans text-sm font-medium text-brand-royal mt-1">
+              Dauroh Ilmiah Kalimantan Barat di Manis Raya
+            </p>
+          </div>
           <p className="font-sans text-sm text-brand-body leading-relaxed">
             Bagi peserta yang berasal dari luar Kabupaten Sintang, baik yang
-            akan menginap maupun tidak menginap, diharapkan untuk melakukan
-            registrasi terlebih dahulu melalui formulir pendaftaran berikut ini.
+            akan menginap maupun tidak menginap, diharapkan melakukan
+            registrasi terlebih dahulu melalui formulir berikut.
           </p>
-          <h3 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
-            Konfirmasi Pendaftaran
-          </h3>
-          <p className="font-sans text-sm text-brand-body leading-relaxed">
-            Peserta yang telah melakukan pendaftaran diharapkan untuk
-            mengonfirmasi pendaftarannya kepada panitia sebagai bentuk
-            verifikasi data. Apabila mengalami kesulitan dalam mengisi formulir,
-            silakan hubungi Panitia:
-          </p>
-          <p className="font-sans text-sm text-brand-body">
-            <a
-              href={buildWhatsAppUrl(
-                ABU_YUSUF,
-                "Assalamu'alaikum, saya ingin bertanya tentang pendaftaran Dauroh Ilmiah Kalbar - Manis Raya 2026.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand-sky font-semibold underline underline-offset-2 hover:text-brand-royal transition-colors"
-            >
-              Abu Yusuf
-            </a>
-          </p>
-          <p className="font-sans text-sm text-brand-body">
-            <a
-              href={buildWhatsAppUrl(
-                PANITIA_KONFIRMASI_WA,
-                "Assalamu'alaikum, saya ingin bertanya tentang pendaftaran Dauroh Ilmiah Kalbar - Manis Raya 2026.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand-sky font-semibold underline underline-offset-2 hover:text-brand-royal transition-colors"
-            >
-              Ustadz Abu Zur&apos;ah
-            </a>
-          </p>
+          <div className="border-t border-border pt-4 space-y-2">
+            <h3 className="text-sm font-sans font-medium text-brand-royal">
+              Konfirmasi Pendaftaran
+            </h3>
+            <p className="font-sans text-sm text-brand-body leading-relaxed">
+              Setelah mendaftar, harap konfirmasikan pendaftaran kepada panitia
+              untuk verifikasi data. Jika mengalami kendala pengisian, hubungi:
+            </p>
+            <div className="flex flex-wrap gap-4 pt-1 text-sm">
+              <a
+                href={buildWhatsAppUrl(
+                  ABU_YUSUF,
+                  `Assalamu'alaikum, saya ingin bertanya tentang pendaftaran Dauroh Ilmiah Kalbar - Manis Raya (${eventDateLabel}).`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-royal font-medium underline underline-offset-4 hover:text-brand-ocean transition-colors"
+              >
+                Abu Yusuf
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  PANITIA_KONFIRMASI_WA,
+                  `Assalamu'alaikum, saya ingin bertanya tentang pendaftaran Dauroh Ilmiah Kalbar - Manis Raya (${eventDateLabel}).`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-royal font-medium underline underline-offset-4 hover:text-brand-ocean transition-colors"
+              >
+                Ustadz Abu Zur&apos;ah
+              </a>
+            </div>
+          </div>
         </section>
 
         {/* Data Diri */}
-        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-          <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
-            DATA DIRI
+        <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+          <h2 className="text-sm font-sans font-medium text-brand-royal">
+            Data Diri
           </h2>
 
           <div className="space-y-1">
@@ -247,7 +241,7 @@ export function RegistrationForm() {
               type="text"
               placeholder="Masukkan nama lengkap"
               {...register("nama")}
-              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
             />
             {errors.nama && (
               <p className="text-destructive font-sans text-xs mt-1">
@@ -264,9 +258,9 @@ export function RegistrationForm() {
               type="tel"
               placeholder="08xxxxxxxxxx"
               {...register("nomor_wa")}
-              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
             />
-            <p className="text-[12px] text-muted-foreground italic mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               Mulai dengan 08 atau 628
             </p>
             {errors.nomor_wa && (
@@ -282,7 +276,7 @@ export function RegistrationForm() {
             </label>
             <select
               {...register("asal")}
-              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors appearance-none"
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors appearance-none"
             >
               <option value="">Pilih Kabupaten/Kota</option>
               {KABUPATEN_KALBAR.map((kab) => (
@@ -302,8 +296,14 @@ export function RegistrationForm() {
             <label className="font-sans text-sm font-semibold text-brand-navy">
               Jenis Kelamin
             </label>
-            <div className="flex gap-4">
-              <label className="flex items-center gap-2 cursor-pointer">
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <label
+                className={`flex items-center gap-2.5 min-h-11 px-3.5 rounded-xl border cursor-pointer transition-colors ${
+                  jenisKelamin === "ikhwan"
+                    ? "border-brand-royal bg-muted"
+                    : "border-border bg-background"
+                }`}
+              >
                 <input
                   type="radio"
                   value="ikhwan"
@@ -311,9 +311,17 @@ export function RegistrationForm() {
                   onChange={() => setValue("jenis_kelamin", "ikhwan")}
                   className="w-4 h-4 text-brand-royal border-border focus:ring-brand-ocean/30"
                 />
-                <span className="font-sans text-sm text-brand-navy">Laki-laki</span>
+                <span className="font-sans text-sm text-foreground">
+                  Laki-laki
+                </span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer">
+              <label
+                className={`flex items-center gap-2.5 min-h-11 px-3.5 rounded-xl border cursor-pointer transition-colors ${
+                  jenisKelamin === "akhwat"
+                    ? "border-brand-royal bg-muted"
+                    : "border-border bg-background"
+                }`}
+              >
                 <input
                   type="radio"
                   value="akhwat"
@@ -321,7 +329,9 @@ export function RegistrationForm() {
                   onChange={() => setValue("jenis_kelamin", "akhwat")}
                   className="w-4 h-4 text-brand-royal border-border focus:ring-brand-ocean/30"
                 />
-                <span className="font-sans text-sm text-brand-navy">Perempuan</span>
+                <span className="font-sans text-sm text-foreground">
+                  Perempuan
+                </span>
               </label>
             </div>
             {errors.jenis_kelamin && (
@@ -356,7 +366,7 @@ export function RegistrationForm() {
               <span className="font-sans text-sm font-semibold text-brand-navy">
                 Saya asatidzah
               </span>
-              <p className="text-[12px] text-muted-foreground italic mt-1 max-w-72">
+              <p className="text-xs text-muted-foreground mt-1 max-w-72">
                 Asatidzah adalah orang dewasa. Jika diaktifkan, Anda otomatis
                 dihitung sebagai asatidzah (1) dan dikeluarkan dari hitungan
                 Ikhwan/Akhwat Dewasa.
@@ -379,9 +389,9 @@ export function RegistrationForm() {
         </section>
 
         {/* Rombongan */}
-        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-          <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
-            ROMBONGAN
+        <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+          <h2 className="text-sm font-sans font-medium text-brand-royal">
+            Rombongan
           </h2>
 
           <div className="flex items-center justify-between py-2">
@@ -488,7 +498,7 @@ export function RegistrationForm() {
                   {...register("jumlah_asatidzah")}
                   className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
                 />
-                <p className="text-[12px] text-muted-foreground italic mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Isi 0 jika tidak ada asatidzah lain dari rombongan. Jumlah
                   tidak boleh melebihi jumlah orang dewasa.
                 </p>
@@ -510,9 +520,9 @@ export function RegistrationForm() {
 
         {/* Amir Safar — hanya relevan saat membawa rombongan */}
         {membawaRombongan && (
-          <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-            <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
-              AMIR SAFAR
+          <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+            <h2 className="text-sm font-sans font-medium text-brand-royal">
+              Amir Safar
             </h2>
 
             <div className="flex items-center justify-between py-2">
@@ -538,7 +548,7 @@ export function RegistrationForm() {
               <label className="font-sans text-sm font-semibold text-brand-navy">
                 Siapa amir safar?
               </label>
-              <p className="text-[12px] text-muted-foreground italic">
+              <p className="text-xs text-muted-foreground">
                 Amir safar memimpin perjalanan rombongan
               </p>
               {amirNotSelf ? (
@@ -564,9 +574,9 @@ export function RegistrationForm() {
 
         {/* Driver — hanya saat rombongan & kendaraan pribadi (motor/mobil), tersembunyi saat angkutan umum */}
         {membawaRombongan && jenisKendaraan !== "angkutan_umum" && (
-          <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-            <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
-              DRIVER
+          <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+            <h2 className="text-sm font-sans font-medium text-brand-royal">
+              Driver
             </h2>
 
             <div className="flex items-center justify-between py-2">
@@ -592,7 +602,7 @@ export function RegistrationForm() {
               <label className="font-sans text-sm font-semibold text-brand-navy">
                 Siapa driver?
               </label>
-              <p className="text-[12px] text-muted-foreground italic">
+              <p className="text-xs text-muted-foreground">
                 Driver mengendarai kendaraan rombongan
               </p>
               {driverNotSelf ? (
@@ -618,7 +628,7 @@ export function RegistrationForm() {
 
         {/* Waktu Keberangkatan */}
         <TimeToggleField
-          label="WAKTU KEBERANGKATAN"
+          label="Waktu Keberangkatan"
           typeField="tipe_waktu_berangkat"
           fixedField="waktu_berangkat"
           flexField="deskripsi_berangkat"
@@ -630,7 +640,7 @@ export function RegistrationForm() {
 
         {/* Waktu Kepulangan */}
         <TimeToggleField
-          label="WAKTU KEPULANGAN"
+          label="Waktu Kepulangan"
           typeField="tipe_waktu_kepulangan"
           fixedField="waktu_kepulangan"
           flexField="deskripsi_kepulangan"
@@ -641,9 +651,9 @@ export function RegistrationForm() {
         />
 
         {/* Kendaraan */}
-        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-          <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
-            KENDARAAN
+        <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+          <h2 className="text-sm font-sans font-medium text-brand-royal">
+            Kendaraan
           </h2>
 
           <div className="grid grid-cols-3 gap-3">
@@ -657,22 +667,26 @@ export function RegistrationForm() {
                     k.value as "motor" | "mobil" | "angkutan_umum",
                   )
                 }
-                className={`flex flex-col items-center gap-2 p-4 rounded-xl border transition-all duration-300 ${
+                className={`flex flex-col items-center gap-2 p-4 rounded-xl border transition-colors duration-150 ${
                   jenisKendaraan === k.value
-                    ? "border-brand-royal bg-brand-ice"
-                    : "border-border bg-white hover:border-brand-ocean/40"
+                    ? "border-brand-royal bg-muted"
+                    : "border-border bg-background hover:bg-muted/60"
                 }`}
               >
                 <span
                   className={
-                    jenisKendaraan === k.value ? "text-brand-royal" : "text-brand-body"
+                    jenisKendaraan === k.value
+                      ? "text-brand-royal"
+                      : "text-muted-foreground"
                   }
                 >
                   {kendaraanIcons[k.value]}
                 </span>
                 <span
-                  className={`text-[12px] font-sans font-semibold ${
-                    jenisKendaraan === k.value ? "text-brand-navy" : "text-brand-body"
+                  className={`text-xs font-sans font-medium ${
+                    jenisKendaraan === k.value
+                      ? "text-foreground"
+                      : "text-brand-body"
                   }`}
                 >
                   {k.label}
@@ -683,9 +697,9 @@ export function RegistrationForm() {
         </section>
 
         {/* Keterangan — catatan tambahan opsional */}
-        <section className="bg-white border border-border rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-          <h2 className="text-xs font-sans font-bold tracking-[0.2em] text-brand-sky uppercase">
-            KETERANGAN
+        <section className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-4">
+          <h2 className="text-sm font-sans font-medium text-brand-royal">
+            Keterangan
           </h2>
 
           <div className="space-y-1">
@@ -694,13 +708,13 @@ export function RegistrationForm() {
               maxLength={MAX_KETERANGAN_LENGTH}
               placeholder="Catatan tambahan (opsional, maksimal 500 karakter)"
               {...register("keterangan")}
-              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors resize-none"
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-foreground focus-visible:outline-none focus-visible:border-brand-royal focus-visible:ring-2 focus-visible:ring-brand-royal/25 transition-colors resize-none"
             />
             <div className="flex items-center justify-between">
               <p className="text-destructive font-sans text-xs mt-1">
                 {errors.keterangan?.message}
               </p>
-              <span className="text-[12px] text-muted-foreground ml-auto">
+              <span className="font-mono text-xs text-muted-foreground ml-auto tabular-nums">
                 {keterangan?.length ?? 0}/{MAX_KETERANGAN_LENGTH}
               </span>
             </div>
@@ -712,47 +726,17 @@ export function RegistrationForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-brand-royal text-white font-sans font-bold py-4 px-8 rounded-xl hover:bg-brand-ocean transition-colors disabled:opacity-60 flex items-center justify-center gap-2 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean focus-visible:ring-offset-2"
+            className="w-full h-12 bg-brand-royal text-primary-foreground font-sans font-medium text-sm px-6 rounded-[10px] hover:bg-brand-ocean transition-colors disabled:opacity-60 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal focus-visible:ring-offset-2"
           >
             {submitting ? (
               <>
-                <svg
-                  className="w-5 h-5 animate-spin"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                  />
-                </svg>
+                <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
                 Mendaftarkan...
               </>
             ) : (
               <>
                 Daftar Sekarang
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </>
             )}
           </button>
