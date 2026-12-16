@@ -61,7 +61,7 @@ export default async function HomePage() {
               className="shrink-0"
             />
             <span className="font-serif font-medium text-white">
-              Dauroh Ilmiah Kalbar
+              Dauroh Kalbar
             </span>
           </div>
 
