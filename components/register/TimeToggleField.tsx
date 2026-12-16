@@ -1,6 +1,11 @@
 "use client";
 
-import type { UseFormRegister, UseFormWatch, UseFormSetValue, FieldErrors } from "react-hook-form";
+import type {
+  UseFormRegister,
+  UseFormWatch,
+  UseFormSetValue,
+  FieldErrors,
+} from "react-hook-form";
 import type { RegisterPesertaFormValues } from "@/lib/validations";
 
 type TimeType = "jam_pasti" | "fleksibel";
@@ -38,17 +43,6 @@ export function TimeToggleField({
       <div className="flex bg-muted rounded-xl p-1">
         <button
           type="button"
-          onClick={() => setValue(typeField, "jam_pasti")}
-          className={`flex-1 py-2 rounded-lg font-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal ${
-            currentType === "jam_pasti"
-              ? "bg-brand-royal text-primary-foreground"
-              : "text-brand-body hover:text-foreground"
-          }`}
-        >
-          Jam Pasti
-        </button>
-        <button
-          type="button"
           onClick={() => setValue(typeField, "fleksibel")}
           className={`flex-1 py-2 rounded-lg font-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal ${
             currentType === "fleksibel"
@@ -57,6 +51,17 @@ export function TimeToggleField({
           }`}
         >
           Fleksibel
+        </button>
+        <button
+          type="button"
+          onClick={() => setValue(typeField, "jam_pasti")}
+          className={`flex-1 py-2 rounded-lg font-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal ${
+            currentType === "jam_pasti"
+              ? "bg-brand-royal text-primary-foreground"
+              : "text-brand-body hover:text-foreground"
+          }`}
+        >
+          Jam Pasti
         </button>
       </div>
 
@@ -72,7 +77,9 @@ export function TimeToggleField({
             className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-foreground focus-visible:outline-none focus-visible:border-brand-royal focus-visible:ring-2 focus-visible:ring-brand-royal/25 transition-colors"
           />
           {errors[fixedField] && (
-            <p className="text-destructive font-sans text-xs mt-1">{errors[fixedField]?.message}</p>
+            <p className="text-destructive font-sans text-xs mt-1">
+              {errors[fixedField]?.message}
+            </p>
           )}
         </div>
       ) : (
@@ -86,7 +93,9 @@ export function TimeToggleField({
             className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-base sm:text-sm text-foreground focus-visible:outline-none focus-visible:border-brand-royal focus-visible:ring-2 focus-visible:ring-brand-royal/25 transition-colors resize-none"
           />
           {errors[flexField] && (
-            <p className="text-destructive font-sans text-xs mt-1">{errors[flexField]?.message}</p>
+            <p className="text-destructive font-sans text-xs mt-1">
+              {errors[flexField]?.message}
+            </p>
           )}
         </div>
       )}

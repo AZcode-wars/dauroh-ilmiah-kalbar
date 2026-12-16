@@ -4,6 +4,8 @@ import { AboutSection } from "@/components/landing/AboutSection";
 import { FasilitasSection } from "@/components/landing/FasilitasSection";
 import { RundownSection } from "@/components/landing/RundownSection";
 import { LokasiSection } from "@/components/landing/LokasiSection";
+import { AlurSection } from "@/components/landing/AlurSection";
+import { FaqSection } from "@/components/landing/FaqSection";
 import { CTASection } from "@/components/landing/CTASection";
 import { getSettings } from "@/lib/settings";
 import { getAboutImages } from "@/lib/about-images";
@@ -40,6 +42,10 @@ export default async function HomePage() {
       <RundownSection />
 
       <LokasiSection />
+
+      <AlurSection />
+
+      <FaqSection />
 
       <CTASection contactWa={settings.contact_person_wa} />
 

@@ -30,6 +30,7 @@ const menuLinks = [
   { label: "Jadwal", href: "#rundown" },
   { label: "Fasilitas", href: "#fasilitas" },
   { label: "Lokasi", href: "#lokasi" },
+  { label: "FAQ", href: "#faq" },
   { label: "Hubungi Panitia", href: "#cta" },
 ];
 
@@ -78,7 +79,7 @@ export function HeroSection({
 
   const waUrl = buildWhatsAppUrl(
     contactWa,
-    "Assalamu'alaikum, saya ingin bertanya tentang Dauroh Ilmiah Kalbar yang diadakan di Sintang, Manis Raya...",
+    "Assalamu'alaikum, saya ingin bertanya tentang Dauroh Kalbar yang diadakan di Sintang, Manis Raya...",
   );
 
   return (
@@ -102,7 +103,7 @@ export function HeroSection({
             >
               <BrandMark className="w-5 h-5 shrink-0 text-brand-royal" />
               <span className="font-serif font-medium text-lg leading-none">
-                Dauroh Ilmiah Kalbar
+                Dauroh Kalbar
               </span>
             </Link>
           </div>
@@ -157,7 +158,7 @@ export function HeroSection({
           >
             <BrandMark className="w-5 h-5 shrink-0 text-brand-royal" />
             <span className="font-serif font-medium text-base">
-              Dauroh Ilmiah Kalbar
+              Dauroh Kalbar
             </span>
           </Link>
 
@@ -208,7 +209,7 @@ export function HeroSection({
               </p>
 
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-medium text-foreground leading-[1.06] tracking-[-0.025em] mb-5">
-                Dauroh Ilmiah Kalbar
+                Dauroh Kalbar
               </h1>
 
               <p className="text-lg md:text-xl text-brand-body leading-relaxed max-w-xl mb-6">
@@ -218,7 +219,10 @@ export function HeroSection({
               {/* Info pemateri, tanggal, dan lokasi dalam daftar terstruktur */}
               <div className="border-y border-border py-4 mb-8 space-y-2.5 text-sm">
                 <div className="flex items-center gap-2.5 text-foreground">
-                  <Mic className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} />
+                  <Mic
+                    className="w-4 h-4 text-muted-foreground shrink-0"
+                    strokeWidth={1.5}
+                  />
                   <span>
                     <span className="font-medium">{eventSpeaker}</span>{" "}
                     <span className="text-muted-foreground">
@@ -227,11 +231,17 @@ export function HeroSection({
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5 text-brand-body">
-                  <CalendarDays className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} />
+                  <CalendarDays
+                    className="w-4 h-4 text-muted-foreground shrink-0"
+                    strokeWidth={1.5}
+                  />
                   <span>{eventDateLabel}</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-brand-body">
-                  <MapPin className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} />
+                  <MapPin
+                    className="w-4 h-4 text-muted-foreground shrink-0"
+                    strokeWidth={1.5}
+                  />
                   <span>
                     Pondok Pesantren Darul Muwahhidin · {eventLocationLabel}
                   </span>
@@ -253,7 +263,10 @@ export function HeroSection({
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[10px] border border-border bg-card text-foreground font-sans text-sm font-medium hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal focus-visible:ring-offset-2"
                 >
-                  <MessageCircle className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                  <MessageCircle
+                    className="w-4 h-4 text-muted-foreground"
+                    strokeWidth={1.5}
+                  />
                   Hubungi Panitia
                 </a>
               </div>

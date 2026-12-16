@@ -19,7 +19,7 @@ import {
 } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { TimeToggleField } from "@/components/register/TimeToggleField";
-import { ArrowLeft, ArrowRight, Loader2, Motorbike, CarFront, TramFront } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, Minus, Plus, Motorbike, CarFront, TramFront } from "lucide-react";
 
 const kendaraanIcons: Record<string, React.ReactNode> = {
   motor: <Motorbike className="w-[18px] h-[18px]" strokeWidth={1.5} />,
@@ -59,10 +59,10 @@ export function RegistrationForm({
       is_asatidzah: false,
       jumlah_asatidzah: 0,
       keterangan: null,
-      tipe_waktu_berangkat: "jam_pasti",
+      tipe_waktu_berangkat: "fleksibel",
       waktu_berangkat: null,
       deskripsi_berangkat: null,
-      tipe_waktu_kepulangan: "jam_pasti",
+      tipe_waktu_kepulangan: "fleksibel",
       waktu_kepulangan: null,
       deskripsi_kepulangan: null,
       jenis_kendaraan: "motor",
@@ -99,6 +99,20 @@ export function RegistrationForm({
       setValue("driver", nama || "");
     }
   }, [nama, driverNotSelf, membawaRombongan, jenisKendaraan, setValue]);
+
+  function onInvalid(fieldErrors: Record<string, unknown>) {
+    const firstKey = Object.keys(fieldErrors)[0];
+    if (firstKey) {
+      const target = document.querySelector<HTMLElement>(`[name="${firstKey}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.focus({ preventScroll: true });
+        return;
+      }
+    }
+    const fallbackError = document.querySelector<HTMLElement>("[data-field-error='true']");
+    fallbackError?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   // Handler untuk submit form
   async function onSubmit(data: RegisterPesertaOutput) {
@@ -164,7 +178,7 @@ export function RegistrationForm({
       </header>
 
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, onInvalid)}
         className="pt-20 pb-12 md:pt-24 md:pb-20 px-4 flex flex-col gap-4 max-w-xl mx-auto"
       >
         {/* Header Card */}
@@ -414,106 +428,84 @@ export function RegistrationForm({
           </div>
 
           {membawaRombongan && (
-            <div className="flex flex-col gap-4">
-              <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-brand-navy">
-                  Ikhwan: Dewasa
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="0"
-                  {...register("rombongan_ikhwan_dewasa")}
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
-                />
-                {errors.rombongan_ikhwan_dewasa && (
-                  <p className="text-destructive font-sans text-xs mt-1">
-                    {errors.rombongan_ikhwan_dewasa.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-brand-navy">
-                  Ikhwan: Anak (&lt;12 thn)
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="0"
-                  {...register("rombongan_ikhwan_anak")}
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
-                />
-                {errors.rombongan_ikhwan_anak && (
-                  <p className="text-destructive font-sans text-xs mt-1">
-                    {errors.rombongan_ikhwan_anak.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-brand-navy">
-                  Akhwat: Dewasa
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="0"
-                  {...register("rombongan_akhwat_dewasa")}
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
-                />
-                {errors.rombongan_akhwat_dewasa && (
-                  <p className="text-destructive font-sans text-xs mt-1">
-                    {errors.rombongan_akhwat_dewasa.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-brand-navy">
-                  Akhwat: Anak (&lt;12 thn)
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="0"
-                  {...register("rombongan_akhwat_anak")}
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
-                />
-                {errors.rombongan_akhwat_anak && (
-                  <p className="text-destructive font-sans text-xs mt-1">
-                    {errors.rombongan_akhwat_anak.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <label className="font-sans text-sm font-semibold text-brand-navy">
-                  Ada berapa asatidzah lain dalam rombongan? (selain Anda)
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="0"
-                  {...register("jumlah_asatidzah")}
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 font-sans text-sm text-brand-navy focus-visible:outline-none focus-visible:border-brand-ocean focus-visible:ring-2 focus-visible:ring-brand-ocean/25 transition-colors"
-                />
-                <p className="text-xs text-muted-foreground mt-1">
-                  Isi 0 jika tidak ada asatidzah lain dari rombongan. Jumlah
-                  tidak boleh melebihi jumlah orang dewasa.
-                </p>
-                {isAsatidzah && (
-                  <p className="text-[12px] text-brand-royal font-medium mt-1">
-                    Total asatidzah: {1 + (Number(jumlahAsatidzah) || 0)}{" "}
-                    (termasuk Anda)
-                  </p>
-                )}
-                {errors.jumlah_asatidzah && (
-                  <p className="text-destructive font-sans text-xs mt-1">
-                    {errors.jumlah_asatidzah.message}
-                  </p>
-                )}
-              </div>
+            <div className="flex flex-col gap-3 pt-1">
+              {(
+                [
+                  { name: "rombongan_ikhwan_dewasa", label: "Ikhwan: Dewasa" },
+                  { name: "rombongan_ikhwan_anak", label: "Ikhwan: Anak (<12 thn)" },
+                  { name: "rombongan_akhwat_dewasa", label: "Akhwat: Dewasa" },
+                  { name: "rombongan_akhwat_anak", label: "Akhwat: Anak (<12 thn)" },
+                  {
+                    name: "jumlah_asatidzah",
+                    label: "Asatidzah lain dalam rombongan",
+                    hint: "Selain Anda. Jumlah tidak boleh melebihi jumlah orang dewasa.",
+                  },
+                ] as const
+              ).map((field) => {
+                const rawVal = Number(watch(field.name) ?? 0);
+                const val = Number.isNaN(rawVal) ? 0 : rawVal;
+                const err = errors[field.name];
+                return (
+                  <div
+                    key={field.name}
+                    className="rounded-xl border border-border bg-background px-4 py-3 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-sans text-sm font-medium text-foreground">
+                        {field.label}
+                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          aria-label={`Kurangi ${field.label}`}
+                          disabled={val <= 0}
+                          onClick={() =>
+                            setValue(field.name, Math.max(0, val - 1), {
+                              shouldValidate: true,
+                            })
+                          }
+                          className="w-11 h-11 rounded-lg border border-border bg-card text-foreground flex items-center justify-center hover:bg-muted disabled:opacity-40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal"
+                        >
+                          <Minus className="w-4 h-4" strokeWidth={1.5} />
+                        </button>
+                        <span className="w-8 text-center font-mono text-base font-medium tabular-nums text-foreground">
+                          {val}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={`Tambah ${field.label}`}
+                          onClick={() =>
+                            setValue(field.name, val + 1, {
+                              shouldValidate: true,
+                            })
+                          }
+                          className="w-11 h-11 rounded-lg border border-border bg-card text-foreground flex items-center justify-center hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal"
+                        >
+                          <Plus className="w-4 h-4" strokeWidth={1.5} />
+                        </button>
+                      </div>
+                    </div>
+                    {"hint" in field && field.hint && (
+                      <p className="text-xs text-muted-foreground">
+                        {field.hint}
+                      </p>
+                    )}
+                    {field.name === "jumlah_asatidzah" && isAsatidzah && (
+                      <p className="text-xs text-brand-royal font-medium">
+                        Total asatidzah: {1 + (Number(jumlahAsatidzah) || 0)} (termasuk Anda)
+                      </p>
+                    )}
+                    {err && (
+                      <p
+                        data-field-error="true"
+                        className="text-destructive font-sans text-xs"
+                      >
+                        {err.message}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
         </section>
@@ -694,6 +686,11 @@ export function RegistrationForm({
               </button>
             ))}
           </div>
+
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Mobil berlaku untuk mobil pribadi maupun rental/sewa. Jika
+            menggunakan taksi, travel, atau bus, pilih Angkutan Umum.
+          </p>
         </section>
 
         {/* Keterangan — catatan tambahan opsional */}
