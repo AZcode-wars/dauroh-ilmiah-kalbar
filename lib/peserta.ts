@@ -274,3 +274,33 @@ export async function getSummary(): Promise<{
     total_paket_makan_asatidzah,
   };
 }
+
+export async function getPesertaByWa(nomorWa: string): Promise<Peserta | null> {
+  const { data, error } = await supabaseAdmin
+    .from("peserta")
+    .select("*")
+    .eq("nomor_wa", nomorWa)
+    .eq("is_deleted", false)
+    .maybeSingle();
+
+  if (error) throw error;
+  return (data as Peserta | null) ?? null;
+}
+
+export async function updatePesertaKonfirmasi(
+  id: string,
+  updates: Partial<Peserta>
+): Promise<Peserta> {
+  const { data, error } = await supabaseAdmin
+    .from("peserta")
+    .update({
+      ...updates,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id)
+    .select("*")
+    .single();
+
+  if (error) throw error;
+  return data as Peserta;
+}

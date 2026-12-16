@@ -137,3 +137,28 @@ export const updateSettingsSchema = z.object({
 export const reorderAboutImagesSchema = z.object({
   ids: z.array(z.string().uuid()).min(1, "Urutan gambar wajib diisi"),
 });
+
+export const konfirmasiPesertaSchema = z.object({
+  nomor_wa: nomorWaSchema,
+  action: z.enum(["confirm", "cancel", "update"]),
+  menginap: z.boolean().optional(),
+  membawa_rombongan: z.boolean().optional(),
+  amir_safar: z.string().trim().max(100).nullable().optional(),
+  driver: z.string().trim().max(100).nullable().optional(),
+  rombongan_ikhwan_dewasa: z.coerce.number().int().min(0).max(100).optional(),
+  rombongan_ikhwan_anak: z.coerce.number().int().min(0).max(100).optional(),
+  rombongan_akhwat_dewasa: z.coerce.number().int().min(0).max(100).optional(),
+  rombongan_akhwat_anak: z.coerce.number().int().min(0).max(100).optional(),
+  is_asatidzah: z.boolean().optional(),
+  jumlah_asatidzah: z.coerce.number().int().min(0).max(100).optional(),
+  keterangan: z.string().trim().max(500).nullable().optional(),
+  jenis_kendaraan: z.enum(["motor", "mobil", "angkutan_umum"]).optional(),
+  tipe_waktu_berangkat: z.enum(["jam_pasti", "fleksibel"]).optional(),
+  waktu_berangkat: z.string().nullable().optional(),
+  deskripsi_berangkat: z.string().trim().nullable().optional(),
+  tipe_waktu_kepulangan: z.enum(["jam_pasti", "fleksibel"]).optional(),
+  waktu_kepulangan: z.string().nullable().optional(),
+  deskripsi_kepulangan: z.string().trim().nullable().optional(),
+});
+
+export type KonfirmasiPesertaInput = z.infer<typeof konfirmasiPesertaSchema>;

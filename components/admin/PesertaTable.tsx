@@ -170,7 +170,7 @@ export default function PesertaTable() {
                 Jenis Kelamin
               </TableHead>
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Hadir
+                Status
               </TableHead>
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Tgl Daftar
@@ -262,35 +262,28 @@ export default function PesertaTable() {
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <div
-                      className="flex items-center justify-center gap-1"
-                      onClick={(e) => e.stopPropagation()}
-                    >
+                    {p.status_konfirmasi === "confirmed" ? (
                       <Badge
                         variant="secondary"
-                        className={
-                          p.is_hadir
-                            ? "bg-status-success/15 text-status-success"
-                            : "bg-muted text-muted-foreground"
-                        }
+                        className="bg-status-success/15 text-status-success"
                       >
-                        {p.is_hadir ? "Hadir" : "Tidak"}
+                        Terkonfirmasi
                       </Badge>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={p.is_hadir ? "Batalkan hadir" : "Tandai hadir"}
-                        className="h-7 w-7 text-brand-royal hover:bg-brand-ice"
-                        onClick={() => handleToggleHadir(p)}
-                        disabled={markingId === p.id}
+                    ) : p.status_konfirmasi === "cancelled" ? (
+                      <Badge
+                        variant="secondary"
+                        className="bg-destructive/15 text-destructive"
                       >
-                        {markingId === p.id ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <ClipboardCheck className="h-3.5 w-3.5" />
-                        )}
-                      </Button>
-                    </div>
+                        Dibatalkan
+                      </Badge>
+                    ) : (
+                      <Badge
+                        variant="secondary"
+                        className="bg-amber-500/15 text-amber-700"
+                      >
+                        Pending
+                      </Badge>
+                    )}
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground">
                     {formatToWIB(p.created_at)}

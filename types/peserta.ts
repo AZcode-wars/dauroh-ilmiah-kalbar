@@ -4,6 +4,8 @@ export type TipeWaktu = "jam_pasti" | "fleksibel";
 
 export type JenisKelamin = "ikhwan" | "akhwat";
 
+export type StatusKonfirmasi = "pending" | "confirmed" | "cancelled";
+
 // Mendefinisikan tipe data untuk peserta yang digunakan di seluruh aplikasi
 export type Peserta = {
   id: string;
@@ -32,6 +34,8 @@ export type Peserta = {
   jenis_kendaraan: JenisKendaraan;
   is_hadir: boolean;
   hadir_at: string | null;
+  status_konfirmasi: StatusKonfirmasi;
+  konfirmasi_at: string | null;
   is_deleted: boolean;
   deleted_at: string | null;
   created_at: string;
