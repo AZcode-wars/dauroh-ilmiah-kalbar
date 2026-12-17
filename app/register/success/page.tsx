@@ -43,7 +43,7 @@ export default function SuccessPage() {
             href={fallbackWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full bg-emerald-600 text-white font-sans font-semibold px-6 py-3.5 rounded-xl hover:bg-emerald-700 transition-colors shadow-sm"
+            className="flex items-center justify-center gap-2 w-full bg-brand-royal text-white font-sans font-semibold px-6 py-3.5 rounded-xl hover:bg-brand-ocean transition-colors shadow-sm"
           >
             Konfirmasi via WhatsApp
           </a>
@@ -131,7 +131,7 @@ export default function SuccessPage() {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2.5 w-full bg-emerald-600 text-white font-sans font-semibold py-4 px-5 rounded-xl hover:bg-emerald-700 transition-colors shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+            className="flex items-center justify-center gap-2.5 w-full bg-brand-royal text-white font-sans font-semibold py-4 px-5 rounded-xl hover:bg-brand-ocean transition-colors shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-royal focus-visible:ring-offset-2"
           >
             <svg
               className="w-5 h-5 shrink-0"
