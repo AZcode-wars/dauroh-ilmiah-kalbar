@@ -27,11 +27,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isStaging = process.env.NEXT_PUBLIC_APP_ENV === "staging";
+
   return (
     <html lang="id" data-scroll-behavior="smooth">
       <body
         className={`${inter.variable} ${playfair.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
+        {isStaging && (
+          <div
+            role="status"
+            className="fixed bottom-3 left-3 z-[100] pointer-events-none rounded-full bg-amber-500/95 px-3 py-1 text-xs font-semibold text-amber-950 shadow-md ring-1 ring-amber-700/20 backdrop-blur-sm"
+          >
+            MODE STAGING — Uji Coba
+          </div>
+        )}
         {children}
         <Analytics />
         <Toaster />
