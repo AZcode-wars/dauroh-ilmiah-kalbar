@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { Peserta } from "@/types/peserta";
 import { KABUPATEN_KALBAR, JENIS_KENDARAAN } from "@/lib/constants";
 import { formatToWIB } from "@/lib/dates";
@@ -70,7 +71,53 @@ export function buildConfirmationMessage(peserta: Peserta): string {
 }
 
 export function ConfirmationSummary({ peserta }: ConfirmationSummaryProps) {
-  const rows = buildConfirmationRows(peserta);
+  const [showDetails, setShowDetails] = useState(false);
+
+  const asalLabel =
+    KABUPATEN_KALBAR.find((k) => k === peserta.asal) || peserta.asal;
+  const kendaraanLabel =
+    JENIS_KENDARAAN.find((k) => k.value === peserta.jenis_kendaraan)?.label ||
+    peserta.jenis_kendaraan;
+
+  const totalRombongan =
+    1 +
+    peserta.rombongan_ikhwan_dewasa +
+    peserta.rombongan_ikhwan_anak +
+    peserta.rombongan_akhwat_dewasa +
+    peserta.rombongan_akhwat_anak;
+
+  const berangkatRingkas =
+    peserta.tipe_waktu_berangkat === "jam_pasti"
+      ? formatToWIB(peserta.waktu_berangkat)
+      : (peserta.deskripsi_berangkat ?? "-");
+
+  const pulangRingkas =
+    peserta.tipe_waktu_kepulangan === "jam_pasti"
+      ? formatToWIB(peserta.waktu_kepulangan)
+      : (peserta.deskripsi_kepulangan ?? "-");
+
+  const summaryRows = [
+    { label: "Peserta", value: `${peserta.nama}\n${peserta.nomor_wa}` },
+    { label: "Asal", value: asalLabel },
+    {
+      label: "Kehadiran",
+      value: `${peserta.menginap ? "Menginap" : "Tidak menginap"} · ${
+        peserta.membawa_rombongan ? `Rombongan (${totalRombongan} org)` : "Sendiri"
+      }`,
+    },
+    {
+      label: "Jadwal",
+      value: `Berangkat: ${berangkatRingkas}\nPulang: ${pulangRingkas}`,
+    },
+    {
+      label: "Kendaraan",
+      value: peserta.nomor_kendaraan
+        ? `${kendaraanLabel} (${peserta.nomor_kendaraan})`
+        : kendaraanLabel,
+    },
+  ];
+
+  const detailRows = showDetails ? buildConfirmationRows(peserta) : [];
 
   return (
     <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
@@ -78,8 +125,8 @@ export function ConfirmationSummary({ peserta }: ConfirmationSummaryProps) {
         Ringkasan Data
       </h3>
 
-      <div className="space-y-4">
-        {rows.map((row) => (
+      <div className="space-y-3.5">
+        {(showDetails ? detailRows : summaryRows).map((row) => (
           <div key={row.label} className="flex justify-between items-start gap-4">
             <span className="text-muted-foreground font-sans text-sm font-medium shrink-0">
               {row.label}
@@ -90,6 +137,28 @@ export function ConfirmationSummary({ peserta }: ConfirmationSummaryProps) {
           </div>
         ))}
       </div>
+
+      <button
+        type="button"
+        onClick={() => setShowDetails((prev) => !prev)}
+        aria-expanded={showDetails}
+        className="mt-4 pt-3 border-t border-border w-full flex items-center justify-center gap-1.5 font-sans text-xs font-semibold text-brand-royal hover:text-brand-ocean transition-colors cursor-pointer"
+      >
+        <span>{showDetails ? "Sembunyikan detail" : "Lihat detail lengkap"}</span>
+        <svg
+          className={`w-4 h-4 transition-transform ${showDetails ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
+      </button>
     </div>
   );
 }
