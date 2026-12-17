@@ -26,17 +26,34 @@ export default function SuccessPage() {
   });
 
   if (!data) {
+    const fallbackWaUrl = buildWhatsAppUrl(
+      PANITIA_KONFIRMASI_WA,
+      "Assalamu'alaikum, saya sudah mendaftar Dauroh Ilmiah Kalbar dan ingin konfirmasi pendaftaran.",
+    );
+
     return (
       <main className="min-h-screen bg-background flex flex-col items-center justify-center px-4">
-        <p className="text-brand-body font-sans mb-4">
-          Data pendaftaran tidak ditemukan.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 bg-brand-royal text-white font-sans font-semibold px-6 py-3 rounded-xl hover:bg-brand-ocean transition-colors"
-        >
-          Kembali ke Beranda
-        </Link>
+        <div className="max-w-sm w-full text-center space-y-4">
+          <p className="text-brand-body font-sans text-sm leading-relaxed">
+            Data pendaftaran tidak ditemukan di sesi browser ini. Jika Anda
+            sudah mengisi formulir, silakan tetap konfirmasi ke panitia melalui
+            WhatsApp.
+          </p>
+          <a
+            href={fallbackWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 w-full bg-emerald-600 text-white font-sans font-semibold px-6 py-3.5 rounded-xl hover:bg-emerald-700 transition-colors shadow-sm"
+          >
+            Konfirmasi via WhatsApp
+          </a>
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center w-full border border-border bg-white text-brand-navy font-sans font-medium px-6 py-3 rounded-xl hover:bg-muted transition-colors"
+          >
+            Kembali ke Beranda
+          </Link>
+        </div>
       </main>
     );
   }
@@ -77,9 +94,9 @@ export default function SuccessPage() {
       <div className="pt-24 pb-32 px-4 max-w-md mx-auto flex flex-col gap-6">
         {/* Success Header */}
         <section className="text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-status-success rounded-full mb-5 shadow-sm">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-status-success rounded-full mb-4 shadow-sm">
             <svg
-              className="w-12 h-12 text-white"
+              className="w-9 h-9 text-white"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -93,52 +110,31 @@ export default function SuccessPage() {
             </svg>
           </div>
 
-          <h2 className="font-serif text-2xl font-bold text-brand-navy mb-2">
-            Pendaftaran Berhasil!
+          <div className="mb-2">
+            <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+              1 Langkah Lagi · Wajib Konfirmasi
+            </span>
+          </div>
+
+          <h2 className="font-serif text-2xl font-bold text-brand-navy mb-1.5">
+            Data Pendaftaran Tersimpan
           </h2>
-          <p className="font-sans text-brand-body">
-            Terima kasih telah mendaftar Dauroh Ilmiah Kalbar
+          <p className="font-sans text-sm text-brand-body">
+            Klik tombol di bawah untuk mengirim konfirmasi ke WhatsApp panitia
+            agar pendaftaran Anda tercatat.
           </p>
         </section>
 
-        {/* Summary Card */}
-        <ConfirmationSummary peserta={data} />
-
-        {/* Info Box */}
-        <div className="bg-brand-ice border border-brand-ocean/20 rounded-xl p-4">
-          <div className="flex gap-3">
-            <svg
-              className="w-5 h-5 text-brand-sky shrink-0 mt-0.5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            <p className="text-brand-navy font-sans text-sm leading-relaxed">
-              Setelah melakukan pendaftaran, silakan konfirmasi kehadiran Anda
-              dengan mengirimkan pesan melalui WhatsApp ke panitia. Klik tombol
-              &quot;Konfirmasi Pendaftaran&quot; di bawah untuk mengirimkan
-              konfirmasi secara otomatis.
-            </p>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="space-y-4">
+        {/* Primary CTA: Konfirmasi WhatsApp (Above the Fold) */}
+        <div className="space-y-3">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full border-2 border-brand-royal text-brand-royal font-sans font-semibold py-4 rounded-xl hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
+            className="flex items-center justify-center gap-2.5 w-full bg-emerald-600 text-white font-sans font-semibold py-4 px-5 rounded-xl hover:bg-emerald-700 transition-colors shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
           >
             <svg
-              className="w-5 h-5"
+              className="w-5 h-5 shrink-0"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -150,16 +146,24 @@ export default function SuccessPage() {
                 d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
               />
             </svg>
-            Konfirmasi Pendaftaran
+            Konfirmasi via WhatsApp Sekarang
           </a>
-
-          <Link
-            href="/"
-            className="flex items-center justify-center gap-2 w-full bg-brand-royal text-white font-sans font-semibold py-4 rounded-xl hover:bg-brand-ocean transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean focus-visible:ring-offset-2"
-          >
-            Kembali ke Beranda
-          </Link>
+          <p className="text-center font-sans text-xs text-muted-foreground">
+            Pesan konfirmasi sudah terisi otomatis — Anda tinggal tekan kirim
+            di WhatsApp.
+          </p>
         </div>
+
+        {/* Summary Card */}
+        <ConfirmationSummary peserta={data} />
+
+        {/* Secondary Action */}
+        <Link
+          href="/"
+          className="flex items-center justify-center gap-2 w-full border border-border bg-white text-brand-navy font-sans font-medium py-3.5 rounded-xl hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
+        >
+          Kembali ke Beranda
+        </Link>
       </div>
     </main>
   );
