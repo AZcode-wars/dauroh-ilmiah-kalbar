@@ -23,7 +23,7 @@ export function AlurSection() {
   return (
     <section
       id="alur"
-      className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-background border-t border-border"
+      className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-card border-t border-border"
     >
       <div className="max-w-6xl mx-auto space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
@@ -45,7 +45,7 @@ export function AlurSection() {
           </Link>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border overflow-hidden">
+        <div className="bg-background border border-border rounded-2xl grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border overflow-hidden">
           {langkah.map((item) => (
             <div key={item.nomor} className="p-6 space-y-2.5">
               <span className="font-mono text-xs font-medium text-brand-royal tabular-nums block">

@@ -162,3 +162,51 @@ export const konfirmasiPesertaSchema = z.object({
 });
 
 export type KonfirmasiPesertaInput = z.infer<typeof konfirmasiPesertaSchema>;
+
+// Skema validasi URL opsional (hanya izinkan http/https) untuk kanal siaran kajian
+const optionalHttpUrlSchema = z
+  .string()
+  .trim()
+  .max(500, "URL maksimal 500 karakter")
+  .transform((val) => (val === "" ? null : val))
+  .nullable()
+  .refine(
+    (val) => {
+      if (val === null) return true;
+      try {
+        const parsed = new URL(val);
+        return parsed.protocol === "http:" || parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    },
+    { message: "URL harus diawali http:// atau https://" }
+  );
+
+// Skema untuk menambah/mengedit item Tata Tertib dan Catatan Panitia
+export const createEventTextItemSchema = z.object({
+  title: z.string().trim().min(1, "Judul wajib diisi").max(160, "Judul maksimal 160 karakter"),
+  body: z.string().trim().max(600, "Deskripsi maksimal 600 karakter").default(""),
+  is_active: z.boolean().default(true),
+});
+
+export const updateEventTextItemSchema = z.object({
+  title: z.string().trim().min(1, "Judul wajib diisi").max(160, "Judul maksimal 160 karakter").optional(),
+  body: z.string().trim().max(600, "Deskripsi maksimal 600 karakter").optional(),
+  is_active: z.boolean().optional(),
+});
+
+export const reorderEventItemsSchema = z.object({
+  ids: z.array(z.string().uuid()).min(1, "Urutan item wajib diisi"),
+});
+
+// Skema untuk memperbarui konfigurasi Info Siaran Kajian
+export const updateEventBroadcastSchema = z.object({
+  status: z.enum(["tersedia", "menyusul", "offline_only"]),
+  title: z.string().trim().min(1, "Judul siaran wajib diisi").max(120, "Judul maksimal 120 karakter"),
+  description: z.string().trim().max(500, "Deskripsi maksimal 500 karakter").default(""),
+  live_label: z.string().trim().max(80, "Label siaran langsung maksimal 80 karakter").default(""),
+  live_url: optionalHttpUrlSchema.optional().default(null),
+  archive_label: z.string().trim().max(80, "Label rekaman maksimal 80 karakter").default(""),
+  archive_url: optionalHttpUrlSchema.optional().default(null),
+});

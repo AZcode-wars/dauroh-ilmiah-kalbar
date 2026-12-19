@@ -4,19 +4,22 @@ import { AboutSection } from "@/components/landing/AboutSection";
 import { FasilitasSection } from "@/components/landing/FasilitasSection";
 import { RundownSection } from "@/components/landing/RundownSection";
 import { LokasiSection } from "@/components/landing/LokasiSection";
+import { InformasiSection } from "@/components/landing/InformasiSection";
 import { AlurSection } from "@/components/landing/AlurSection";
 import { FaqSection } from "@/components/landing/FaqSection";
 import { CTASection } from "@/components/landing/CTASection";
 import { getSettings } from "@/lib/settings";
 import { getAboutImages } from "@/lib/about-images";
+import { getEventInfo } from "@/lib/event-info";
 import Image from "next/image";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [settings, aboutImages] = await Promise.all([
+  const [settings, aboutImages, eventInfo] = await Promise.all([
     getSettings(),
     getAboutImages(),
+    getEventInfo(),
   ]);
 
   return (
@@ -42,6 +45,13 @@ export default async function HomePage() {
       <RundownSection />
 
       <LokasiSection />
+
+      <InformasiSection
+        rules={eventInfo.rules}
+        notes={eventInfo.notes}
+        broadcast={eventInfo.broadcast}
+        contactWa={settings.contact_person_wa}
+      />
 
       <AlurSection />
 
@@ -83,6 +93,12 @@ export default async function HomePage() {
               className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
             >
               Lokasi
+            </a>
+            <a
+              href="#informasi"
+              className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
+            >
+              Informasi
             </a>
             <a
               href="#cta"

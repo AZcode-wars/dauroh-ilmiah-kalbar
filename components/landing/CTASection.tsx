@@ -15,7 +15,7 @@ export function CTASection({ contactWa }: CTASectionProps) {
   return (
     <section
       id="cta"
-      className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-background border-t border-border"
+      className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-card border-t border-border"
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
         <div className="max-w-xl space-y-3">

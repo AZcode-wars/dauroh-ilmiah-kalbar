@@ -30,6 +30,7 @@ const menuLinks = [
   { label: "Jadwal", href: "#rundown" },
   { label: "Fasilitas", href: "#fasilitas" },
   { label: "Lokasi", href: "#lokasi" },
+  { label: "Informasi", href: "#informasi" },
   { label: "FAQ", href: "#faq" },
   { label: "Hubungi Panitia", href: "#cta" },
 ];

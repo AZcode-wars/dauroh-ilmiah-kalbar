@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   ClipboardCheck,
+  Info,
   Trash2,
   Settings,
   LogOut,
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
     label: "Check-in",
     icon: ClipboardCheck,
   },
+  { href: "/admin/dashboard/informasi", label: "Informasi", icon: Info },
   { href: "/admin/dashboard/trash", label: "Trash", icon: Trash2 },
   { href: "/admin/dashboard/settings", label: "Pengaturan", icon: Settings },
 ];

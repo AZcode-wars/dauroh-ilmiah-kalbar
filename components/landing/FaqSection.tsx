@@ -33,7 +33,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-card border-t border-border"
+      className="scroll-mt-16 py-10 md:py-20 px-4 md:px-6 bg-background border-t border-border"
     >
       <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-4 space-y-3">
@@ -49,7 +49,7 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="lg:col-span-8 bg-background border border-border rounded-2xl divide-y divide-border overflow-hidden">
+        <div className="lg:col-span-8 bg-card border border-border rounded-2xl divide-y divide-border overflow-hidden">
           {faqItems.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
