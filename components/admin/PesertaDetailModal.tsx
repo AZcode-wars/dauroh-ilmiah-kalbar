@@ -22,7 +22,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Trash2, Loader2, ClipboardCheck } from "lucide-react";
+import { Trash2, Loader2, ClipboardCheck, Undo2 } from "lucide-react";
 import type { Peserta } from "@/types/peserta";
 import { JENIS_KENDARAAN } from "@/lib/constants";
 import { getPesertaHeadcount } from "@/lib/headcount";
@@ -31,31 +31,74 @@ type PesertaDetailModalProps = {
   peserta: Peserta;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onDeleted: () => void;
+  mode?: "active" | "trash";
+  onDeleted?: () => void;
   onUpdated?: (peserta: Peserta) => void;
+  onRestored?: () => void;
+  onPermanentlyDeleted?: () => void;
 };
 
-// Modal detail peserta dengan informasi lengkap dan tombol hapus
+// Modal detail peserta dengan aksi sesuai konteks (beranda atau sampah)
 export default function PesertaDetailModal({
   peserta,
   open,
   onOpenChange,
+  mode = "active",
   onDeleted,
   onUpdated,
+  onRestored,
+  onPermanentlyDeleted,
 }: PesertaDetailModalProps) {
   const [deleting, setDeleting] = useState(false);
   const [marking, setMarking] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const [deletingPermanent, setDeletingPermanent] = useState(false);
 
   async function handleDelete() {
     setDeleting(true);
     try {
-      await fetch(`/api/admin/peserta/${peserta.id}`, { method: "DELETE" });
-      onDeleted();
+      const res = await fetch(`/api/admin/peserta/${peserta.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) return;
+      onDeleted?.();
       onOpenChange(false);
     } catch {
       // Silent — error handled by parent
     } finally {
       setDeleting(false);
+    }
+  }
+
+  async function handleRestore() {
+    setRestoring(true);
+    try {
+      const res = await fetch(`/api/admin/peserta/${peserta.id}/restore`, {
+        method: "PATCH",
+      });
+      if (!res.ok) return;
+      onRestored?.();
+      onOpenChange(false);
+    } catch {
+      // Silent — error handled by parent
+    } finally {
+      setRestoring(false);
+    }
+  }
+
+  async function handlePermanentDelete() {
+    setDeletingPermanent(true);
+    try {
+      const res = await fetch(`/api/admin/peserta/${peserta.id}/permanent`, {
+        method: "DELETE",
+      });
+      if (!res.ok) return;
+      onPermanentlyDeleted?.();
+      onOpenChange(false);
+    } catch {
+      // Silent — error handled by parent
+    } finally {
+      setDeletingPermanent(false);
     }
   }
 
@@ -193,52 +236,117 @@ export default function PesertaDetailModal({
           </div>
         </div>
 
-        {/* Tombol Tandai Hadir / Batal Hadir */}
-        <Button
-          variant={peserta.is_hadir ? "destructive" : "default"}
-          className={`w-full gap-2 ${peserta.is_hadir ? "" : "bg-brand-royal hover:bg-brand-ocean text-white"}`}
-          onClick={handleToggleHadir}
-          disabled={marking}
-        >
-          {marking ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <ClipboardCheck className="h-4 w-4" />
-          )}
-          {peserta.is_hadir ? "Batal Hadir" : "Tandai Hadir"}
-        </Button>
-
-        {/* Tombol Hapus dengan konfirmasi */}
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="destructive" className="w-full gap-2">
-              <Trash2 className="h-4 w-4" />
-              Hapus Peserta
+        {/* Tombol Aksi */}
+        {mode === "trash" ? (
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              onClick={handleRestore}
+              disabled={restoring || deletingPermanent}
+              className="flex-1 gap-2 bg-brand-royal text-white hover:bg-brand-ocean"
+            >
+              {restoring ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Undo2 className="h-4 w-4" />
+              )}
+              Pulihkan
             </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Hapus Peserta?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Peserta akan dipindahkan ke trash dan bisa dipulihkan kembali.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Batal</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={handleDelete}
-                disabled={deleting}
-                className="bg-red-600 hover:bg-red-700"
-              >
-                {deleting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  "Ya, Hapus"
-                )}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="destructive"
+                  className="flex-1 gap-2"
+                  disabled={restoring || deletingPermanent}
+                >
+                  {deletingPermanent ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Trash2 className="h-4 w-4" />
+                  )}
+                  Hapus Permanen
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Hapus Permanen?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Data {peserta.nama} akan dihapus secara permanen dan tidak
+                    bisa dikembalikan.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Batal</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={handlePermanentDelete}
+                    disabled={deletingPermanent}
+                    className="bg-red-600 hover:bg-red-700"
+                  >
+                    {deletingPermanent ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      "Ya, Hapus Permanen"
+                    )}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            {/* Tombol Tandai Hadir / Batal Hadir */}
+            <Button
+              variant={peserta.is_hadir ? "destructive" : "default"}
+              className={`flex-1 gap-2 ${peserta.is_hadir ? "" : "bg-brand-royal hover:bg-brand-ocean text-white"}`}
+              onClick={handleToggleHadir}
+              disabled={marking || deleting}
+            >
+              {marking ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <ClipboardCheck className="h-4 w-4" />
+              )}
+              {peserta.is_hadir ? "Batal Hadir" : "Tandai Hadir"}
+            </Button>
+
+            {/* Tombol Hapus dengan konfirmasi */}
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="destructive"
+                  className="flex-1 gap-2"
+                  disabled={marking || deleting}
+                >
+                  <Trash2 className="h-4 w-4" />
+                  Hapus Peserta
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Hapus Peserta?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Peserta akan dipindahkan ke trash dan bisa dipulihkan kembali.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Batal</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={handleDelete}
+                    disabled={deleting}
+                    className="bg-red-600 hover:bg-red-700"
+                  >
+                    {deleting ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      "Ya, Hapus"
+                    )}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

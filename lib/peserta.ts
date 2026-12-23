@@ -153,6 +153,17 @@ export async function permanentDeleteAllPeserta(): Promise<void> {
   if (error) throw error;
 }
 
+export async function permanentDeleteTrashPeserta(): Promise<number> {
+  const { data, error } = await supabaseAdmin
+    .from("peserta")
+    .delete()
+    .eq("is_deleted", true)
+    .select("id");
+
+  if (error) throw error;
+  return data?.length ?? 0;
+}
+
 export async function getSummary(): Promise<{
   total_headcount: number;
   total_hadir: number;
