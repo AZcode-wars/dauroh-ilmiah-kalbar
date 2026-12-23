@@ -303,6 +303,12 @@ export default function SummaryCards() {
                     {summary.total_peserta_non_asatidzah ?? 0} peserta × 5
                   </span>
                 </div>
+                <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
+                  <span className="font-semibold">Paket Makan Asatidzah</span>
+                  <span className="font-serif text-xl font-bold text-brand-royal">
+                    {summary.total_asatidzah ?? 0} asatidzah × 5
+                  </span>
+                </div>
                 <div className="border-t border-border pt-3">
                   <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Rincian per Gender
@@ -361,8 +367,8 @@ export default function SummaryCards() {
                     makan pagi (23 Agustus).
                   </p>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Jumlah orang di atas sudah tidak termasuk asatidzah
-                    (dihitung terpisah).
+                    Rincian per gender di atas tidak termasuk asatidzah;
+                    paket asatidzah dihitung terpisah pada baris di atas.
                   </p>
                 </div>
               </div>
