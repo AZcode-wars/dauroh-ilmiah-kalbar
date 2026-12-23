@@ -9,7 +9,15 @@ import {
   UtensilsCrossed,
   ClipboardCheck,
   GraduationCap,
+  Info,
 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 type Summary = Record<string, number>;
 
@@ -272,6 +280,94 @@ export default function SummaryCards() {
             </span>{" "}
             Asatidzah
           </p>
+          <Dialog>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                aria-label="Lihat rincian paket makan"
+                className="ml-auto shrink-0 rounded-full p-1 text-muted-foreground transition-colors hover:bg-brand-ice hover:text-brand-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
+              >
+                <Info className="h-4 w-4" />
+              </button>
+            </DialogTrigger>
+            <DialogContent className="max-w-sm">
+              <DialogHeader>
+                <DialogTitle className="font-serif text-brand-navy">
+                  Rincian Paket Makan
+                </DialogTitle>
+              </DialogHeader>
+              <div className="space-y-3 text-sm text-gray-700">
+                <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
+                  <span className="font-semibold">Paket Makan Peserta</span>
+                  <span className="font-serif text-xl font-bold text-brand-royal">
+                    {summary.total_peserta_non_asatidzah ?? 0} peserta × 5
+                  </span>
+                </div>
+                <div className="border-t border-border pt-3">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Rincian per Gender
+                  </div>
+                  <div className="mt-2 space-y-2">
+                    <div className="rounded-lg bg-brand-ice px-4 py-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold">Paket Makan Ikhwan</span>
+                        <span className="font-serif text-lg font-bold text-brand-royal">
+                          {(summary.total_ikhwan_dewasa ?? 0) +
+                            (summary.total_anak_laki ?? 0)}{" "}
+                          × 5
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Dewasa: {summary.total_ikhwan_dewasa ?? 0} · Anak:{" "}
+                        {summary.total_anak_laki ?? 0}
+                      </p>
+                    </div>
+                    <div className="rounded-lg bg-brand-ice px-4 py-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold">Paket Makan Akhwat</span>
+                        <span className="font-serif text-lg font-bold text-brand-royal">
+                          {(summary.total_akhwat_dewasa ?? 0) +
+                            (summary.total_anak_perempuan ?? 0)}{" "}
+                          × 5
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Dewasa: {summary.total_akhwat_dewasa ?? 0} · Anak:{" "}
+                        {summary.total_anak_perempuan ?? 0}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
+                  <span className="font-semibold">
+                    Total makan selama acara
+                  </span>
+                  <span className="font-serif text-xl font-bold text-brand-navy">
+                    5 kali
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
+                  <span className="font-semibold">Paket per orang</span>
+                  <span className="font-serif text-xl font-bold text-brand-royal">
+                    5 kali makan
+                  </span>
+                </div>
+                <div className="border-t border-border pt-3">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Rincian 5 kali makan
+                  </div>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    1× makan malam (21 Agustus), 3× makan (22 Agustus), 1×
+                    makan pagi (23 Agustus).
+                  </p>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Jumlah orang di atas sudah tidak termasuk asatidzah
+                    (dihitung terpisah).
+                  </p>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
 
         <div className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
