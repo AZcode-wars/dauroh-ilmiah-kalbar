@@ -166,11 +166,25 @@ export default function CheckInDesk() {
       </div>
 
       {/* Daftar hasil */}
-      <div className="flex-1 min-h-0 space-y-2 overflow-auto scrollbar-thin">
+      <div
+        className="flex-1 min-h-0 space-y-2 overflow-auto scrollbar-thin"
+        aria-busy={loading}
+      >
         {loading ? (
-          <div className="py-10 text-center">
-            <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" />
-          </div>
+          Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={`checkin-skeleton-${i}`}
+              aria-hidden="true"
+              className="flex items-center gap-4 rounded-lg border border-border bg-white p-4"
+            >
+              <div className="min-w-0 flex-1 space-y-2">
+                <div className="h-4 w-40 animate-pulse rounded bg-muted" />
+                <div className="h-3.5 w-28 animate-pulse rounded bg-muted" />
+                <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+              </div>
+              <div className="h-9 w-28 shrink-0 animate-pulse rounded-md bg-muted" />
+            </div>
+          ))
         ) : peserta.length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
             <UserRoundX className="mx-auto h-10 w-10 text-muted-foreground mb-2" />

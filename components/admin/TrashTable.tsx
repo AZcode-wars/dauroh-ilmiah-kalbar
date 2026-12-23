@@ -12,6 +12,9 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import PesertaDetailModal from "@/components/admin/PesertaDetailModal";
+import TableSkeletonRows, {
+  type SkeletonColumn,
+} from "@/components/admin/TableSkeletonRows";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,6 +28,14 @@ import {
 } from "@/components/ui/alert-dialog";
 import { formatToWIB } from "@/lib/dates";
 import type { Peserta } from "@/types/peserta";
+
+const TRASH_SKELETON_COLUMNS: SkeletonColumn[] = [
+  { widthClass: "w-5" },
+  { widthClass: "w-36" },
+  { widthClass: "w-28" },
+  { widthClass: "w-28" },
+  { widthClass: "w-24", actionsCount: 3 },
+];
 
 // Tabel data peserta yang sudah di-soft-delete, dengan preview, restore, dan hapus permanen
 export default function TrashTable() {
@@ -177,7 +188,7 @@ export default function TrashTable() {
       </div>
 
       <div className="relative min-h-0 flex-1 overflow-auto scrollbar-thin rounded-lg border border-border bg-white">
-        <Table>
+        <Table aria-busy={loading}>
           <TableHeader>
             <TableRow className="bg-muted">
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -199,11 +210,7 @@ export default function TrashTable() {
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableRow>
-                <TableCell colSpan={5} className="py-12 text-center">
-                  <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" />
-                </TableCell>
-              </TableRow>
+              <TableSkeletonRows rows={5} columns={TRASH_SKELETON_COLUMNS} />
             ) : trashed.length === 0 ? (
               <TableRow>
                 <TableCell

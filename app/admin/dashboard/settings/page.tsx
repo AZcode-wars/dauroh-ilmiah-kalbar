@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Trash2, Loader2 } from "lucide-react";
+import AboutGalleryManager from "@/components/admin/AboutGalleryManager";
 import SettingsForm from "@/components/admin/SettingsForm";
 import { Button } from "@/components/ui/button";
 import {
@@ -43,23 +44,31 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500">
-      <div>
-        <h1 className="font-serif text-2xl font-bold text-brand-navy">Pengaturan</h1>
+    <div className="max-w-5xl space-y-8 animate-in fade-in duration-500">
+      <header className="space-y-1">
+        <h1 className="font-serif text-2xl font-bold text-brand-navy">
+          Pengaturan
+        </h1>
         <p className="text-sm text-muted-foreground">
-          Atur jadwal pendaftaran dan nomor kontak panitia
+          Atur jadwal pendaftaran, kontak panitia, informasi utama acara, dan
+          galeri poster.
         </p>
-      </div>
+      </header>
 
       <SettingsForm />
 
+      <AboutGalleryManager />
+
       {/* Zona Bahaya — Hapus Semua Data */}
-      <div className="rounded-lg border border-red-200 bg-red-50/50 p-6">
-        <div className="flex items-center justify-between gap-4">
+      <section className="rounded-xl border border-red-200 bg-red-50/40 p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-semibold text-red-700">Zona Berbahaya</h2>
-            <p className="mt-1 text-sm text-red-600">
-              Menghapus seluruh data peserta secara permanen. Tindakan ini tidak dapat dibatalkan.
+            <h2 className="font-serif text-lg font-semibold text-red-700">
+              Zona Berbahaya
+            </h2>
+            <p className="mt-1 text-sm text-red-700/80">
+              Menghapus seluruh data peserta secara permanen. Tindakan ini tidak
+              dapat dibatalkan.
             </p>
           </div>
           <AlertDialog>
@@ -109,7 +118,7 @@ export default function SettingsPage() {
             {message.text}
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

@@ -296,21 +296,35 @@ export default function AboutGalleryManager() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center rounded-lg border border-border bg-white p-6 shadow-sm py-12">
-        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-      </div>
+      <section
+        aria-busy="true"
+        aria-label="Memuat galeri About"
+        className="space-y-4 rounded-xl border border-border bg-card p-6"
+      >
+        <div className="flex items-center justify-between">
+          <div className="h-6 w-44 animate-pulse rounded bg-muted" />
+          <div className="h-4 w-20 animate-pulse rounded bg-muted" />
+        </div>
+        <div className="h-28 w-full animate-pulse rounded-lg bg-muted" />
+      </section>
     );
   }
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm">
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="font-serif text-lg font-bold text-brand-navy">
-          Input Gambar Poster
-          <span className="ml-2 text-sm font-normal text-muted-foreground">
-            {images.length}/{ABOUT_IMAGE_LIMIT} gambar
-          </span>
-        </h2>
+    <section className="space-y-4 rounded-xl border border-border bg-card p-6">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-serif text-lg font-semibold text-brand-navy">
+            Input Gambar Poster
+            <span className="ml-2 font-sans text-sm font-normal text-muted-foreground">
+              {images.length}/{ABOUT_IMAGE_LIMIT} gambar
+            </span>
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            Perubahan pada galeri (unggah, urutkan, atau hapus) tersimpan
+            otomatis secara langsung.
+          </p>
+        </div>
       </div>
 
       {message && (
@@ -467,6 +481,6 @@ export default function AboutGalleryManager() {
           );
         })}
       </ul>
-    </div>
+    </section>
   );
 }

@@ -4,11 +4,16 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Eye,
   Trash2,
-  Loader2,
+  MessageCircle,
   FileQuestionMark,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { toast } from "sonner";
+import { buildWhatsAppUrl, buildFollowUpMessage } from "@/lib/whatsapp";
+import TableSkeletonRows, {
+  type SkeletonColumn,
+} from "@/components/admin/TableSkeletonRows";
 import {
   Table,
   TableBody,
@@ -56,6 +61,21 @@ const EMPTY_FILTERS: FilterValues = {
   rombongan: "",
   status: "",
 };
+
+const PESERTA_SKELETON_COLUMNS: SkeletonColumn[] = [
+  { widthClass: "w-5" },
+  { widthClass: "w-32" },
+  { widthClass: "w-24" },
+  { widthClass: "w-24" },
+  { widthClass: "w-12", pill: true },
+  { widthClass: "w-12", pill: true },
+  { widthClass: "w-8" },
+  { widthClass: "w-28" },
+  { widthClass: "w-16", pill: true },
+  { widthClass: "w-24", pill: true },
+  { widthClass: "w-24" },
+  { widthClass: "w-24", actionsCount: 3 },
+];
 
 function matchesQuickTab(p: Peserta, tab: QuickTab): boolean {
   switch (tab) {
@@ -170,6 +190,21 @@ export default function PesertaTable() {
   function openDetail(p: Peserta) {
     setSelected(p);
     setModalOpen(true);
+  }
+
+  function handleFollowUp(p: Peserta) {
+    if (p.status_konfirmasi === "confirmed") {
+      toast.warning(`${p.nama} sudah terkonfirmasi!`);
+      return;
+    }
+    if (p.status_konfirmasi === "cancelled") {
+      toast.warning(`${p.nama} sudah membatalkan pendaftaran.`);
+      return;
+    }
+    const konfirmasiUrl = `${window.location.origin}/konfirmasi`;
+    const message = buildFollowUpMessage(p, konfirmasiUrl);
+    const waUrl = buildWhatsAppUrl(p.nomor_wa, message);
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   }
 
   async function handleQuickDelete(id: string) {
@@ -317,7 +352,7 @@ export default function PesertaTable() {
         </div>
 
         {/* Tabel Data */}
-        <Table>
+        <Table aria-busy={loading}>
           <TableHeader>
             <TableRow className="bg-muted/70 hover:bg-muted/70">
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -360,11 +395,7 @@ export default function PesertaTable() {
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableRow>
-                <TableCell colSpan={12} className="py-12 text-center">
-                  <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" />
-                </TableCell>
-              </TableRow>
+              <TableSkeletonRows rows={6} columns={PESERTA_SKELETON_COLUMNS} />
             ) : pagedPeserta.length === 0 ? (
               <TableRow>
                 <TableCell
@@ -481,6 +512,26 @@ export default function PesertaTable() {
                         aria-label={`Lihat detail ${p.nama}`}
                       >
                         <Eye className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className={`h-8 w-8 ${
+                          p.status_konfirmasi === "pending"
+                            ? "text-brand-royal hover:bg-brand-ice hover:text-brand-ocean"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                        onClick={() => handleFollowUp(p)}
+                        aria-label={`Follow up ${p.nama}`}
+                        title={
+                          p.status_konfirmasi === "pending"
+                            ? "Follow up via WhatsApp"
+                            : p.status_konfirmasi === "confirmed"
+                              ? "Peserta sudah terkonfirmasi"
+                              : "Pendaftaran dibatalkan"
+                        }
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
