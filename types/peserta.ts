@@ -32,6 +32,7 @@ export type Peserta = {
   waktu_kepulangan: string | null;
   deskripsi_kepulangan: string | null;
   jenis_kendaraan: JenisKendaraan;
+  urutan_kendaraan: number | null;
   is_hadir: boolean;
   hadir_at: string | null;
   status_konfirmasi: StatusKonfirmasi;

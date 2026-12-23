@@ -1,5 +1,5 @@
 import { supabaseAdmin } from "@/lib/supabase/server";
-import type { JenisKendaraan, Peserta } from "@/types/peserta";
+import type { Peserta } from "@/types/peserta";
 import type { RegisterPesertaInput } from "@/lib/validations";
 import { getPesertaHeadcount } from "@/lib/headcount";
 
@@ -21,46 +21,34 @@ export async function checkDuplicateWa(nomorWa: string): Promise<boolean> {
   return (count ?? 0) > 0;
 }
 
-// Membuat nomor kendaraan otomatis per (asal, jenis_kendaraan).
-// Format: {slug-asal}-{kendaraan}-{nomor 2 digit}, contoh: sintang-motor-01.
-// Angkutan umum tidak memakai nomor kendaraan, sehingga dikembalikan null.
-export async function generateNomorKendaraan(
-  asal: string,
-  jenisKendaraan: JenisKendaraan
-): Promise<string | null> {
-  if (jenisKendaraan === "angkutan_umum") {
-    return null;
-  }
-
-  // Hitung jumlah peserta aktif dengan asal & kendaraan yang sama,
-  // lalu urutan berikutnya = count + 1 (pola count "exact" seperti checkDuplicateWa).
-  const { count, error } = await supabaseAdmin
+// Nomor kendaraan dihitung oleh trigger database berdasarkan urutan peserta
+// terkonfirmasi yang aktif. Aplikasi tidak menentukan nomor sendiri.
+export async function getPesertaById(id: string): Promise<Peserta | null> {
+  const { data, error } = await supabaseAdmin
     .from("peserta")
-    .select("id", { count: "exact", head: true })
-    .eq("asal", asal)
-    .eq("jenis_kendaraan", jenisKendaraan)
-    .eq("is_deleted", false);
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
 
   if (error) throw error;
-
-  const slugAsal = asal.toLowerCase().replace(/\s+/g, "-");
-  const nomor = String((count ?? 0) + 1).padStart(2, "0");
-
-  return `${slugAsal}-${jenisKendaraan}-${nomor}`;
+  return (data as Peserta | null) ?? null;
 }
 
 export async function createPeserta(
-  input: RegisterPesertaInput,
-  nomorKendaraan: string | null
+  input: RegisterPesertaInput
 ): Promise<Peserta> {
   const { data, error } = await supabaseAdmin
     .from("peserta")
-    .insert({ ...input, nomor_kendaraan: nomorKendaraan })
-    .select()
+    .insert({ ...input })
+    .select("id")
     .single();
 
   if (error) throw error;
-  return data;
+
+  // Ambil ulang setelah trigger AFTER selesai menghitung nomor kendaraan.
+  const peserta = await getPesertaById(data.id as string);
+  if (!peserta) throw new Error("Peserta yang baru dibuat tidak ditemukan");
+  return peserta;
 }
 
 export async function getActivePeserta(filters: PesertaFilters): Promise<Peserta[]> {
@@ -291,16 +279,18 @@ export async function updatePesertaKonfirmasi(
   id: string,
   updates: Partial<Peserta>
 ): Promise<Peserta> {
-  const { data, error } = await supabaseAdmin
+  const { error } = await supabaseAdmin
     .from("peserta")
     .update({
       ...updates,
       updated_at: new Date().toISOString(),
     })
-    .eq("id", id)
-    .select("*")
-    .single();
+    .eq("id", id);
 
   if (error) throw error;
-  return data as Peserta;
+
+  // Ambil ulang setelah trigger selesai menghitung ulang nomor kendaraan.
+  const peserta = await getPesertaById(id);
+  if (!peserta) throw new Error("Peserta tidak ditemukan");
+  return peserta;
 }
