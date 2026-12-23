@@ -198,9 +198,63 @@ export default function SummaryCards() {
               </>
             )}
           </div>
-          <p className="mt-1.5 text-[11px] text-muted-foreground">
-            Non-asatidzah
-          </p>
+          <div className="mt-1.5 flex items-center justify-between gap-2">
+            <p className="text-[11px] text-muted-foreground">
+              Non-asatidzah
+            </p>
+            <Dialog>
+              <DialogTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Lihat rincian komposisi gender"
+                  className="-my-1 shrink-0 rounded-full p-1 text-muted-foreground transition-colors hover:bg-brand-ice hover:text-brand-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
+                >
+                  <Info className="h-4 w-4" />
+                </button>
+              </DialogTrigger>
+              <DialogContent className="max-w-sm">
+                <DialogHeader>
+                  <DialogTitle className="font-serif text-brand-navy">
+                    Rincian Komposisi Gender
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="space-y-3 text-sm text-gray-700">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
+                      <span className="font-semibold">Ikhwan Dewasa</span>
+                      <span className="font-serif text-xl font-bold text-brand-royal">
+                        {summary.total_ikhwan_dewasa ?? 0}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
+                      <span className="font-semibold">Ikhwan Anak-anak</span>
+                      <span className="font-serif text-xl font-bold text-brand-royal">
+                        {summary.total_anak_laki ?? 0}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
+                      <span className="font-semibold">Akhwat Dewasa</span>
+                      <span className="font-serif text-xl font-bold text-brand-royal">
+                        {summary.total_akhwat_dewasa ?? 0}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
+                      <span className="font-semibold">Akhwat Anak-anak</span>
+                      <span className="font-serif text-xl font-bold text-brand-royal">
+                        {summary.total_anak_perempuan ?? 0}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="border-t border-border pt-3">
+                    <p className="text-xs text-muted-foreground">
+                      Rincian hanya menghitung peserta non-asatidzah yang
+                      terkonfirmasi. Asatidzah dihitung terpisah.
+                    </p>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
         </MetricCard>
 
         <MetricCard icon={BedDouble} title="Menginap">
