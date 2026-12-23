@@ -124,8 +124,9 @@ export default function SummaryCards() {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-      {CARD_DEFS.map((def, index) => {
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        {CARD_DEFS.map((def, index) => {
         const Icon = def.icon;
         const val = getCardValue(summary, def.key);
         const isPaketMakan = def.key === "total_paket_makan_peserta";
@@ -340,6 +341,18 @@ export default function SummaryCards() {
           </div>
         );
       })}
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Total hanya menghitung peserta terkonfirmasi.{" "}
+        <span className="font-semibold text-amber-700">
+          {summary.total_pending ?? 0} pending
+        </span>{" "}
+        dan{" "}
+        <span className="font-semibold text-red-600">
+          {summary.total_cancelled ?? 0} dibatalkan
+        </span>{" "}
+        tidak dihitung.
+      </p>
     </div>
   );
 }

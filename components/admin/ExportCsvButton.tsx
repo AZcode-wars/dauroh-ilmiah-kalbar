@@ -42,7 +42,7 @@ export default function ExportCsvButton() {
   // Mengambil data peserta aktif + ringkasan untuk menyusun text yang akan disalin
   async function getData() {
     const [pesertaRes, summaryRes] = await Promise.all([
-      fetch("/api/admin/peserta"),
+      fetch("/api/admin/peserta?status=confirmed"),
       fetch("/api/admin/peserta/summary"),
     ]);
 

@@ -19,7 +19,7 @@ export async function PATCH(
     // Cek peserta ada dan masih aktif (tidak dihapus)
     const { data: existing } = await supabaseAdmin
       .from("peserta")
-      .select("id")
+      .select("id, status_konfirmasi")
       .eq("id", id)
       .eq("is_deleted", false)
       .maybeSingle();
@@ -27,6 +27,12 @@ export async function PATCH(
     if (!existing) {
       const body: ApiError = { success: false, message: "Peserta tidak ditemukan" };
       return NextResponse.json(body, { status: 404 });
+    }
+
+    // Hanya peserta terkonfirmasi yang boleh ditandai hadir.
+    if (existing.status_konfirmasi !== "confirmed") {
+      const body: ApiError = { success: false, message: "Peserta belum terkonfirmasi" };
+      return NextResponse.json(body, { status: 400 });
     }
 
     // Validasi body hadir harus boolean

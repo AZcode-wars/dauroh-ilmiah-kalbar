@@ -32,6 +32,7 @@ export default function CheckInDesk() {
       setLoading(true);
       try {
         const params = new URLSearchParams();
+        params.set("status", "confirmed");
         if (search) params.set("search", search);
         const res = await fetch(`/api/admin/peserta?${params}`);
         if (res.ok) {

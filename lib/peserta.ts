@@ -9,6 +9,7 @@ export type PesertaFilters = {
   menginap?: "true" | "false";
   kendaraan?: "motor" | "mobil" | "angkutan_umum";
   rombongan?: "true" | "false";
+  status?: "pending" | "confirmed" | "cancelled";
 };
 
 export async function checkDuplicateWa(nomorWa: string): Promise<boolean> {
@@ -75,6 +76,10 @@ export async function getActivePeserta(filters: PesertaFilters): Promise<Peserta
     query = query.eq("membawa_rombongan", filters.rombongan === "true");
   }
 
+  if (filters.status) {
+    query = query.eq("status_konfirmasi", filters.status);
+  }
+
   const { data, error } = await query.order("created_at", { ascending: false });
 
   if (error) throw error;
@@ -116,7 +121,8 @@ export async function markPesertaHadir(id: string): Promise<void> {
     .from("peserta")
     .update({ is_hadir: true, hadir_at: new Date().toISOString() })
     .eq("id", id)
-    .eq("is_deleted", false);
+    .eq("is_deleted", false)
+    .eq("status_konfirmasi", "confirmed");
 
   if (error) throw error;
 }
@@ -127,7 +133,8 @@ export async function unmarkPesertaHadir(id: string): Promise<void> {
     .from("peserta")
     .update({ is_hadir: false, hadir_at: null })
     .eq("id", id)
-    .eq("is_deleted", false);
+    .eq("is_deleted", false)
+    .eq("status_konfirmasi", "confirmed");
 
   if (error) throw error;
 }
@@ -159,6 +166,8 @@ export async function getSummary(): Promise<{
   total_peserta_non_asatidzah: number;
   total_paket_makan_peserta: number;
   total_paket_makan_asatidzah: number;
+  total_pending: number;
+  total_cancelled: number;
 }> {
   const { data: peserta, error } = await supabaseAdmin
     .from("peserta")
@@ -183,8 +192,21 @@ export async function getSummary(): Promise<{
   let total_peserta_non_asatidzah = 0;
   let total_paket_makan_peserta = 0;
   let total_paket_makan_asatidzah = 0;
+  let total_pending = 0;
+  let total_cancelled = 0;
 
   for (const p of activePeserta) {
+    // Hanya peserta terkonfirmasi yang masuk perhitungan total.
+    if (p.status_konfirmasi === "pending") {
+      total_pending += 1;
+      continue;
+    }
+    if (p.status_konfirmasi === "cancelled") {
+      total_cancelled += 1;
+      continue;
+    }
+    if (p.status_konfirmasi !== "confirmed") continue;
+
     const headcount = getPesertaHeadcount(
       p.rombongan_ikhwan_dewasa,
       p.rombongan_ikhwan_anak,
@@ -260,6 +282,8 @@ export async function getSummary(): Promise<{
     total_peserta_non_asatidzah,
     total_paket_makan_peserta,
     total_paket_makan_asatidzah,
+    total_pending,
+    total_cancelled,
   };
 }
 

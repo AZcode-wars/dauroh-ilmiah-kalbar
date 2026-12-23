@@ -13,12 +13,20 @@ export async function GET(request: Request) {
 
   try {
     const { searchParams } = new URL(request.url);
+    const statusParam = searchParams.get("status");
+    const status =
+      statusParam === "pending" ||
+      statusParam === "confirmed" ||
+      statusParam === "cancelled"
+        ? statusParam
+        : undefined;
     const data = await getActivePeserta({
       search: searchParams.get("search") || undefined,
       asal: searchParams.get("asal") || undefined,
       menginap: (searchParams.get("menginap") as "true" | "false") || undefined,
       kendaraan: (searchParams.get("kendaraan") as "motor" | "mobil" | "angkutan_umum") || undefined,
       rombongan: (searchParams.get("rombongan") as "true" | "false") || undefined,
+      status,
     });
 
     return NextResponse.json({ data });
