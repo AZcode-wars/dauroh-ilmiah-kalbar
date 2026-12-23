@@ -22,7 +22,7 @@ const NAV_ITEMS = [
     icon: ClipboardCheck,
   },
   { href: "/admin/dashboard/informasi", label: "Informasi", icon: Info },
-  { href: "/admin/dashboard/trash", label: "Trash", icon: Trash2 },
+  { href: "/admin/dashboard/trash", label: "Sampah", icon: Trash2 },
   { href: "/admin/dashboard/settings", label: "Pengaturan", icon: Settings },
 ];
 
@@ -63,9 +63,9 @@ export default function AdminSidebar({ onClose }: AdminSidebarProps) {
           </div>
           <div>
             <h1 className="font-serif text-base font-bold leading-tight text-white">
-              Dashboard Admin
+              Dauroh Ilmiah Kalbar
             </h1>
-            <p className="text-[11px] text-slate-300">Dauroh Ilmiah Kalbar</p>
+            <p className="text-[11px] text-slate-300">Dashboard Admin</p>
           </div>
         </div>
         {onClose && (

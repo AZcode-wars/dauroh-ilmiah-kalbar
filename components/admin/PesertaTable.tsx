@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Eye,
   Trash2,
   Loader2,
-  ClipboardCheck,
   FileQuestionMark,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   Table,
@@ -36,36 +37,84 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-// Tabel daftar peserta dengan fitur filter, search, detail, dan hapus
+const PAGE_SIZE = 10;
+
+type QuickTab = "semua" | "ikhwan" | "akhwat" | "asatidzah" | "menginap";
+
+const QUICK_TABS: { key: QuickTab; label: string }[] = [
+  { key: "semua", label: "Semua" },
+  { key: "ikhwan", label: "Ikhwan" },
+  { key: "akhwat", label: "Akhwat" },
+  { key: "asatidzah", label: "Asatidzah" },
+  { key: "menginap", label: "Menginap" },
+];
+
+const EMPTY_FILTERS: FilterValues = {
+  asal: "",
+  menginap: "",
+  kendaraan: "",
+  rombongan: "",
+  status: "",
+};
+
+function matchesQuickTab(p: Peserta, tab: QuickTab): boolean {
+  switch (tab) {
+    case "ikhwan":
+      return p.jenis_kelamin === "ikhwan";
+    case "akhwat":
+      return p.jenis_kelamin === "akhwat";
+    case "asatidzah":
+      return p.is_asatidzah || p.jumlah_asatidzah > 0;
+    case "menginap":
+      return p.menginap;
+    default:
+      return true;
+  }
+}
+
+function getPageNumbers(current: number, total: number): (number | "ellipsis")[] {
+  if (total <= 5) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+
+  const pages = new Set<number>([1, total, current - 1, current, current + 1]);
+  const sortedPages = [...pages]
+    .filter((p) => p >= 1 && p <= total)
+    .sort((a, b) => a - b);
+
+  const result: (number | "ellipsis")[] = [];
+  let previous = 0;
+
+  for (const p of sortedPages) {
+    if (p - previous > 1) {
+      result.push("ellipsis");
+    }
+    result.push(p);
+    previous = p;
+  }
+
+  return result;
+}
+
+// Tabel daftar peserta dengan fitur filter, search, sort, pagination, detail, dan hapus
 export default function PesertaTable() {
   const [peserta, setPeserta] = useState<Peserta[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Peserta | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
-  const [filters, setFilters] = useState<FilterValues>({
-    search: "",
-    asal: "",
-    menginap: "",
-    kendaraan: "",
-    rombongan: "",
-  });
-  const [markingId, setMarkingId] = useState<string | null>(null);
 
-  // Memuat data peserta berdasarkan filter
+  const [activeTab, setActiveTab] = useState<QuickTab>("semua");
+  const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState<FilterValues>({ ...EMPTY_FILTERS });
+  const [sort, setSort] = useState("terbaru");
+  const [page, setPage] = useState(1);
+
   useEffect(() => {
     let cancelled = false;
 
     async function load() {
-      setLoading(true);
       try {
-        const params = new URLSearchParams();
-        if (filters.search) params.set("search", filters.search);
-        if (filters.asal) params.set("asal", filters.asal);
-        if (filters.menginap) params.set("menginap", filters.menginap);
-        if (filters.kendaraan) params.set("kendaraan", filters.kendaraan);
-        if (filters.rombongan) params.set("rombongan", filters.rombongan);
-
-        const res = await fetch(`/api/admin/peserta?${params}`);
+        const res = await fetch("/api/admin/peserta");
         if (res.ok) {
           const body = await res.json();
           if (!cancelled) setPeserta(body.data ?? []);
@@ -77,14 +126,45 @@ export default function PesertaTable() {
       }
     }
 
-    load();
+    void load();
     return () => {
       cancelled = true;
     };
-  }, [filters]);
+  }, []);
 
-  function handleFilter(f: FilterValues) {
-    setFilters(f);
+  async function reloadPeserta() {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/peserta");
+      if (res.ok) {
+        const body = await res.json();
+        setPeserta(body.data ?? []);
+      }
+    } catch {
+      // Silent
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function handleTabChange(tab: QuickTab) {
+    setActiveTab(tab);
+    setPage(1);
+  }
+
+  function handleSearchChange(value: string) {
+    setSearch(value);
+    setPage(1);
+  }
+
+  function handleFiltersChange(nextFilters: FilterValues) {
+    setFilters(nextFilters);
+    setPage(1);
+  }
+
+  function handleSortChange(value: string) {
+    setSort(value);
+    setPage(1);
   }
 
   function openDetail(p: Peserta) {
@@ -94,65 +174,163 @@ export default function PesertaTable() {
 
   async function handleQuickDelete(id: string) {
     try {
-      await fetch(`/api/admin/peserta/${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/admin/peserta/${id}`, { method: "DELETE" });
+      if (!res.ok) return;
       setPeserta((prev) => prev.filter((p) => p.id !== id));
+      window.dispatchEvent(new Event("kehadiran-updated"));
     } catch {
       // Silent
     }
   }
 
-  async function handleToggleHadir(p: Peserta) {
-    if (markingId === p.id) return;
-    const target = !p.is_hadir;
-    setMarkingId(p.id);
-    try {
-      const res = await fetch(`/api/admin/peserta/${p.id}/kehadiran`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ hadir: target }),
-      });
-      if (res.ok) {
-        setPeserta((prev) =>
-          prev.map((x) =>
-            x.id === p.id
-              ? {
-                  ...x,
-                  is_hadir: target,
-                  hadir_at: target ? new Date().toISOString() : null,
-                }
-              : x,
-          ),
-        );
-        window.dispatchEvent(new Event("kehadiran-updated"));
+  const panelFiltered = useMemo(() => {
+    const term = search.trim().toLowerCase();
+
+    return peserta.filter((p) => {
+      if (term) {
+        const haystack = `${p.nama} ${p.nomor_wa} ${p.asal}`.toLowerCase();
+        if (!haystack.includes(term)) return false;
       }
-    } catch {
-      // Silent
-    } finally {
-      setMarkingId(null);
+      if (filters.asal && p.asal !== filters.asal) return false;
+      if (filters.menginap && String(p.menginap) !== filters.menginap) return false;
+      if (filters.kendaraan && p.jenis_kendaraan !== filters.kendaraan) return false;
+      if (
+        filters.rombongan &&
+        String(p.membawa_rombongan) !== filters.rombongan
+      ) {
+        return false;
+      }
+      if (filters.status && p.status_konfirmasi !== filters.status) return false;
+      return true;
+    });
+  }, [peserta, search, filters]);
+
+  const tabCounts = useMemo<Record<QuickTab, number>>(
+    () => ({
+      semua: panelFiltered.length,
+      ikhwan: panelFiltered.filter((p) => matchesQuickTab(p, "ikhwan")).length,
+      akhwat: panelFiltered.filter((p) => matchesQuickTab(p, "akhwat")).length,
+      asatidzah: panelFiltered.filter((p) => matchesQuickTab(p, "asatidzah"))
+        .length,
+      menginap: panelFiltered.filter((p) => matchesQuickTab(p, "menginap"))
+        .length,
+    }),
+    [panelFiltered],
+  );
+
+  const sortedPeserta = useMemo(() => {
+    const filtered = panelFiltered.filter((p) => matchesQuickTab(p, activeTab));
+    const sorted = [...filtered];
+
+    switch (sort) {
+      case "terlama":
+        sorted.sort(
+          (a, b) => Date.parse(a.created_at) - Date.parse(b.created_at),
+        );
+        break;
+      case "nama_asc":
+        sorted.sort((a, b) =>
+          a.nama.localeCompare(b.nama, "id", { sensitivity: "base" }),
+        );
+        break;
+      case "nama_desc":
+        sorted.sort((a, b) =>
+          b.nama.localeCompare(a.nama, "id", { sensitivity: "base" }),
+        );
+        break;
+      case "asal_asc":
+        sorted.sort(
+          (a, b) =>
+            a.asal.localeCompare(b.asal, "id", { sensitivity: "base" }) ||
+            a.nama.localeCompare(b.nama, "id", { sensitivity: "base" }),
+        );
+        break;
+      default:
+        sorted.sort(
+          (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
+        );
     }
-  }
+
+    return sorted;
+  }, [panelFiltered, activeTab, sort]);
+
+  const totalPages = Math.max(1, Math.ceil(sortedPeserta.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const pagedPeserta = sortedPeserta.slice(startIndex, startIndex + PAGE_SIZE);
+  const rangeStart = sortedPeserta.length === 0 ? 0 : startIndex + 1;
+  const rangeEnd = Math.min(startIndex + PAGE_SIZE, sortedPeserta.length);
+  const pageNumbers = getPageNumbers(currentPage, totalPages);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="shrink-0">
-        <FilterBar onFilter={handleFilter} />
-      </div>
+    <div className="flex flex-col">
+      <div className="overflow-hidden rounded-xl border border-border bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+        {/* Quick Filter Tabs */}
+        <div
+          className="flex items-center gap-1 overflow-x-auto border-b border-border px-3 scrollbar-none sm:px-4"
+          role="tablist"
+          aria-label="Filter cepat peserta"
+        >
+          {QUICK_TABS.map((tab) => {
+            const isActive = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleTabChange(tab.key)}
+                className={`relative shrink-0 px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean ${
+                  isActive
+                    ? "text-brand-royal"
+                    : "text-muted-foreground hover:text-brand-navy"
+                }`}
+              >
+                {tab.label}{" "}
+                <span
+                  className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${
+                    isActive
+                      ? "bg-brand-royal/10 text-brand-royal"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {tabCounts[tab.key]}
+                </span>
+                {isActive && (
+                  <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-t-full bg-brand-royal" />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-      <div className="rounded-lg border border-border bg-white relative">
+        {/* Search & Controls Bar */}
+        <div className="border-b border-border p-4">
+          <FilterBar
+            search={search}
+            onSearchChange={handleSearchChange}
+            filters={filters}
+            onFiltersChange={handleFiltersChange}
+            sort={sort}
+            onSortChange={handleSortChange}
+          />
+        </div>
+
+        {/* Tabel Data */}
         <Table>
           <TableHeader>
-            <TableRow className="bg-muted">
+            <TableRow className="bg-muted/70 hover:bg-muted/70">
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 No
               </TableHead>
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Nama
+                Nama Peserta
               </TableHead>
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                WA
+                Nomor WA
               </TableHead>
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Asal
+                Asal Daerah
               </TableHead>
               <TableHead className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Menginap
@@ -187,25 +365,27 @@ export default function PesertaTable() {
                   <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" />
                 </TableCell>
               </TableRow>
-            ) : peserta.length === 0 ? (
+            ) : pagedPeserta.length === 0 ? (
               <TableRow>
                 <TableCell
                   colSpan={12}
                   className="py-12 text-center text-sm text-muted-foreground"
                 >
-                  <FileQuestionMark className="mx-auto h-10 w-10 text-muted-foreground mb-2" />
-                  Belum ada peserta
+                  <FileQuestionMark className="mx-auto mb-2 h-10 w-10 text-muted-foreground" />
+                  {peserta.length === 0
+                    ? "Belum ada peserta"
+                    : "Tidak ada peserta yang sesuai filter"}
                 </TableCell>
               </TableRow>
             ) : (
-              peserta.map((p, i) => (
+              pagedPeserta.map((p, i) => (
                 <TableRow
                   key={p.id}
                   className="cursor-pointer hover:bg-brand-ice/60"
                   onClick={() => openDetail(p)}
                 >
                   <TableCell className="text-xs text-muted-foreground">
-                    {i + 1}
+                    {startIndex + i + 1}
                   </TableCell>
                   <TableCell className="text-sm font-medium text-gray-800">
                     {p.nama}
@@ -219,8 +399,8 @@ export default function PesertaTable() {
                       variant="secondary"
                       className={
                         p.menginap
-                          ? "bg-brand-ice text-brand-royal"
-                          : "bg-muted text-muted-foreground"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-amber-50 text-amber-700"
                       }
                     >
                       {p.menginap ? "Ya" : "Tidak"}
@@ -231,8 +411,8 @@ export default function PesertaTable() {
                       variant="secondary"
                       className={
                         p.membawa_rombongan
-                          ? "bg-brand-ice text-brand-royal"
-                          : "bg-muted text-muted-foreground"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-amber-50 text-amber-700"
                       }
                     >
                       {p.membawa_rombongan ? "Ya" : "Tidak"}
@@ -265,21 +445,21 @@ export default function PesertaTable() {
                     {p.status_konfirmasi === "confirmed" ? (
                       <Badge
                         variant="secondary"
-                        className="bg-status-success/15 text-status-success"
+                        className="bg-emerald-50 text-emerald-700"
                       >
                         Terkonfirmasi
                       </Badge>
                     ) : p.status_konfirmasi === "cancelled" ? (
                       <Badge
                         variant="secondary"
-                        className="bg-destructive/15 text-destructive"
+                        className="bg-red-50 text-red-700"
                       >
                         Dibatalkan
                       </Badge>
                     ) : (
                       <Badge
                         variant="secondary"
-                        className="bg-amber-500/15 text-amber-700"
+                        className="bg-amber-50 text-amber-700"
                       >
                         Pending
                       </Badge>
@@ -298,6 +478,7 @@ export default function PesertaTable() {
                         size="icon"
                         className="h-8 w-8"
                         onClick={() => openDetail(p)}
+                        aria-label={`Lihat detail ${p.nama}`}
                       >
                         <Eye className="h-3.5 w-3.5" />
                       </Button>
@@ -307,6 +488,7 @@ export default function PesertaTable() {
                             variant="ghost"
                             size="icon"
                             className="h-8 w-8 text-red-500 hover:text-red-600"
+                            aria-label={`Hapus ${p.nama}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
@@ -336,6 +518,69 @@ export default function PesertaTable() {
             )}
           </TableBody>
         </Table>
+
+        {/* Pagination Footer */}
+        <div className="flex flex-col gap-3 border-t border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted-foreground">
+            {sortedPeserta.length === 0
+              ? "Menampilkan 0 dari 0 peserta"
+              : `Menampilkan ${rangeStart}–${rangeEnd} dari ${sortedPeserta.length} peserta`}
+          </p>
+
+          <div className="flex items-center gap-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8"
+              onClick={() => setPage(Math.max(1, currentPage - 1))}
+              disabled={currentPage <= 1}
+              aria-label="Halaman sebelumnya"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+
+            {pageNumbers.map((pageNumber, index) =>
+              pageNumber === "ellipsis" ? (
+                <span
+                  key={`ellipsis-${index}`}
+                  className="px-1 text-xs text-muted-foreground"
+                >
+                  …
+                </span>
+              ) : (
+                <Button
+                  key={pageNumber}
+                  type="button"
+                  variant={pageNumber === currentPage ? "default" : "ghost"}
+                  size="icon"
+                  className={`h-8 w-8 text-xs ${
+                    pageNumber === currentPage
+                      ? "bg-brand-royal text-white hover:bg-brand-ocean"
+                      : "text-muted-foreground"
+                  }`}
+                  onClick={() => setPage(pageNumber)}
+                  aria-label={`Halaman ${pageNumber}`}
+                  aria-current={pageNumber === currentPage ? "page" : undefined}
+                >
+                  {pageNumber}
+                </Button>
+              ),
+            )}
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8"
+              onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
+              disabled={currentPage >= totalPages}
+              aria-label="Halaman berikutnya"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
       </div>
 
       {selected && (
@@ -343,7 +588,10 @@ export default function PesertaTable() {
           peserta={selected}
           open={modalOpen}
           onOpenChange={setModalOpen}
-          onDeleted={() => setFilters((prev) => ({ ...prev }))}
+          onDeleted={() => {
+            void reloadPeserta();
+            window.dispatchEvent(new Event("kehadiran-updated"));
+          }}
           onUpdated={(updated) => {
             setPeserta((prev) =>
               prev.map((x) => (x.id === updated.id ? updated : x)),

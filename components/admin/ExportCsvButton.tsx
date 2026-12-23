@@ -112,7 +112,7 @@ export default function ExportCsvButton() {
           ) : (
             <Download className="h-4 w-4" />
           )}
-          Ekspor / Salin
+          Ekspor Data
           <ChevronDown className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>

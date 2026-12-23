@@ -1,59 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { LucideIcon } from "lucide-react";
 import {
   Users,
   BedDouble,
-  Bike,
-  Car,
   Bus,
   UtensilsCrossed,
-  Info,
   ClipboardCheck,
   GraduationCap,
 } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-
-const CARD_DEFS = [
-  { key: "total_headcount", label: "Total Peserta", icon: Users },
-  { key: "total_asatidzah", label: "Asatidzah", icon: GraduationCap },
-  { key: "total_ikhwan", label: "Ikhwan", icon: Users },
-  { key: "total_akhwat", label: "Akhwat", icon: Users },
-  { key: "total_menginap", label: "Menginap", icon: BedDouble },
-  {
-    key: "total_paket_makan_peserta",
-    label: "Paket Makan Peserta",
-    icon: UtensilsCrossed,
-  },
-  {
-    key: "total_paket_makan_asatidzah",
-    label: "Paket Makan Asatidzah",
-    icon: UtensilsCrossed,
-  },
-  { key: "total_motor", label: "Motor", icon: Bike },
-  { key: "total_mobil", label: "Mobil", icon: Car },
-  { key: "total_angkotan_umum", label: "Angkutan Umum", icon: Bus },
-  { key: "total_hadir", label: "Hadir", icon: ClipboardCheck },
-];
 
 type Summary = Record<string, number>;
-
-// Nilai tampil kartu gabungan ikhwan/akhwat (dewasa + anak)
-function getCardValue(summary: Summary, key: string): number {
-  if (key === "total_ikhwan") {
-    return (summary.total_ikhwan_dewasa ?? 0) + (summary.total_anak_laki ?? 0);
-  }
-  if (key === "total_akhwat") {
-    return (summary.total_akhwat_dewasa ?? 0) + (summary.total_anak_perempuan ?? 0);
-  }
-  return summary[key] ?? 0;
-}
 
 function AnimatedValue({
   value,
@@ -85,6 +43,30 @@ function AnimatedValue({
   return <>{display}</>;
 }
 
+function MetricCard({
+  icon: Icon,
+  title,
+  className = "",
+  children,
+}: {
+  icon: LucideIcon;
+  title: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`flex min-h-[122px] flex-col rounded-xl border border-border bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] ${className}`}
+    >
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <Icon className="h-3.5 w-3.5 text-brand-royal" />
+        <span>{title}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export default function SummaryCards() {
   const [summary, setSummary] = useState<Summary | null>(null);
 
@@ -109,239 +91,213 @@ export default function SummaryCards() {
 
   if (!summary) {
     return (
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {CARD_DEFS.map((def) => (
-          <div
-            key={def.key}
-            className="animate-pulse rounded-lg border border-border bg-white p-4"
-          >
-            <div className="mb-2 h-3 w-20 rounded bg-gray-100" />
-            <div className="h-7 w-16 rounded bg-gray-100" />
-          </div>
-        ))}
+      <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div
+              key={i}
+              className="min-h-[122px] animate-pulse rounded-xl border border-border bg-white p-4"
+            >
+              <div className="mb-4 h-3 w-24 rounded bg-muted" />
+              <div className="h-8 w-16 rounded bg-muted" />
+              <div className="mt-2 h-3 w-28 rounded bg-muted" />
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-14 animate-pulse rounded-xl border border-border bg-white"
+            />
+          ))}
+        </div>
       </div>
     );
   }
 
-  return (
-    <div className="flex flex-col gap-3">
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {CARD_DEFS.map((def, index) => {
-        const Icon = def.icon;
-        const val = getCardValue(summary, def.key);
-        const isPaketMakan = def.key === "total_paket_makan_peserta";
-        const isTotalPeserta = def.key === "total_headcount";
-        const isIkhwan = def.key === "total_ikhwan";
-        const isAkhwat = def.key === "total_akhwat";
+  const totalHeadcount = summary.total_headcount ?? 0;
+  const totalHadir = summary.total_hadir ?? 0;
+  const totalAsatidzah = summary.total_asatidzah ?? 0;
+  const totalMenginap = summary.total_menginap ?? 0;
 
-        return (
-          <div
-            key={def.key}
-            className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-lg border border-border bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
-            style={{
-              animationDelay: `${index * 80}ms`,
-              animationFillMode: "backwards",
-            }}
-          >
-            <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              <Icon className="h-3.5 w-3.5 text-brand-sky" />
-              {def.label}
-              {isPaketMakan && (
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <button type="button" aria-label="Lihat rincian" className="ml-auto rounded-full p-0.5 text-muted-foreground hover:text-brand-royal hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean">
-                      <Info className="h-3.5 w-3.5" />
-                    </button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-sm">
-                    <DialogHeader>
-                      <DialogTitle className="font-serif text-brand-navy">
-                        Rincian Paket Makan
-                      </DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-3 text-sm text-gray-700">
-                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
-                        <span className="font-semibold">
-                          Paket Makan Peserta
-                        </span>
-                        <span className="font-serif text-xl font-bold text-brand-royal">
-                          {summary.total_peserta_non_asatidzah ?? 0} peserta × 5
-                        </span>
-                      </div>
-                      <div className="border-t border-border pt-3">
-                        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          Rincian per Gender
-                        </div>
-                        <div className="mt-2 space-y-2">
-                          <div className="rounded-lg bg-brand-ice px-4 py-3">
-                            <div className="flex items-center justify-between">
-                              <span className="font-semibold">Paket Makan Ikhwan</span>
-                              <span className="font-serif text-lg font-bold text-brand-royal">
-                                {(summary.total_ikhwan_dewasa ?? 0) + (summary.total_anak_laki ?? 0)} × 5
-                              </span>
-                            </div>
-                            <p className="mt-1 text-xs text-muted-foreground">
-                              Dewasa: {summary.total_ikhwan_dewasa ?? 0} · Anak: {summary.total_anak_laki ?? 0}
-                            </p>
-                          </div>
-                          <div className="rounded-lg bg-brand-ice px-4 py-3">
-                            <div className="flex items-center justify-between">
-                              <span className="font-semibold">Paket Makan Akhwat</span>
-                              <span className="font-serif text-lg font-bold text-brand-royal">
-                                {(summary.total_akhwat_dewasa ?? 0) + (summary.total_anak_perempuan ?? 0)} × 5
-                              </span>
-                            </div>
-                            <p className="mt-1 text-xs text-muted-foreground">
-                              Dewasa: {summary.total_akhwat_dewasa ?? 0} · Anak: {summary.total_anak_perempuan ?? 0}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
-                        <span className="font-semibold">
-                          Total makan selama acara
-                        </span>
-                        <span className="font-serif text-xl font-bold text-brand-navy">
-                          5 kali
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
-                        <span className="font-semibold">Paket per orang</span>
-                        <span className="font-serif text-xl font-bold text-brand-royal">
-                          5 kali makan
-                        </span>
-                      </div>
-                      <div className="border-t border-border pt-3">
-                        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          Rincian 5 kali makan
-                        </div>
-                        <p className="mt-1 text-xs text-muted-foreground">
-                          1× makan malam (21 Agustus), 3× makan (22 Agustus), 1×
-                          makan pagi (23 Agustus).
-                        </p>
-                        <p className="mt-2 text-xs text-muted-foreground">
-                          Jumlah orang di atas sudah tidak termasuk asatidzah
-                          (dihitung terpisah).
-                        </p>
-                      </div>
-                    </div>
-                  </DialogContent>
-                </Dialog>
-              )}
-              {isTotalPeserta && (
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <button type="button" aria-label="Lihat rincian" className="ml-auto rounded-full p-0.5 text-muted-foreground hover:text-brand-royal hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean">
-                      <Info className="h-3.5 w-3.5" />
-                    </button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-sm">
-                    <DialogHeader>
-                      <DialogTitle className="font-serif text-brand-navy">
-                        Rincian Total Peserta
-                      </DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-3 text-sm text-gray-700">
-                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
-                        <span className="font-semibold">
-                          Total Peserta (Selain Asatidzah)
-                        </span>
-                        <span className="font-serif text-xl font-bold text-brand-royal">
-                          {summary.total_peserta_non_asatidzah ?? 0}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
-                        <span className="font-semibold">
-                          Total Asatidzah Peserta
-                        </span>
-                        <span className="font-serif text-xl font-bold text-brand-navy">
-                          {summary.total_asatidzah ?? 0}
-                        </span>
-                      </div>
-                    </div>
-                  </DialogContent>
-                </Dialog>
-              )}
-              {isIkhwan && (
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <button type="button" aria-label="Lihat rincian" className="ml-auto rounded-full p-0.5 text-muted-foreground hover:text-brand-royal hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean">
-                      <Info className="h-3.5 w-3.5" />
-                    </button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-sm">
-                    <DialogHeader>
-                      <DialogTitle className="font-serif text-brand-navy">
-                        Rincian Ikhwan
-                      </DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-3 text-sm text-gray-700">
-                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
-                        <span className="font-semibold">Dewasa</span>
-                        <span className="font-serif text-xl font-bold text-brand-royal">
-                          {summary.total_ikhwan_dewasa ?? 0}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
-                        <span className="font-semibold">Anak (laki-laki)</span>
-                        <span className="font-serif text-xl font-bold text-brand-navy">
-                          {summary.total_anak_laki ?? 0}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
-                        <span className="font-semibold">Total Ikhwan</span>
-                        <span className="font-serif text-xl font-bold text-brand-royal">
-                          {(summary.total_ikhwan_dewasa ?? 0) + (summary.total_anak_laki ?? 0)}
-                        </span>
-                      </div>
-                    </div>
-                  </DialogContent>
-                </Dialog>
-              )}
-              {isAkhwat && (
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <button type="button" aria-label="Lihat rincian" className="ml-auto rounded-full p-0.5 text-muted-foreground hover:text-brand-royal hover:bg-brand-ice transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean">
-                      <Info className="h-3.5 w-3.5" />
-                    </button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-sm">
-                    <DialogHeader>
-                      <DialogTitle className="font-serif text-brand-navy">
-                        Rincian Akhwat
-                      </DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-3 text-sm text-gray-700">
-                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
-                        <span className="font-semibold">Dewasa</span>
-                        <span className="font-serif text-xl font-bold text-brand-royal">
-                          {summary.total_akhwat_dewasa ?? 0}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-brand-gold/25 px-4 py-3">
-                        <span className="font-semibold">Anak (perempuan)</span>
-                        <span className="font-serif text-xl font-bold text-brand-navy">
-                          {summary.total_anak_perempuan ?? 0}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-brand-ice px-4 py-3">
-                        <span className="font-semibold">Total Akhwat</span>
-                        <span className="font-serif text-xl font-bold text-brand-royal">
-                          {(summary.total_akhwat_dewasa ?? 0) + (summary.total_anak_perempuan ?? 0)}
-                        </span>
-                      </div>
-                    </div>
-                  </DialogContent>
-                </Dialog>
-              )}
+  const totalIkhwan =
+    (summary.total_ikhwan_dewasa ?? 0) + (summary.total_anak_laki ?? 0);
+  const totalAkhwat =
+    (summary.total_akhwat_dewasa ?? 0) + (summary.total_anak_perempuan ?? 0);
+  const totalGender = totalIkhwan + totalAkhwat;
+  const ikhwanPercent = totalGender > 0 ? (totalIkhwan / totalGender) * 100 : 0;
+  const akhwatPercent = totalGender > 0 ? (totalAkhwat / totalGender) * 100 : 0;
+  const kehadiranPercent =
+    totalHeadcount > 0 ? Math.min(100, (totalHadir / totalHeadcount) * 100) : 0;
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Baris 1 — Metrik Utama Peserta */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <MetricCard icon={Users} title="Total Peserta">
+          <div className="mt-2 font-sans text-3xl font-bold tabular-nums text-brand-navy">
+            <AnimatedValue value={totalHeadcount} />
+          </div>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Peserta terdaftar
+          </p>
+        </MetricCard>
+
+        <MetricCard icon={GraduationCap} title="Asatidzah">
+          <div className="mt-2 font-sans text-3xl font-bold tabular-nums text-brand-navy">
+            <AnimatedValue value={totalAsatidzah} />
+          </div>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Ustadz &amp; Pemateri
+          </p>
+        </MetricCard>
+
+        <MetricCard icon={Users} title="Komposisi Gender">
+          <div className="mt-2 flex items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-medium text-muted-foreground">
+                Ikhwan
+              </p>
+              <p className="font-sans text-2xl font-bold tabular-nums text-brand-royal">
+                <AnimatedValue value={totalIkhwan} />
+              </p>
             </div>
-            <div className="font-serif text-2xl font-bold text-brand-navy tabular-nums">
-              <AnimatedValue value={val} />
+            <div className="text-right">
+              <p className="text-[11px] font-medium text-muted-foreground">
+                Akhwat
+              </p>
+              <p className="font-sans text-2xl font-bold tabular-nums text-rose-600">
+                <AnimatedValue value={totalAkhwat} />
+              </p>
             </div>
           </div>
-        );
-      })}
+          <div
+            className="mt-2.5 flex h-2 w-full overflow-hidden rounded-full bg-muted"
+            role="img"
+            aria-label={`Komposisi gender non-asatidzah: ${totalIkhwan} ikhwan, ${totalAkhwat} akhwat`}
+          >
+            {totalGender > 0 && (
+              <>
+                <div
+                  className="h-full bg-brand-royal transition-all duration-700"
+                  style={{ width: `${ikhwanPercent}%` }}
+                />
+                <div
+                  className="h-full bg-rose-400 transition-all duration-700"
+                  style={{ width: `${akhwatPercent}%` }}
+                />
+              </>
+            )}
+          </div>
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
+            Non-asatidzah
+          </p>
+        </MetricCard>
+
+        <MetricCard icon={BedDouble} title="Menginap">
+          <div className="mt-2 font-sans text-3xl font-bold tabular-nums text-brand-navy">
+            <AnimatedValue value={totalMenginap} />
+          </div>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Memerlukan akomodasi
+          </p>
+        </MetricCard>
+
+        <MetricCard
+          icon={ClipboardCheck}
+          title="Kehadiran"
+          className="sm:col-span-2 lg:col-span-1"
+        >
+          <div className="mt-2 flex items-center justify-between gap-3">
+            <div>
+              <p className="font-sans text-2xl font-bold tabular-nums text-brand-navy">
+                {totalHadir}{" "}
+                <span className="text-lg font-semibold text-muted-foreground">
+                  / {totalHeadcount}
+                </span>
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Sudah check-in
+              </p>
+            </div>
+            <div
+              className="relative h-14 w-14 shrink-0"
+              role="img"
+              aria-label={`Persentase kehadiran ${Math.round(kehadiranPercent)}%`}
+            >
+              <svg viewBox="0 0 36 36" className="h-14 w-14 -rotate-90">
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="15.9155"
+                  fill="none"
+                  strokeWidth="3.5"
+                  className="stroke-muted"
+                />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="15.9155"
+                  fill="none"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeDasharray={`${kehadiranPercent} ${100 - kehadiranPercent}`}
+                  className="stroke-emerald-500 transition-all duration-700"
+                />
+              </svg>
+              <span className="absolute inset-0 flex items-center justify-center text-[11px] font-semibold tabular-nums text-brand-navy">
+                {Math.round(kehadiranPercent)}%
+              </span>
+            </div>
+          </div>
+        </MetricCard>
       </div>
+
+      {/* Baris 2 — Ringkasan Logistik & Konsumsi */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-ice text-brand-royal">
+            <UtensilsCrossed className="h-4 w-4" />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Paket Makan:{" "}
+            <span className="font-semibold text-brand-navy">
+              {summary.total_paket_makan_peserta ?? 0}
+            </span>{" "}
+            Peserta
+            <span className="mx-1.5 text-muted-foreground/60">•</span>
+            <span className="font-semibold text-brand-navy">
+              {summary.total_paket_makan_asatidzah ?? 0}
+            </span>{" "}
+            Asatidzah
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-ice text-brand-royal">
+            <Bus className="h-4 w-4" />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Transportasi:{" "}
+            <span className="font-semibold text-brand-navy">
+              {summary.total_motor ?? 0}
+            </span>{" "}
+            Motor
+            <span className="mx-1.5 text-muted-foreground/60">•</span>
+            <span className="font-semibold text-brand-navy">
+              {summary.total_mobil ?? 0}
+            </span>{" "}
+            Mobil
+            <span className="mx-1.5 text-muted-foreground/60">•</span>
+            <span className="font-semibold text-brand-navy">
+              {summary.total_angkotan_umum ?? 0}
+            </span>{" "}
+            Angkutan Umum
+          </p>
+        </div>
+      </div>
+
       <p className="text-xs text-muted-foreground">
         Total hanya menghitung peserta terkonfirmasi.{" "}
         <span className="font-semibold text-amber-700">

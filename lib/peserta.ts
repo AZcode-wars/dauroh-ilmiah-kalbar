@@ -57,7 +57,9 @@ export async function getActivePeserta(filters: PesertaFilters): Promise<Peserta
 
   if (filters.search) {
     const searchTerm = `%${filters.search}%`;
-    query = query.or(`nama.ilike.${searchTerm},nomor_wa.ilike.${searchTerm}`);
+    query = query.or(
+      `nama.ilike.${searchTerm},nomor_wa.ilike.${searchTerm},asal.ilike.${searchTerm}`,
+    );
   }
 
   if (filters.asal) {

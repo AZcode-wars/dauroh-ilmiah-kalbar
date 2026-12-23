@@ -48,10 +48,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </button>
           <div>
             <h1 className="font-serif text-sm font-bold text-brand-navy leading-tight">
-              Dauroh
+              Dauroh Ilmiah Kalbar
             </h1>
             <p className="text-[10px] text-muted-foreground leading-tight">
-              Manis Raya
+              Dashboard Admin
             </p>
           </div>
         </header>

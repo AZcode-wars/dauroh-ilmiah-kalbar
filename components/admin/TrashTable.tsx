@@ -109,7 +109,7 @@ export default function TrashTable() {
                 className="py-12 text-center text-sm text-muted-foreground"
               >
                 <Trash2 className="mx-auto h-10 w-10 text-muted-foreground mb-2" />
-                Trash kosong
+                Sampah kosong
               </TableCell>
             </TableRow>
           ) : (
