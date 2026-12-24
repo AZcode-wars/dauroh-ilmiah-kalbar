@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Trash2, Loader2 } from "lucide-react";
 import AboutGalleryManager from "@/components/admin/AboutGalleryManager";
 import SettingsForm from "@/components/admin/SettingsForm";
+import PushNotificationToggle from "@/components/admin/PushNotificationToggle";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -56,6 +57,8 @@ export default function SettingsPage() {
       </header>
 
       <SettingsForm />
+
+      <PushNotificationToggle />
 
       <AboutGalleryManager />
 

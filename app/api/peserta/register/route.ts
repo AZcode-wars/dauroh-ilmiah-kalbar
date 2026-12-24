@@ -3,6 +3,7 @@ import { registerPesertaSchema, canonicalizeRegisterInput } from "@/lib/validati
 import { getSettings } from "@/lib/settings";
 import { isWithinRegistrationWindow } from "@/lib/dates";
 import { createPeserta, checkDuplicateWa } from "@/lib/peserta";
+import { sendNewRegistrationPush } from "@/lib/push";
 import type { ApiSuccess, ApiError } from "@/types/api";
 import type { Peserta } from "@/types/peserta";
 
@@ -58,6 +59,9 @@ export async function POST(request: Request) {
 
     // Nomor kendaraan dihitung oleh trigger database setelah insert.
     const peserta = await createPeserta(canonicalized);
+
+    // Kirim notifikasi Web Push ke perangkat admin (tidak memblokir kegagalan pendaftaran)
+    await sendNewRegistrationPush(peserta);
 
     const response: ApiSuccess<Peserta> = {
       success: true,

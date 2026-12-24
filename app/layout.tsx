@@ -20,6 +20,19 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Dauroh Ilmiah Kalbar",
   description: "Portal informasi dan pendaftaran Dauroh Ilmiah Kalimantan Barat di Manis Raya, Sintang",
+  applicationName: "Dauroh Ilmiah Kalbar",
+  appleWebApp: {
+    capable: true,
+    title: "Dauroh Kalbar",
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icons/icon-192.png",
+  },
 };
 
 export default function RootLayout({

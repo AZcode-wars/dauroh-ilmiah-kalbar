@@ -210,3 +210,23 @@ export const updateEventBroadcastSchema = z.object({
   archive_label: z.string().trim().max(80, "Label rekaman maksimal 80 karakter").default(""),
   archive_url: optionalHttpUrlSchema.optional().default(null),
 });
+
+// Skema langganan Web Push yang dikirim browser admin saat mengaktifkan notifikasi
+export const pushSubscriptionSchema = z.object({
+  endpoint: z
+    .string()
+    .refine((value) => {
+      try {
+        return new URL(value).protocol === "https:";
+      } catch {
+        return false;
+      }
+    }, "Endpoint push tidak valid")
+    .max(2000, "Endpoint push terlalu panjang"),
+  keys: z.object({
+    p256dh: z.string().trim().min(1, "Kunci p256dh wajib diisi").max(255),
+    auth: z.string().trim().min(1, "Kunci auth wajib diisi").max(255),
+  }),
+});
+
+export type PushSubscriptionInput = z.infer<typeof pushSubscriptionSchema>;
