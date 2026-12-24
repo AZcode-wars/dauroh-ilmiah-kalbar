@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, LibraryBig } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LibraryBig } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -96,6 +97,16 @@ export default function AdminLoginPage() {
               {loading ? "Memproses login anda..." : "Masuk"}
             </Button>
           </form>
+        </div>
+
+        <div className="mt-5 text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Kembali ke Beranda
+          </Link>
         </div>
       </div>
     </div>

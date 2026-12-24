@@ -8,10 +8,10 @@ import { InformasiSection } from "@/components/landing/InformasiSection";
 import { AlurSection } from "@/components/landing/AlurSection";
 import { FaqSection } from "@/components/landing/FaqSection";
 import { CTASection } from "@/components/landing/CTASection";
+import { FooterAdminTrigger } from "@/components/landing/FooterAdminTrigger";
 import { getSettings } from "@/lib/settings";
 import { getAboutImages } from "@/lib/about-images";
 import { getEventInfo } from "@/lib/event-info";
-import Image from "next/image";
 
 export const dynamic = "force-dynamic";
 
@@ -61,19 +61,7 @@ export default async function HomePage() {
 
       <footer className="bg-brand-navy text-white/90 border-t border-white/10 py-10 px-4">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2.5 text-sm">
-            <Image
-              src="/logo_dauroh.svg"
-              alt="Logo Dauroh Manis Raya"
-              width={18}
-              height={18}
-              priority
-              className="shrink-0"
-            />
-            <span className="font-serif font-medium text-white">
-              Dauroh Kalbar
-            </span>
-          </div>
+          <FooterAdminTrigger />
 
           <nav className="flex flex-wrap items-center justify-center gap-6 text-xs text-white/70">
             <a
