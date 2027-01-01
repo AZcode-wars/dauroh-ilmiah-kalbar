@@ -5,8 +5,14 @@ import {
   type VapidKeys,
 } from "@block65/webcrypto-web-push";
 import { supabaseAdmin } from "@/lib/supabase/server";
-import type { Peserta } from "@/types/peserta";
+import type { Peserta, StatusKonfirmasi } from "@/types/peserta";
 import type { PushSubscriptionInput } from "@/lib/validations";
+import {
+  formatPesertaChangesSummary,
+  formatPesertaRegistrationSummary,
+  formatStatusLabel,
+  type PesertaChange,
+} from "@/lib/peserta-changes";
 
 export type PushNotificationPayload = {
   title: string;
@@ -172,13 +178,83 @@ export async function sendPushToAll(
 export async function sendNewRegistrationPush(peserta: Peserta): Promise<void> {
   try {
     const jenisKelamin = peserta.jenis_kelamin === "akhwat" ? "Akhwat" : "Ikhwan";
+    const summary = formatPesertaRegistrationSummary(peserta);
+    const body = [
+      `${peserta.nama} • ${peserta.asal} • ${jenisKelamin}`,
+      summary,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
     await sendPushToAll({
       title: "Pendaftar baru",
-      body: `${peserta.nama} • ${peserta.asal} • ${jenisKelamin}`,
+      body,
       url: "/admin/dashboard",
       tag: `pendaftar-baru-${peserta.id}`,
     });
   } catch (error) {
     console.error("Gagal mengirim notifikasi pendaftar baru:", error);
+  }
+}
+
+export type PesertaPushAction = "confirm" | "update" | "cancel";
+
+type PesertaActionPushInput = {
+  peserta: Peserta;
+  action: PesertaPushAction;
+  changes?: PesertaChange[];
+  previousStatus?: StatusKonfirmasi;
+};
+
+// Notifikasi aktivitas peserta (konfirmasi, update data, pembatalan).
+// Tidak pernah melempar error agar kegagalan push tidak membatalkan proses simpan.
+export async function sendPesertaActionPush({
+  peserta,
+  action,
+  changes = [],
+  previousStatus,
+}: PesertaActionPushInput): Promise<void> {
+  try {
+    let title: string;
+    let actionLine: string;
+    let tag: string;
+
+    if (action === "cancel") {
+      title = "Keberangkatan Dibatalkan";
+      actionLine = previousStatus
+        ? `Membatalkan keberangkatan (sebelumnya ${formatStatusLabel(previousStatus).toLowerCase()})`
+        : "Membatalkan keberangkatan";
+      tag = `peserta-${peserta.id}-batal`;
+    } else if (action === "update") {
+      title = "Data Peserta Diperbarui";
+      actionLine = "Memperbarui data";
+      tag = `peserta-${peserta.id}-update-${Date.now()}`;
+    } else if (changes.length > 0) {
+      title = "Konfirmasi & Update Data";
+      actionLine = "Mengonfirmasi keberangkatan";
+      tag = `peserta-${peserta.id}-konfirmasi`;
+    } else {
+      title = "Konfirmasi Keberangkatan";
+      actionLine = "Mengonfirmasi keberangkatan";
+      tag = `peserta-${peserta.id}-konfirmasi`;
+    }
+
+    const summary = formatPesertaChangesSummary(changes);
+    const body = [
+      `${peserta.nama} • ${peserta.asal}`,
+      actionLine,
+      summary,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    await sendPushToAll({
+      title,
+      body,
+      url: "/admin/dashboard",
+      tag,
+    });
+  } catch (error) {
+    console.error("Gagal mengirim notifikasi aktivitas peserta:", error);
   }
 }

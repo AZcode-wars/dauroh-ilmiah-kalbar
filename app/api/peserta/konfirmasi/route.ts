@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { getPesertaByWa, updatePesertaKonfirmasi } from "@/lib/peserta";
+import { getPesertaChanges } from "@/lib/peserta-changes";
+import { sendPesertaActionPush } from "@/lib/push";
 import { konfirmasiPesertaSchema } from "@/lib/validations";
 import type { ApiError, ApiSuccess } from "@/types/api";
 import type { Peserta } from "@/types/peserta";
@@ -76,10 +78,19 @@ export async function PATCH(request: Request) {
     const now = new Date().toISOString();
 
     if (action === "cancel") {
+      const wasCancelled = existing.status_konfirmasi === "cancelled";
       const updated = await updatePesertaKonfirmasi(existing.id, {
         status_konfirmasi: "cancelled",
         konfirmasi_at: now,
       });
+
+      if (!wasCancelled) {
+        await sendPesertaActionPush({
+          peserta: updated,
+          action: "cancel",
+          previousStatus: existing.status_konfirmasi,
+        });
+      }
 
       const response: ApiSuccess<Peserta> = {
         success: true,
@@ -99,6 +110,23 @@ export async function PATCH(request: Request) {
     };
 
     const updated = await updatePesertaKonfirmasi(existing.id, updates);
+    const changes = getPesertaChanges(existing, updated);
+    const statusChangedToConfirmed =
+      existing.status_konfirmasi !== "confirmed";
+
+    if (statusChangedToConfirmed) {
+      await sendPesertaActionPush({
+        peserta: updated,
+        action: "confirm",
+        changes,
+      });
+    } else if (changes.length > 0) {
+      await sendPesertaActionPush({
+        peserta: updated,
+        action: "update",
+        changes,
+      });
+    }
 
     const response: ApiSuccess<Peserta> = {
       success: true,

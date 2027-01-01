@@ -254,11 +254,12 @@ export default function PushNotificationToggle() {
           </div>
           <div className="space-y-1">
             <h2 className="font-serif text-lg font-semibold text-brand-navy">
-              Notifikasi Pendaftar Baru
+              Notifikasi Aktivitas Peserta
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
               Terima notifikasi Web Push di perangkat ini setiap kali ada
-              peserta baru yang mendaftar, meskipun dashboard sedang tidak
+              peserta baru mendaftar, mengonfirmasi atau mengubah data, atau
+              membatalkan keberangkatan, meskipun dashboard sedang tidak
               terbuka.
             </p>
           </div>
@@ -303,7 +304,7 @@ export default function PushNotificationToggle() {
 
         {uiState === "subscribed" && (
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Perangkat ini akan menerima notifikasi setiap ada pendaftar baru.
+            Perangkat ini akan menerima notifikasi aktivitas peserta.
           </p>
         )}
 
